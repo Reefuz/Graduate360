@@ -33,7 +33,7 @@ export function LandingNavbar() {
         </nav>
         <div className="flex items-center gap-2">
           <Link
-            href="/login"
+            href="/demo"
             className={cn(
               buttonVariants({ size: "lg" }),
               "h-10 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand/90",
@@ -60,7 +60,7 @@ export function LandingNavbar() {
                 {l.label}
               </a>
             ))}
-            <Link href="/login" className={cn(buttonVariants({ size: "lg" }), "mt-4 h-11 rounded-2xl bg-brand text-white")}>
+            <Link href="/demo" className={cn(buttonVariants({ size: "lg" }), "mt-4 h-11 rounded-2xl bg-brand text-white")}>
               Enter demo
             </Link>
           </div>

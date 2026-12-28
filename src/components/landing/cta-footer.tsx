@@ -21,7 +21,7 @@ export function CallToAction() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="/login"
+              href="/demo"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "h-12 rounded-full bg-brand px-8 text-base font-semibold text-white hover:bg-brand/90",

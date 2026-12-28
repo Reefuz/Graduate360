@@ -40,7 +40,7 @@ export function Hero() {
 
           <motion.div {...item(3, reduce)} className="mt-9 flex flex-wrap items-center gap-3">
             <Link
-              href="/login"
+              href="/demo"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "h-12 rounded-full bg-brand px-7 text-base font-semibold text-white hover:bg-brand/90",
