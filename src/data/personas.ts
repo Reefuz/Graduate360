@@ -1,60 +1,83 @@
+import { LayoutDashboard, BookUser, BadgeCheck, Building, FlaskConical, type LucideIcon } from "lucide-react";
 import type { Role } from "@/types";
 
-/** Fictional demo identities. No real people, companies or institutions. */
+/** Fictional demo personas. Not real people or institutions. */
 export interface Persona {
   role: Role;
+  experience: string;
   name: string;
   title: string;
   organisation: string;
   email: string;
+  icon: LucideIcon;
   description: string;
   capabilities: string[];
 }
 
 export const PERSONAS: Record<Role, Persona> = {
-  graduate: {
-    role: "graduate",
-    name: "Aisyah Rahman",
-    title: "BSc Business Analytics, class of 2025",
-    organisation: "Universiti Teknologi Seri Mutiara",
-    email: "aisyah.rahman@demo.graduate360.my",
-    description: "A recent graduate working outside her field who wants an analyst role.",
-    capabilities: ["Graduate Readiness Score", "Job matching with reasons", "Skill gap and learning", "Salary and budget planner", "Career and savings tracker"],
+  ceo: {
+    role: "ceo",
+    experience: "CEO Living Lab Dashboard",
+    name: "Prof. Hana Aziz",
+    title: "Vice-Chancellor (demo persona)",
+    organisation: "Sample University",
+    email: "ceo@demo.lebihcukup.my",
+    icon: LayoutDashboard,
+    description: "See within seconds whether education is translating into well-matched, sustainable outcomes, and what is being done about hidden risks.",
+    capabilities: ["Key measures by programme and year", "Skills gap intelligence", "Hidden risk alerts with owners", "Decision and action centre", "Quality education feedback loop"],
   },
-  university: {
-    role: "university",
-    name: "Dr. Nurul Huda",
-    title: "Director, Career Centre",
-    organisation: "Universiti Teknologi Seri Mutiara",
-    email: "nurul.huda@demo.graduate360.my",
-    description: "Monitors graduate outcomes and works with industry partners.",
-    capabilities: ["Employability analytics", "Graduate directory", "Skill gap intelligence", "Industry partnerships", "CSV reports"],
+  student: {
+    role: "student",
+    experience: "Graduate Skills Passport",
+    name: "Aina Sofea",
+    title: "Final-year BBA Marketing student (demo persona)",
+    organisation: "Sample University",
+    email: "aina.sofea@demo.lebihcukup.my",
+    icon: BookUser,
+    description: "Prove what you can do with projects, evidence and verification, instead of grades alone.",
+    capabilities: ["Project evidence records", "Self-reported, evidenced and verified skills", "Verification requests", "Skills over time", "Shareable profile for employers"],
   },
   employer: {
     role: "employer",
+    experience: "Employer Verification Portal",
     name: "Daniel Lim",
-    title: "Head of Talent",
-    organisation: "Nusantara Digital Sdn Bhd",
-    email: "daniel.lim@demo.graduate360.my",
-    description: "Hires graduate analysts and engineers and runs the internship scheme.",
-    capabilities: ["Vacancy management", "Candidate discovery", "Explained candidate matching", "Applicant pipeline", "University collaboration"],
+    title: "Head of Talent (demo persona)",
+    organisation: "Nusa Digital Agency (sample)",
+    email: "daniel.lim@demo.lebihcukup.my",
+    icon: BadgeCheck,
+    description: "Review real work, verify skills and tell universities which competencies you cannot find.",
+    capabilities: ["Verification requests", "Competency feedback", "Transcript versus skills record", "Industry skill requirements", "Collaboration opportunities"],
   },
-  admin: {
-    role: "admin",
-    name: "Farid Ismail",
-    title: "Platform Administrator",
-    organisation: "Graduate360 Operations",
-    email: "farid.ismail@demo.graduate360.my",
-    description: "Oversees accounts, listings and the health of the whole ecosystem.",
-    capabilities: ["Platform overview", "User and employer management", "Listing moderation", "Content management", "National insights"],
+  university: {
+    role: "university",
+    experience: "University Programme Intelligence",
+    name: "Dr. Kamal Hisham",
+    title: "Head, Academic Quality Office (demo persona)",
+    organisation: "Sample University",
+    email: "aqo@demo.lebihcukup.my",
+    icon: Building,
+    description: "Understand programme outcomes and skills gaps, and track the interventions that respond to them.",
+    capabilities: ["Graduate outcome analytics", "Programme comparison", "Skills gap and employer requirements", "Interventions and lecturer verification", "CSV exports"],
+  },
+  lab: {
+    role: "lab",
+    experience: "Living Lab Experiments",
+    name: "Living Lab team",
+    title: "Research and design team (demo persona)",
+    organisation: "Lebih Cukup Living Lab",
+    email: "team@demo.lebihcukup.my",
+    icon: FlaskConical,
+    description: "Prove the problem with stakeholders, test interventions and record what was learned within one semester.",
+    capabilities: ["Graduate, employer and leadership interviews", "Insight board", "Experiment tracker", "Stakeholder discovery table", "Team decision checklist"],
   },
 };
 
 export const ROLE_LABEL: Record<Role, string> = {
-  graduate: "Graduate",
+  ceo: "CEO",
+  student: "Student",
   employer: "Employer",
   university: "University",
-  admin: "Administrator",
+  lab: "Living Lab team",
 };
 
 export const personaInitials = (name: string) =>
@@ -63,4 +86,4 @@ export const personaInitials = (name: string) =>
     .filter((w) => /^[A-Z]/.test(w) && !w.endsWith("."))
     .slice(0, 2)
     .map((w) => w[0])
-    .join("");
+    .join("") || "LL";

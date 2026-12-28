@@ -1,40 +1,59 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
-import { ArrowLeft, FlaskConical } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FlaskConical } from "lucide-react";
 import { AmbientBackground } from "@/components/layout/ambient-background";
 import { Logo } from "@/components/layout/logo";
-import { RoleCards } from "@/components/demo/role-cards";
-
-export const metadata: Metadata = { title: "Demo Access" };
+import { GlassCard } from "@/components/ui/glass-card";
+import { PERSONAS } from "@/data/personas";
+import { NON_NEGOTIABLES } from "@/data/framework";
+import { ROLES } from "@/types";
+import { useAppStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
 
 export default function DemoAccessPage() {
+  const setRole = useAppStore((s) => s.setRole);
   return (
     <div className="relative min-h-dvh px-4 py-8 sm:py-12">
       <AmbientBackground />
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex items-center justify-between">
           <Logo />
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-white">
-            <ArrowLeft className="size-4" /> Back to home
-          </Link>
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-white"><ArrowLeft className="size-4" />Back to home</Link>
         </div>
-
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-sand">Demo Access</p>
-          <h1 className="font-display text-balance text-4xl text-white sm:text-5xl">Choose an environment to explore</h1>
-          <p className="mt-3 text-muted-foreground">
-            No registration needed. All four environments share one dataset, so what you change as one role appears in the
-            others. Switch roles any time from the top bar.
-          </p>
+          <h1 className="font-display text-balance text-4xl text-white sm:text-5xl">Choose an experience</h1>
+          <p className="mt-3 text-muted-foreground">Five connected experiences share one dataset. What a student submits, an employer can verify, the university sees in its gaps, and the CEO sees in the dashboard. Switch at any time from the top bar.</p>
         </div>
-
-        <RoleCards />
-
-        <p className="mx-auto mt-8 flex max-w-xl items-start justify-center gap-2 text-center text-xs text-muted-foreground">
-          <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-sand" />
-          All people, companies and figures are fictional. Changes are stored in this browser only and can be reset from the
-          account menu.
-        </p>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {ROLES.map((r) => {
+            const p = PERSONAS[r];
+            const main = r === "ceo";
+            return (
+              <GlassCard key={r} interactive pad="lg" className={cn("group flex flex-col", main && "border-brand/45 xl:row-span-1")}>
+                <div className="mb-4 flex items-start justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand/15 text-brand-soft"><p.icon className="size-6" /></span>
+                  {main && <span className="rounded-full border border-brand/40 bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand-soft">Main product</span>}
+                </div>
+                <h2 className="font-display text-2xl text-white">{p.experience}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
+                <p className="mt-2 text-xs text-muted-foreground">Demo persona: {p.name}, {p.title}</p>
+                <ul className="mt-4 grid gap-1.5 text-sm text-white/85">
+                  {p.capabilities.map((c) => <li key={c} className="flex items-center gap-2"><Check className="size-3.5 shrink-0 text-sand" />{c}</li>)}
+                </ul>
+                <Link href={`/${r}`} onClick={() => setRole(r)} className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-brand px-5 pt-0 text-sm font-semibold text-white transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [margin-top:max(1.5rem,auto)]">
+                  Enter <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </GlassCard>
+            );
+          })}
+        </div>
+        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-sand/25 bg-sand/[0.06] p-4 text-sm text-white/90">
+          <p className="mb-2 flex items-center gap-2 font-semibold"><FlaskConical className="size-4 text-sand" />Before you present</p>
+          <ol className="grid gap-1 text-muted-foreground">{NON_NEGOTIABLES.map((r, i) => <li key={r}><span className="font-mono text-sand">{i + 1}.</span> {r}</li>)}</ol>
+          <p className="mt-2 text-xs text-muted-foreground">This is an interactive prototype. There is no real login, data security or verification. Changes stay in this browser and can be reset from the account menu.</p>
+        </div>
       </div>
     </div>
   );

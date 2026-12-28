@@ -28,11 +28,11 @@ const serif = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "Graduate360 | Bridging Graduate Potential with Industry Opportunities",
-    template: "%s | Graduate360",
+    default: "Lebih Cukup Living Lab | Graduate employability intelligence",
+    template: "%s | Lebih Cukup Living Lab",
   },
   description:
-    "Graduate360 is an integrated graduate employability and career development ecosystem for Malaysia. Stakeholder demonstration prototype with fictional data.",
+    "Lebih Cukup Living Lab helps students prove practical ability and helps universities find hidden graduate employability risks early. Interactive prototype with SAMPLE DATA.",
 };
 
 export const viewport: Viewport = {

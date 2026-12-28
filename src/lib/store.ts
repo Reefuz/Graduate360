@@ -3,106 +3,95 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { createSeed, type DemoData } from "@/data/seed";
-import { DEMO_GRADUATE_ID } from "@/data/graduates";
-import { scoreMatch } from "@/lib/matching";
-import { totalExperienceMonths, salarySummary } from "@/lib/calculations";
-import { CURRENT } from "@/lib/selectors";
-import { skillName } from "@/data/catalogue";
+import { CURRENT_STUDENT_ID } from "@/data/passport";
+import { EMPLOYER_BY_ID, skillName } from "@/data/institution";
+import { ALERT_BY_ID } from "@/lib/metrics";
 import type {
-  ActivityEvent,
-  Announcement,
-  ApplicationStatus,
-  Budget,
-  EmploymentRecord,
-  Employer,
-  Graduate,
-  Job,
+  AlertStatus,
+  ChecklistItem,
+  CompetencyRatings,
+  DiscoveryRow,
+  EmployerInterview,
+  Experiment,
+  GraduateInterview,
+  IndustryRequirement,
+  Insight,
+  Intervention,
+  LeadershipInterview,
   Level,
-  Milestone,
-  Opportunity,
-  Partnership,
-  Programme,
-  Report,
+  OwnIdea,
+  Project,
   Role,
-  SalaryRecord,
+  Student,
+  CollaborationRecord,
+  ConsentStatus,
 } from "@/types";
-import { APPLICATION_LABEL } from "@/types";
 
 /**
- * One shared store for all four demo environments. Every module reads and
- * writes the same dataset, so a change in one role is visible in the others.
- * State persists to localStorage. Each action maps to a future API call.
+ * One shared, persisted store for all five Living Lab experiences. Actions map to
+ * future API calls. Nothing here is real data or real authentication.
  */
-export const STORAGE_KEY = "graduate360:demo";
+export const STORAGE_KEY = "lebihcukup:demo";
+/** The demo employer persona. */
+export const CURRENT_EMPLOYER_ID = "e-nusa";
 
 let counter = 0;
 const uid = (p: string) => `${p}-${Date.now().toString(36)}${(counter++).toString(36)}`;
 const now = () => new Date().toISOString();
+const today = () => now().slice(0, 10);
 
-export type AccountKind = "graduate" | "employer" | "university" | "admin";
+type InterviewKind = "graduate" | "employer" | "leadership";
+export type NewIntervention = Pick<Intervention, "title" | "department" | "measure" | "baseline" | "target" | "startDate" | "reviewDate"> & { hypothesis?: string; targetGroup?: string };
 
 interface Actions {
   setHydrated: () => void;
-  setRole: (role: Role | null) => void;
+  setRole: (r: Role | null) => void;
   resetDemo: () => void;
-
   notify: (role: Role, title: string, body: string, href?: string) => void;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: (role: Role) => void;
+  setCeoFilters: (f: Partial<DemoData["ceoFilters"]>) => void;
 
-  // Graduate
-  updateGraduate: (patch: Partial<Graduate>) => void;
-  setSkill: (skillId: string, level: Level, source?: "self_assessment" | "course" | "profile") => void;
-  removeSkill: (skillId: string) => void;
-  toggleSaveJob: (jobId: string) => boolean;
-  applyToJob: (jobId: string, coverNote?: string) => void;
-  withdrawApplication: (applicationId: string) => void;
-  enrol: (programmeId: string) => void;
-  setProgress: (enrolmentId: string, progress: number) => void;
-  completeEnrolment: (enrolmentId: string) => void;
-  applyToOpportunity: (opportunityId: string) => void;
-  addEmployment: (rec: Omit<EmploymentRecord, "id">) => void;
-  removeEmployment: (id: string) => void;
-  addSalary: (rec: Omit<SalaryRecord, "id">) => void;
-  removeSalary: (id: string) => void;
-  addMilestone: (m: Omit<Milestone, "id">) => void;
-  setMilestoneStatus: (id: string, status: Milestone["status"]) => void;
-  removeMilestone: (id: string) => void;
-  setBudget: (patch: Partial<Budget>) => void;
-  addContribution: (amount: number) => void;
-  setSavingsTarget: (target: number) => void;
-  setInflation: (year: string, rate: number) => void;
-  setTargetPath: (id: string) => void;
-  setOfferedSalary: (value: number | null) => void;
+  // Skills Passport
+  updateStudent: (patch: Partial<Student>) => void;
+  setSelfSkill: (skillId: string, level: Level) => void;
+  saveProject: (p: Omit<Project, "id" | "studentId" | "status"> & { id?: string }) => string;
+  deleteProject: (id: string) => void;
+  submitProject: (id: string) => void;
 
-  // Employer
-  saveJob: (job: Omit<Job, "id" | "postedAt" | "moderation" | "employerId"> & { id?: string }) => void;
-  setJobStatus: (id: string, status: Job["status"]) => void;
-  deleteJob: (id: string) => void;
-  setApplicationStatus: (applicationIds: string[], status: ApplicationStatus) => void;
-  inviteCandidate: (graduateId: string, jobId: string) => void;
-  saveOpportunity: (o: Omit<Opportunity, "id" | "createdAt" | "employerId" | "visible"> & { id?: string }) => void;
-  setOpportunityStatus: (id: string, status: Opportunity["status"]) => void;
-  deleteOpportunity: (id: string) => void;
-  updateEmployer: (patch: Partial<Employer>) => void;
+  // Verification (employer or lecturer)
+  reviewProject: (id: string, decision: "verified" | "changes_requested", review: { reviewer: string; organisation: string; ratings: CompetencyRatings; comment: string }) => void;
 
-  // Collaboration (both sides)
-  proposePartnership: (p: { universityId: string; employerId: string; type: Partnership["type"]; note: string; by: "university" | "employer" }) => void;
-  respondPartnership: (id: string, accept: boolean) => void;
+  // Employer requirements
+  saveRequirement: (r: Omit<IndustryRequirement, "id" | "addedAt" | "employerId"> & { id?: string }) => void;
+  removeRequirement: (id: string) => void;
+
+  // CEO risk workflow
+  assignAlertOwner: (alertId: string, owner: string) => void;
+  setAlertStatus: (alertId: string, status: AlertStatus) => void;
+  addAlertNote: (alertId: string, text: string) => void;
+  recordIntervention: (alertId: string, data: NewIntervention) => void;
+  completeIntervention: (interventionId: string, actual: string, note: string) => void;
 
   // University
-  saveProgramme: (p: Omit<Programme, "id" | "createdAt" | "visible" | "provider" | "providerType" | "providerId"> & { id?: string }) => void;
+  createIntervention: (data: NewIntervention) => void;
+  saveCollaboration: (c: Omit<CollaborationRecord, "id"> & { id?: string }) => void;
 
-  // Admin
-  setAccountActive: (kind: AccountKind, id: string, active: boolean) => boolean;
-  decideEmployer: (id: string, approve: boolean, note?: string) => void;
-  moderateJob: (id: string, moderation: Job["moderation"], note?: string) => void;
-  setProgrammeVisible: (id: string, visible: boolean) => void;
-  setOpportunityVisible: (id: string, visible: boolean) => void;
-  resolveReport: (id: string, status: Report["status"]) => void;
-  addAnnouncement: (a: Omit<Announcement, "id" | "createdAt" | "active">) => void;
-  toggleAnnouncement: (id: string) => void;
-  deleteAnnouncement: (id: string) => void;
+  // Living Lab
+  addInterview: (kind: InterviewKind, record: Omit<GraduateInterview, "id" | "recordedAt"> | Omit<EmployerInterview, "id" | "recordedAt"> | Omit<LeadershipInterview, "id" | "recordedAt">) => void;
+  deleteInterview: (kind: InterviewKind, id: string) => void;
+  setInterviewConsent: (kind: InterviewKind, id: string, consent: ConsentStatus) => void;
+  saveInsight: (i: Omit<Insight, "id" | "createdAt" | "quotes"> & { id?: string }) => void;
+  deleteInsight: (id: string) => void;
+  addQuote: (insightId: string, interviewId: string, text: string) => void;
+  removeQuote: (insightId: string, index: number) => void;
+  saveExperiment: (e: Omit<Experiment, "id" | "createdAt" | "source"> & { id?: string }) => void;
+  deleteExperiment: (id: string) => void;
+  updateDiscovery: (id: string, patch: Partial<DiscoveryRow>) => void;
+  addDiscoveryRow: () => void;
+  removeDiscoveryRow: (id: string) => void;
+  updateChecklist: (id: string, patch: Partial<ChecklistItem>) => void;
+  setOwnIdea: (patch: Partial<OwnIdea>) => void;
 }
 
 export type AppState = DemoData & { hydrated: boolean; role: Role | null } & Actions;
@@ -110,35 +99,39 @@ export type AppState = DemoData & { hydrated: boolean; role: Role | null } & Act
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => {
-      const log = (role: Role, kind: ActivityEvent["kind"], text: string) =>
-        set((s) => ({ activity: [{ id: uid("ac"), at: now(), role, kind, text }, ...s.activity].slice(0, 120) }));
       const notify = (role: Role, title: string, body: string, href?: string) =>
-        set((s) => ({
-          notifications: [{ id: uid("n"), role, title, body, href, read: false, createdAt: now() }, ...s.notifications].slice(0, 80),
-        }));
-      const me = () => get().graduates.find((g) => g.id === DEMO_GRADUATE_ID)!;
-      const patchMe = (patch: Partial<Graduate>) =>
-        set((s) => ({ graduates: s.graduates.map((g) => (g.id === DEMO_GRADUATE_ID ? { ...g, ...patch } : g)) }));
-      const empName = (id: string) => get().employers.find((e) => e.id === id)?.name ?? "An employer";
-      const uniName = (id: string) => get().universities.find((u) => u.id === id)?.shortName ?? "A university";
-      const gradName = (id: string) => get().graduates.find((g) => g.id === id)?.name ?? "A graduate";
+        set((s) => ({ notifications: [{ id: uid("n"), role, title, body, href, read: false, createdAt: now() }, ...s.notifications].slice(0, 80) }));
+      const studentName = (id: string) => get().students.find((s) => s.id === id)?.name ?? "A student";
 
-      /** Employment history drives experience, current role and employment status. */
-      const syncEmployment = (employment: EmploymentRecord[]) => {
-        const current = employment.find((e) => !e.end && e.type !== "Internship");
-        const g = me();
-        patchMe({
-          experienceMonths: totalExperienceMonths(employment),
-          currentTitle: current?.title,
-          currentEmployer: current?.employer,
-          employmentStatus: current
-            ? current.fieldRelevant
-              ? "employed"
-              : "underemployed"
-            : g.employmentStatus === "employed" || g.employmentStatus === "underemployed"
-              ? "seeking"
-              : g.employmentStatus,
-        });
+      /** Every intervention gets a linked experiment so it is tracked in the Living Lab. */
+      const addInterventionWithExperiment = (data: NewIntervention, source: "ceo" | "university", alertId?: string) => {
+        const ivId = uid("iv");
+        const exId = uid("ex");
+        const alert = alertId ? ALERT_BY_ID[alertId] : undefined;
+        const iv: Intervention = { ...data, id: ivId, status: "in_progress", source, alertId, experimentId: exId };
+        const ex: Experiment = {
+          id: exId,
+          title: data.title,
+          hypothesis: data.hypothesis ?? `If we run "${data.title}", ${data.measure.toLowerCase()} will move from the baseline towards the target within one semester.`,
+          risk: alert?.title ?? "Programme skills gap",
+          targetGroup: data.targetGroup ?? (alert ? "Students and graduates in the affected programme" : "Students in the selected programme"),
+          intervention: data.title,
+          owner: data.department,
+          baseline: data.baseline,
+          target: data.target,
+          startDate: data.startDate,
+          endDate: data.reviewDate,
+          actualOutcome: "",
+          evidence: "",
+          learning: "",
+          status: "running",
+          source,
+          createdAt: now(),
+          interventionId: ivId,
+        };
+        set((s) => ({ interventions: [iv, ...s.interventions], experiments: [ex, ...s.experiments] }));
+        notify("lab", "New experiment from an intervention", `"${data.title}" was added to the experiment tracker by ${source === "ceo" ? "the CEO dashboard" : "Programme Intelligence"}.`, "/lab/experiments");
+        return ivId;
       };
 
       return {
@@ -149,352 +142,177 @@ export const useAppStore = create<AppState>()(
         setHydrated: () => set({ hydrated: true }),
         setRole: (role) => set({ role }),
         resetDemo: () => set({ ...createSeed() }),
-
         notify,
-        markNotificationRead: (id) =>
-          set((s) => ({ notifications: s.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)) })),
-        markAllNotificationsRead: (role) =>
-          set((s) => ({ notifications: s.notifications.map((n) => (n.role === role ? { ...n, read: true } : n)) })),
+        markNotificationRead: (id) => set((s) => ({ notifications: s.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)) })),
+        markAllNotificationsRead: (role) => set((s) => ({ notifications: s.notifications.map((n) => (n.role === role ? { ...n, read: true } : n)) })),
+        setCeoFilters: (f) => set((s) => ({ ceoFilters: { ...s.ceoFilters, ...f } })),
 
-        /* ---------------- Graduate ---------------- */
-        updateGraduate: (patch) => {
-          patchMe(patch);
-          log("graduate", "account", `${me().name} updated their profile`);
-        },
-
-        setSkill: (skillId, level, source = "self_assessment") => {
-          const from = (me().skills[skillId] ?? 0) as Level;
-          if (from === level) return;
-          patchMe({ skills: { ...me().skills, [skillId]: level } });
+        /* ---------- Skills Passport ---------- */
+        updateStudent: (patch) => set((s) => ({ students: s.students.map((x) => (x.id === CURRENT_STUDENT_ID ? { ...x, ...patch } : x)) })),
+        setSelfSkill: (skillId, level) =>
           set((s) => ({
-            career: {
-              ...s.career,
-              skillHistory: [{ id: uid("sh"), at: now(), skillId, from, to: level, source }, ...s.career.skillHistory],
-            },
-          }));
-          log("graduate", "skill", `${me().name} updated ${skillName(skillId)} from level ${from} to ${level}`);
-        },
-
-        removeSkill: (skillId) => {
-          const skills = { ...me().skills };
-          delete skills[skillId];
-          patchMe({ skills });
-        },
-
-        toggleSaveJob: (jobId) => {
-          const saved = get().savedJobIds.includes(jobId);
-          set((s) => ({ savedJobIds: saved ? s.savedJobIds.filter((id) => id !== jobId) : [...s.savedJobIds, jobId] }));
-          return !saved;
-        },
-
-        applyToJob: (jobId, coverNote) => {
-          if (get().applications.some((a) => a.jobId === jobId && a.graduateId === DEMO_GRADUATE_ID && a.status !== "withdrawn")) return;
-          const job = get().jobs.find((j) => j.id === jobId);
-          if (!job) return;
-          const at = now();
-          set((s) => ({
-            applications: [
-              ...s.applications.filter((a) => !(a.jobId === jobId && a.graduateId === DEMO_GRADUATE_ID)),
-              { id: uid("a"), jobId, graduateId: DEMO_GRADUATE_ID, status: "submitted", coverNote, appliedAt: at, history: [{ status: "submitted", at }] },
-            ],
-          }));
-          log("graduate", "application", `${me().name} applied for ${job.title} at ${empName(job.employerId)}`);
-          if (job.employerId === CURRENT.employerId) notify("employer", "New applicant", `${me().name} applied for ${job.title}.`, "/employer/applicants");
-        },
-
-        withdrawApplication: (applicationId) => {
-          const app = get().applications.find((a) => a.id === applicationId);
-          if (!app) return;
-          set((s) => ({
-            applications: s.applications.map((a) =>
-              a.id === applicationId ? { ...a, status: "withdrawn", history: [...a.history, { status: "withdrawn", at: now() }] } : a,
-            ),
-          }));
-          const job = get().jobs.find((j) => j.id === app.jobId);
-          log("graduate", "application", `${me().name} withdrew their application for ${job?.title}`);
-        },
-
-        enrol: (programmeId) => {
-          if (get().enrolments.some((e) => e.programmeId === programmeId && e.graduateId === DEMO_GRADUATE_ID)) return;
-          const p = get().programmes.find((x) => x.id === programmeId);
-          set((s) => ({
-            enrolments: [
-              ...s.enrolments,
-              { id: uid("en"), programmeId, graduateId: DEMO_GRADUATE_ID, progress: 0, status: "in_progress", enrolledAt: now() },
-            ],
-          }));
-          log("graduate", "enrolment", `${me().name} enrolled in ${p?.title}`);
-          if (p?.providerType === "university" && p.providerId === CURRENT.universityId)
-            notify("university", "New enrolment", `${me().name} enrolled in ${p.title}.`, "/university/training");
-        },
-
-        setProgress: (enrolmentId, progress) =>
-          set((s) => ({
-            enrolments: s.enrolments.map((e) =>
-              e.id === enrolmentId && e.status !== "completed" ? { ...e, progress: Math.max(0, Math.min(99, Math.round(progress))) } : e,
-            ),
+            students: s.students.map((x) => {
+              if (x.id !== CURRENT_STUDENT_ID) return x;
+              const selfSkills = { ...x.selfSkills };
+              if (level === 0) delete selfSkills[skillId];
+              else selfSkills[skillId] = level;
+              return { ...x, selfSkills };
+            }),
           })),
+        saveProject: (input) => {
+          const existing = input.id ? get().projects.find((p) => p.id === input.id) : undefined;
+          const id = existing?.id ?? uid("p");
+          const changed = existing && existing.status === "verified" && (existing.title !== input.title || existing.skills.join() !== input.skills.join() || existing.evidenceUrl !== input.evidenceUrl);
+          const project: Project = existing
+            ? {
+                ...existing,
+                ...input,
+                id,
+                // Editing verified content removes the verification: it must be re-verified.
+                status: changed ? "draft" : existing.status,
+                verification: changed ? undefined : existing.verification,
+              }
+            : { ...input, id, studentId: CURRENT_STUDENT_ID, status: "draft" };
+          set((s) => ({ projects: existing ? s.projects.map((p) => (p.id === id ? project : p)) : [project, ...s.projects] }));
+          return id;
+        },
+        deleteProject: (id) => set((s) => ({ projects: s.projects.filter((p) => p.id !== id) })),
+        submitProject: (id) => {
+          const p = get().projects.find((x) => x.id === id);
+          if (!p) return;
+          set((s) => ({ projects: s.projects.map((x) => (x.id === id ? { ...x, status: "pending", submittedAt: today(), feedback: undefined } : x)) }));
+          if (p.verifierType === "employer" && p.verifierEmployerId === CURRENT_EMPLOYER_ID)
+            notify("employer", "Verification request", `${studentName(p.studentId)} asked you to verify "${p.title}".`, "/employer/requests");
+          if (p.verifierType === "lecturer") notify("university", "Lecturer verification request", `${studentName(p.studentId)} submitted "${p.title}" for ${p.verifierName}.`, "/university/verification");
+        },
 
-        completeEnrolment: (enrolmentId) => {
-          const e = get().enrolments.find((x) => x.id === enrolmentId);
-          if (!e || e.status === "completed") return;
-          const p = get().programmes.find((x) => x.id === e.programmeId);
+        reviewProject: (id, decision, review) => {
+          const p = get().projects.find((x) => x.id === id);
+          if (!p) return;
           set((s) => ({
-            enrolments: s.enrolments.map((x) =>
-              x.id === enrolmentId ? { ...x, status: "completed", progress: 100, completedAt: now() } : x,
+            projects: s.projects.map((x) =>
+              x.id === id
+                ? decision === "verified"
+                  ? { ...x, status: "verified", feedback: review.comment, verification: { ...review, at: today(), sample: false } }
+                  : { ...x, status: "changes_requested", feedback: review.comment, verification: undefined }
+                : x,
             ),
           }));
-          log("graduate", "enrolment", `${me().name} completed ${p?.title}`);
-          notify("graduate", "Course completed", `You completed ${p?.title}. Update your proficiency to reflect it.`, "/graduate/learning");
+          if (p.studentId === CURRENT_STUDENT_ID)
+            notify("student", decision === "verified" ? "Project verified" : "Changes requested", `${review.organisation} ${decision === "verified" ? "verified" : "asked for changes to"} "${p.title}".`, "/student/projects");
         },
 
-        applyToOpportunity: (opportunityId) => {
-          if (get().opportunityApplications.some((a) => a.opportunityId === opportunityId && a.graduateId === DEMO_GRADUATE_ID)) return;
-          const o = get().opportunities.find((x) => x.id === opportunityId);
+        /* ---------- Employer requirements ---------- */
+        saveRequirement: (input) => {
+          const existing = input.id ? get().requirements.find((r) => r.id === input.id) : undefined;
+          const r: IndustryRequirement = existing ? { ...existing, ...input, id: existing.id } : { ...input, id: uid("r"), employerId: CURRENT_EMPLOYER_ID, addedAt: today() };
+          set((s) => ({ requirements: existing ? s.requirements.map((x) => (x.id === r.id ? r : x)) : [r, ...s.requirements] }));
+          const text = `${EMPLOYER_BY_ID[CURRENT_EMPLOYER_ID].name} ${existing ? "updated" : "added"} a requirement: ${skillName(r.skillId)} at level ${r.level}.`;
+          notify("university", "Industry requirement changed", text, "/university/skills");
+          notify("ceo", "Employer demand changed", text, "/ceo/skills");
+        },
+        removeRequirement: (id) => set((s) => ({ requirements: s.requirements.filter((r) => r.id !== id) })),
+
+        /* ---------- CEO risk workflow ---------- */
+        assignAlertOwner: (alertId, owner) => {
+          set((s) => ({ alertStates: { ...s.alertStates, [alertId]: { ...s.alertStates[alertId], owner, notes: [...s.alertStates[alertId].notes, { at: today(), text: `Action owner assigned: ${owner}.` }] } } }));
+          notify("university", "Risk assigned", `${owner} was assigned "${ALERT_BY_ID[alertId]?.title}".`, "/university");
+        },
+        setAlertStatus: (alertId, status) =>
+          set((s) => ({ alertStates: { ...s.alertStates, [alertId]: { ...s.alertStates[alertId], status, notes: [...s.alertStates[alertId].notes, { at: today(), text: `Status changed to ${status.replace("_", " ")}.` }] } } })),
+        addAlertNote: (alertId, text) =>
+          set((s) => ({ alertStates: { ...s.alertStates, [alertId]: { ...s.alertStates[alertId], notes: [...s.alertStates[alertId].notes, { at: today(), text }] } } })),
+        recordIntervention: (alertId, data) => {
+          const ivId = addInterventionWithExperiment(data, "ceo", alertId);
           set((s) => ({
-            opportunityApplications: [
-              ...s.opportunityApplications,
-              { id: uid("oa"), opportunityId, graduateId: DEMO_GRADUATE_ID, appliedAt: now() },
-            ],
-          }));
-          log("graduate", "application", `${me().name} applied for ${o?.title}`);
-          if (o?.employerId === CURRENT.employerId) notify("employer", "Opportunity applicant", `${me().name} applied for ${o.title}.`, "/employer/opportunities");
-        },
-
-        addEmployment: (rec) => {
-          let employment = [...get().career.employment];
-          // A new current full-time role ends the previous current role.
-          if (!rec.end && rec.type !== "Internship") {
-            employment = employment.map((e) => (!e.end && e.type !== "Internship" ? { ...e, end: rec.start } : e));
-          }
-          employment = [...employment, { ...rec, id: uid("em") }].sort((a, b) => a.start.localeCompare(b.start));
-          set((s) => ({ career: { ...s.career, employment } }));
-          syncEmployment(employment);
-          log("graduate", "career", `${me().name} added ${rec.title} at ${rec.employer} to their career history`);
-        },
-
-        removeEmployment: (id) => {
-          const employment = get().career.employment.filter((e) => e.id !== id);
-          set((s) => ({ career: { ...s.career, employment } }));
-          syncEmployment(employment);
-        },
-
-        addSalary: (rec) => {
-          const salaries = [...get().career.salaries, { ...rec, id: uid("s") }];
-          const { current } = salarySummary(salaries);
-          set((s) => ({ career: { ...s.career, salaries, budget: { ...s.career.budget, income: current ?? s.career.budget.income } } }));
-          patchMe({ currentSalary: current });
-          log("graduate", "career", `${me().name} recorded a new monthly salary`);
-        },
-
-        removeSalary: (id) => {
-          const salaries = get().career.salaries.filter((x) => x.id !== id);
-          const { current } = salarySummary(salaries);
-          set((s) => ({ career: { ...s.career, salaries, budget: { ...s.career.budget, income: current ?? s.career.budget.income } } }));
-          patchMe({ currentSalary: current });
-        },
-
-        addMilestone: (m) => {
-          set((s) => ({ career: { ...s.career, milestones: [...s.career.milestones, { ...m, id: uid("m") }] } }));
-          log("graduate", "career", `${me().name} set a new career milestone: ${m.title}`);
-        },
-        setMilestoneStatus: (id, status) => {
-          const m = get().career.milestones.find((x) => x.id === id);
-          set((s) => ({ career: { ...s.career, milestones: s.career.milestones.map((x) => (x.id === id ? { ...x, status } : x)) } }));
-          if (status === "done" && m) notify("graduate", "Milestone achieved", `You completed "${m.title}".`, "/graduate/career");
-        },
-        removeMilestone: (id) =>
-          set((s) => ({ career: { ...s.career, milestones: s.career.milestones.filter((x) => x.id !== id) } })),
-
-        setBudget: (patch) => set((s) => ({ career: { ...s.career, budget: { ...s.career.budget, ...patch } } })),
-        addContribution: (amount) =>
-          set((s) => ({
-            career: {
-              ...s.career,
-              savings: {
-                ...s.career.savings,
-                saved: Math.max(0, s.career.savings.saved + amount),
-                contributions: [...s.career.savings.contributions, { id: uid("c"), at: now(), amount }],
+            alertStates: {
+              ...s.alertStates,
+              [alertId]: {
+                ...s.alertStates[alertId],
+                status: "intervention",
+                owner: s.alertStates[alertId].owner ?? data.department,
+                interventionId: ivId,
+                notes: [...s.alertStates[alertId].notes, { at: today(), text: `Intervention recorded: ${data.title}.` }],
               },
             },
-          })),
-        setSavingsTarget: (target) => set((s) => ({ career: { ...s.career, savings: { ...s.career.savings, target } } })),
-        setInflation: (year, rate) => set((s) => ({ career: { ...s.career, inflation: { ...s.career.inflation, [year]: rate } } })),
-        setTargetPath: (id) => set((s) => ({ career: { ...s.career, targetPathId: id } })),
-        setOfferedSalary: (value) => set((s) => ({ career: { ...s.career, offeredSalary: value } })),
-
-        /* ---------------- Employer ---------------- */
-        saveJob: (input) => {
-          const employerId = CURRENT.employerId;
-          const existing = input.id ? get().jobs.find((j) => j.id === input.id) : undefined;
-          const job: Job = existing
-            ? { ...existing, ...input, id: existing.id }
-            : { ...input, id: uid("j"), employerId, moderation: "approved", postedAt: now().slice(0, 10) };
-          set((s) => ({ jobs: existing ? s.jobs.map((j) => (j.id === job.id ? job : j)) : [job, ...s.jobs] }));
-          const verb = existing ? "updated" : job.status === "published" ? "published" : "drafted";
-          log("employer", "vacancy", `${empName(employerId)} ${verb} ${job.title}`);
-          if (job.status === "published" && (!existing || existing.status !== "published")) {
-            const score = scoreMatch(me(), job).overall;
-            if (score >= 60) notify("graduate", "New job recommendation", `${job.title} at ${empName(employerId)} is a ${score}% match for you.`, "/graduate/jobs");
-          }
-        },
-
-        setJobStatus: (id, status) => {
-          const job = get().jobs.find((j) => j.id === id);
-          set((s) => ({ jobs: s.jobs.map((j) => (j.id === id ? { ...j, status } : j)) }));
-          if (job) log("employer", "vacancy", `${empName(job.employerId)} ${status === "published" ? "published" : status === "paused" ? "paused" : "unpublished"} ${job.title}`);
-        },
-
-        deleteJob: (id) => {
-          const job = get().jobs.find((j) => j.id === id);
-          set((s) => ({
-            jobs: s.jobs.filter((j) => j.id !== id),
-            applications: s.applications.filter((a) => a.jobId !== id),
-            savedJobIds: s.savedJobIds.filter((x) => x !== id),
           }));
-          if (job) log("employer", "vacancy", `${empName(job.employerId)} deleted ${job.title}`);
         },
-
-        setApplicationStatus: (ids, status) => {
-          const at = now();
-          const touched = get().applications.filter((a) => ids.includes(a.id) && a.status !== status && a.status !== "withdrawn");
+        completeIntervention: (interventionId, actual, note) => {
+          const iv = get().interventions.find((x) => x.id === interventionId);
+          if (!iv) return;
           set((s) => ({
-            applications: s.applications.map((a) =>
-              touched.some((t) => t.id === a.id) ? { ...a, status, history: [...a.history, { status, at }] } : a,
-            ),
+            interventions: s.interventions.map((x) => (x.id === interventionId ? { ...x, status: "completed", actual, outcomeNote: note } : x)),
+            experiments: s.experiments.map((e) => (e.id === iv.experimentId ? { ...e, status: "completed", actualOutcome: actual, learning: e.learning || note } : e)),
+            alertStates: iv.alertId
+              ? { ...s.alertStates, [iv.alertId]: { ...s.alertStates[iv.alertId], status: "completed", notes: [...s.alertStates[iv.alertId].notes, { at: today(), text: `Intervention completed. Result: ${actual}.` }] } }
+              : s.alertStates,
           }));
-          for (const a of touched) {
-            const job = get().jobs.find((j) => j.id === a.jobId);
-            log("employer", "application", `${empName(job?.employerId ?? "")} moved ${gradName(a.graduateId)} to ${APPLICATION_LABEL[status]} for ${job?.title}`);
-            if (a.graduateId === DEMO_GRADUATE_ID)
-              notify("graduate", "Application update", `${job?.title} at ${empName(job?.employerId ?? "")}: ${APPLICATION_LABEL[status]}.`, "/graduate/applications");
-          }
+          notify("ceo", "Intervention completed", `"${iv.title}": ${actual}.`, "/ceo/risks");
         },
 
-        inviteCandidate: (graduateId, jobId) => {
-          const job = get().jobs.find((j) => j.id === jobId);
-          log("employer", "application", `${empName(CURRENT.employerId)} invited ${gradName(graduateId)} to apply for ${job?.title}`);
-          if (graduateId === DEMO_GRADUATE_ID)
-            notify("graduate", "Invitation to apply", `${empName(CURRENT.employerId)} invited you to apply for ${job?.title}.`, "/graduate/jobs");
+        /* ---------- University ---------- */
+        createIntervention: (data) => {
+          addInterventionWithExperiment(data, "university");
+          notify("ceo", "New programme intervention", `${data.department} started "${data.title}".`, "/ceo");
+        },
+        saveCollaboration: (input) => {
+          const existing = input.id ? get().collaborations.find((c) => c.id === input.id) : undefined;
+          const c: CollaborationRecord = existing ? { ...existing, ...input, id: existing.id } : { ...input, id: uid("c") };
+          set((s) => ({ collaborations: existing ? s.collaborations.map((x) => (x.id === c.id ? c : x)) : [c, ...s.collaborations] }));
         },
 
-        saveOpportunity: (input) => {
-          const existing = input.id ? get().opportunities.find((o) => o.id === input.id) : undefined;
-          const o: Opportunity = existing
-            ? { ...existing, ...input, id: existing.id }
-            : { ...input, id: uid("o"), employerId: CURRENT.employerId, visible: true, createdAt: now().slice(0, 10) };
-          set((s) => ({ opportunities: existing ? s.opportunities.map((x) => (x.id === o.id ? o : x)) : [o, ...s.opportunities] }));
-          log("employer", "vacancy", `${empName(CURRENT.employerId)} ${existing ? "updated" : "published"} ${o.title}`);
-          if (!existing) notify("university", "New industry opportunity", `${empName(CURRENT.employerId)} published ${o.title}.`, "/university/collaboration");
+        /* ---------- Living Lab ---------- */
+        addInterview: (kind, record) => {
+          const r = { ...record, id: uid("iv"), recordedAt: now() };
+          if (kind === "graduate") set((s) => ({ graduateInterviews: [r as GraduateInterview, ...s.graduateInterviews] }));
+          if (kind === "employer") set((s) => ({ employerInterviews: [r as EmployerInterview, ...s.employerInterviews] }));
+          if (kind === "leadership") set((s) => ({ leadershipInterviews: [r as LeadershipInterview, ...s.leadershipInterviews] }));
         },
-        setOpportunityStatus: (id, status) => set((s) => ({ opportunities: s.opportunities.map((o) => (o.id === id ? { ...o, status } : o)) })),
-        deleteOpportunity: (id) =>
-          set((s) => ({
-            opportunities: s.opportunities.filter((o) => o.id !== id),
-            opportunityApplications: s.opportunityApplications.filter((a) => a.opportunityId !== id),
-          })),
-        updateEmployer: (patch) => {
-          set((s) => ({ employers: s.employers.map((e) => (e.id === CURRENT.employerId ? { ...e, ...patch } : e)) }));
-          log("employer", "account", `${empName(CURRENT.employerId)} updated their company profile`);
+        deleteInterview: (kind, id) => {
+          if (kind === "graduate") set((s) => ({ graduateInterviews: s.graduateInterviews.filter((x) => x.id !== id) }));
+          if (kind === "employer") set((s) => ({ employerInterviews: s.employerInterviews.filter((x) => x.id !== id) }));
+          if (kind === "leadership") set((s) => ({ leadershipInterviews: s.leadershipInterviews.filter((x) => x.id !== id) }));
+          set((s) => ({ insights: s.insights.map((i) => ({ ...i, quotes: i.quotes.filter((q) => q.interviewId !== id) })) }));
         },
-
-        /* ---------------- Collaboration ---------------- */
-        proposePartnership: ({ universityId, employerId, type, note, by }) => {
-          const exists = get().partnerships.find(
-            (p) => p.universityId === universityId && p.employerId === employerId && p.type === type && p.status !== "declined",
-          );
-          if (exists) return;
-          set((s) => ({
-            partnerships: [
-              { id: uid("pt"), universityId, employerId, type, note, status: "proposed", initiatedBy: by, createdAt: now().slice(0, 10) },
-              ...s.partnerships,
-            ],
-          }));
-          const text = by === "university"
-            ? `${uniName(universityId)} proposed a ${type.toLowerCase()} with ${empName(employerId)}`
-            : `${empName(employerId)} proposed a ${type.toLowerCase()} with ${uniName(universityId)}`;
-          log(by, "partnership", text);
-          if (by === "university" && employerId === CURRENT.employerId) notify("employer", "Partnership request", text + ".", "/employer/universities");
-          if (by === "employer" && universityId === CURRENT.universityId) notify("university", "Partnership request", text + ".", "/university/collaboration");
+        setInterviewConsent: (kind, id, consent) => {
+          const key = kind === "graduate" ? "graduateInterviews" : kind === "employer" ? "employerInterviews" : "leadershipInterviews";
+          set((s) => ({ [key]: (s[key] as { id: string }[]).map((x) => (x.id === id ? { ...x, consent } : x)) }) as Partial<AppState>);
+          // Without consent, quotes from that interview cannot be used.
+          if (consent !== "given") set((s) => ({ insights: s.insights.map((i) => ({ ...i, quotes: i.quotes.filter((q) => q.interviewId !== id) })) }));
         },
-
-        respondPartnership: (id, accept) => {
-          const p = get().partnerships.find((x) => x.id === id);
-          if (!p) return;
-          set((s) => ({ partnerships: s.partnerships.map((x) => (x.id === id ? { ...x, status: accept ? "active" : "declined" } : x)) }));
-          const responder = p.initiatedBy === "university" ? "employer" : "university";
-          const text = `${responder === "employer" ? empName(p.employerId) : uniName(p.universityId)} ${accept ? "accepted" : "declined"} the ${p.type.toLowerCase()} partnership`;
-          log(responder, "partnership", text);
-          if (responder === "employer" && p.universityId === CURRENT.universityId) notify("university", "Partnership response", text + ".", "/university/collaboration");
-          if (responder === "university" && p.employerId === CURRENT.employerId) notify("employer", "Partnership response", text + ".", "/employer/universities");
+        saveInsight: (input) => {
+          const existing = input.id ? get().insights.find((i) => i.id === input.id) : undefined;
+          const i: Insight = existing ? { ...existing, ...input, id: existing.id } : { ...input, id: uid("in"), quotes: [], createdAt: now() };
+          set((s) => ({ insights: existing ? s.insights.map((x) => (x.id === i.id ? i : x)) : [i, ...s.insights] }));
         },
-
-        /* ---------------- University ---------------- */
-        saveProgramme: (input) => {
-          const uni = get().universities.find((u) => u.id === CURRENT.universityId)!;
-          const existing = input.id ? get().programmes.find((p) => p.id === input.id) : undefined;
-          const p: Programme = existing
-            ? { ...existing, ...input, id: existing.id }
-            : { ...input, id: uid("p"), provider: uni.name, providerType: "university", providerId: uni.id, visible: true, createdAt: now().slice(0, 10) };
-          set((s) => ({ programmes: existing ? s.programmes.map((x) => (x.id === p.id ? p : x)) : [p, ...s.programmes] }));
-          log("university", "programme", `${uni.shortName} ${existing ? "updated" : "published"} ${p.title}`);
-          if (!existing) notify("graduate", "Training opportunity", `${uni.shortName} published ${p.title}.`, "/graduate/learning");
+        deleteInsight: (id) => set((s) => ({ insights: s.insights.filter((i) => i.id !== id) })),
+        addQuote: (insightId, interviewId, text) =>
+          set((s) => ({ insights: s.insights.map((i) => (i.id === insightId ? { ...i, quotes: [...i.quotes, { interviewId, text }] } : i)) })),
+        removeQuote: (insightId, index) =>
+          set((s) => ({ insights: s.insights.map((i) => (i.id === insightId ? { ...i, quotes: i.quotes.filter((_, k) => k !== index) } : i)) })),
+        saveExperiment: (input) => {
+          const existing = input.id ? get().experiments.find((e) => e.id === input.id) : undefined;
+          const e: Experiment = existing ? { ...existing, ...input, id: existing.id } : { ...input, id: uid("ex"), source: "lab", createdAt: now() };
+          set((s) => ({ experiments: existing ? s.experiments.map((x) => (x.id === e.id ? e : x)) : [e, ...s.experiments] }));
         },
-
-        /* ---------------- Admin ---------------- */
-        setAccountActive: (kind, id, active) => {
-          const protectedIds: string[] = [CURRENT.graduateId, CURRENT.employerId, CURRENT.universityId, CURRENT.adminId];
-          if (!active && protectedIds.includes(id)) return false;
-          if (kind === "graduate") set((s) => ({ graduates: s.graduates.map((g) => (g.id === id ? { ...g, active } : g)) }));
-          if (kind === "employer") set((s) => ({ employers: s.employers.map((e) => (e.id === id ? { ...e, active } : e)) }));
-          if (kind === "university") set((s) => ({ universities: s.universities.map((u) => (u.id === id ? { ...u, active } : u)) }));
-          if (kind === "admin") set((s) => ({ admins: s.admins.map((a) => (a.id === id ? { ...a, active } : a)) }));
-          log("admin", "account", `Administrator ${active ? "activated" : "deactivated"} a ${kind} account`);
-          return true;
-        },
-
-        decideEmployer: (id, approve, note) => {
-          set((s) => ({
-            employers: s.employers.map((e) => (e.id === id ? { ...e, status: approve ? "approved" : "rejected", statusNote: note } : e)),
-          }));
-          log("admin", "moderation", `Administrator ${approve ? "approved" : "rejected"} ${empName(id)}`);
-        },
-
-        moderateJob: (id, moderation, note) => {
-          const job = get().jobs.find((j) => j.id === id);
-          set((s) => ({ jobs: s.jobs.map((j) => (j.id === id ? { ...j, moderation, moderationNote: note } : j)) }));
-          if (job) {
-            log("admin", "moderation", `Administrator set "${job.title}" to ${moderation}`);
-            if (job.employerId === CURRENT.employerId)
-              notify("employer", "Listing review", `"${job.title}" was marked ${moderation} by the platform team.`, "/employer/vacancies");
-          }
-        },
-
-        setProgrammeVisible: (id, visible) => set((s) => ({ programmes: s.programmes.map((p) => (p.id === id ? { ...p, visible } : p)) })),
-        setOpportunityVisible: (id, visible) => set((s) => ({ opportunities: s.opportunities.map((o) => (o.id === id ? { ...o, visible } : o)) })),
-        resolveReport: (id, status) => {
-          set((s) => ({ reports: s.reports.map((r) => (r.id === id ? { ...r, status } : r)) }));
-          log("admin", "moderation", `Administrator ${status} a content report`);
-        },
-        addAnnouncement: (a) =>
-          set((s) => ({ announcements: [{ ...a, id: uid("an"), active: true, createdAt: now() }, ...s.announcements] })),
-        toggleAnnouncement: (id) =>
-          set((s) => ({ announcements: s.announcements.map((a) => (a.id === id ? { ...a, active: !a.active } : a)) })),
-        deleteAnnouncement: (id) => set((s) => ({ announcements: s.announcements.filter((a) => a.id !== id) })),
+        deleteExperiment: (id) => set((s) => ({ experiments: s.experiments.filter((e) => e.id !== id), ownIdea: s.ownIdea.experimentId === id ? { ...s.ownIdea, experimentId: undefined } : s.ownIdea })),
+        updateDiscovery: (id, patch) => set((s) => ({ discovery: s.discovery.map((r) => (r.id === id ? { ...r, ...patch } : r)) })),
+        addDiscoveryRow: () => set((s) => ({ discovery: [...s.discovery, { id: uid("d"), perspective: "", spokeTo: "", pain: "", feature: "", proof: "" }] })),
+        removeDiscoveryRow: (id) => set((s) => ({ discovery: s.discovery.filter((r) => r.id !== id) })),
+        updateChecklist: (id, patch) => set((s) => ({ checklist: s.checklist.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
+        setOwnIdea: (patch) => set((s) => ({ ownIdea: { ...s.ownIdea, ...patch } })),
       };
     },
     {
       name: STORAGE_KEY,
-      version: 3,
+      version: 1,
       storage: createJSONStorage(() => (typeof window === "undefined" ? undefined! : window.localStorage)),
       skipHydration: true,
       partialize: (s) => {
-        // Persist data only. Actions and the hydration flag are rebuilt on load.
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { hydrated, ...rest } = s;
         return Object.fromEntries(Object.entries(rest).filter(([, v]) => typeof v !== "function")) as Partial<AppState>;
       },
-      // Older saved shapes are discarded in favour of a fresh seed.
       migrate: () => ({ ...createSeed(), role: null }) as unknown as AppState,
       onRehydrateStorage: () => (state) => state?.setHydrated(),
     },

@@ -4,8 +4,8 @@ import type { TooltipContentProps } from "recharts";
 
 /** Chart colours, aligned with the design tokens. */
 export const C = {
-  brand: "#8fa7f0",
-  brandDeep: "#3b5bdb",
+  brand: "#8db4ff",
+  brandDeep: "#2f6bff",
   sand: "#d9c3a0",
   positive: "#7fc4a0",
   caution: "#e0b46e",

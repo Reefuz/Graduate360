@@ -126,7 +126,6 @@ const STATUS_TONE: Record<string, Tone> = {
   interview: "brand",
   offered: "positive",
   rejected: "danger",
-  withdrawn: "neutral",
   employed: "positive",
   underemployed: "caution",
   seeking: "brand",
@@ -150,6 +149,19 @@ const STATUS_TONE: Record<string, Tone> = {
   completed: "positive",
   planned: "neutral",
   done: "positive",
+  new: "danger",
+  under_review: "caution",
+  intervention: "brand",
+  running: "brand",
+  verified: "positive",
+  changes_requested: "caution",
+  assumption: "neutral",
+  validated: "positive",
+  invalidated: "danger",
+  given: "positive",
+  withdrawn: "danger",
+  not_started: "neutral",
+  answered: "positive",
 };
 
 export function StatusBadge({ status, label }: { status: string; label?: string }) {

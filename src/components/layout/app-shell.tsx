@@ -19,10 +19,10 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AmbientBackground } from "@/components/layout/ambient-background";
 import { Logo } from "@/components/layout/logo";
-import { NAV } from "@/components/layout/nav-config";
+import { NAV, isActive } from "@/components/layout/nav-config";
 import { Modal } from "@/components/dashboard/kit";
-import { ROLE_ICON } from "@/components/demo/role-cards";
 import { PERSONAS, ROLE_LABEL, personaInitials } from "@/data/personas";
+import { NON_NEGOTIABLES } from "@/data/framework";
 import { useAppStore, useHydrated } from "@/lib/store";
 import { timeAgo } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void })
   return (
     <nav aria-label="Primary" className="flex flex-col gap-0.5">
       {NAV[role].map((item) => {
-        const active = pathname === item.href || pathname.startsWith(item.href + "/");
+        const active = isActive(item, pathname);
         const Icon = item.icon;
         return (
           <Link
@@ -62,7 +62,7 @@ function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void })
 
 function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void }) {
   const persona = PERSONAS[role];
-  const Icon = ROLE_ICON[role];
+  const Icon = persona.icon;
   return (
     <div className="flex h-full flex-col gap-5 p-4">
       <div className="px-1.5 pt-1">
@@ -70,7 +70,7 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
       </div>
       <div className="rounded-2xl border border-sand/20 bg-sand/[0.06] p-3">
         <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sand">
-          <Icon className="size-3.5" /> {ROLE_LABEL[role]} environment
+          <Icon className="size-3.5" /> {persona.experience}
         </p>
         <p className="mt-1.5 truncate text-sm font-semibold text-white">{persona.name}</p>
         <p className="truncate text-xs text-muted-foreground">{persona.organisation}</p>
@@ -80,7 +80,7 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
       </div>
       <div className="flex items-start gap-2 rounded-2xl border border-white/10 bg-white/4 p-3 text-[11px] leading-relaxed text-muted-foreground">
         <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-sand" aria-hidden />
-        Stakeholder prototype. All people, companies and figures are fictional.
+        Interactive prototype. Made-up numbers are labelled SAMPLE DATA. No real accounts, data or verification.
       </div>
     </div>
   );
@@ -89,7 +89,7 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
 function DemoSwitcher({ role }: { role: Role }) {
   const router = useRouter();
   const setRole = useAppStore((s) => s.setRole);
-  const Icon = ROLE_ICON[role];
+  const Icon = PERSONAS[role].icon;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -107,13 +107,13 @@ function DemoSwitcher({ role }: { role: Role }) {
         <DropdownMenuGroup>
           <DropdownMenuLabel>Switch demo environment</DropdownMenuLabel>
           {ROLES.map((r) => {
-            const RIcon = ROLE_ICON[r];
+            const RIcon = PERSONAS[r].icon;
             return (
               <DropdownMenuItem
                 key={r}
                 onClick={() => {
                   setRole(r);
-                  router.push(`/${r}/dashboard`);
+                  router.push(`/${r}`);
                 }}
                 className="gap-3 py-2"
               >
@@ -121,7 +121,7 @@ function DemoSwitcher({ role }: { role: Role }) {
                   <RIcon className="size-4" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-sm font-medium">{ROLE_LABEL[r]}</span>
+                  <span className="text-sm font-medium">{PERSONAS[r].experience}</span>
                   <span className="truncate text-xs text-muted-foreground">{PERSONAS[r].name}</span>
                 </span>
                 {r === role && <Check className="size-4 text-sand" />}
@@ -207,24 +207,26 @@ function NotificationBell({ role }: { role: Role }) {
   );
 }
 
-function AnnouncementBar({ role }: { role: Role }) {
-  const announcements = useAppStore((s) => s.announcements);
-  const [dismissed, setDismissed] = useState<string[]>([]);
-  const a = announcements.find((x) => x.active && (x.audience === "all" || x.audience === role) && !dismissed.includes(x.id));
-  if (!a) return null;
+function RulesBar() {
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
   return (
-    <div className="glass mb-5 flex items-start gap-3 rounded-2xl px-4 py-3 text-sm">
+    <div className="glass mb-5 flex items-start gap-3 rounded-2xl px-4 py-2.5 text-xs">
       <Megaphone className="mt-0.5 size-4 shrink-0 text-sand" />
-      <p className="min-w-0 flex-1 text-white/90">
-        <span className="font-semibold text-white">{a.title}.</span> <span className="text-muted-foreground">{a.body}</span>
+      <p className="min-w-0 flex-1 leading-relaxed text-muted-foreground">
+        <span className="font-semibold text-white">Two non-negotiable rules. </span>
+        {NON_NEGOTIABLES.map((r, i) => (
+          <span key={r}>
+            <span className="font-mono text-sand">{i + 1}.</span> {r}{" "}
+          </span>
+        ))}
       </p>
-      <button type="button" onClick={() => setDismissed((d) => [...d, a.id])} aria-label="Dismiss announcement" className="text-muted-foreground hover:text-white">
+      <button type="button" onClick={() => setHidden(true)} aria-label="Hide rules" className="text-muted-foreground hover:text-white">
         <X className="size-4" />
       </button>
     </div>
   );
 }
-
 function PageSkeleton() {
   return (
     <div className="space-y-4" aria-busy="true" aria-label="Loading">
@@ -248,7 +250,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
   const [mobileOpen, setMobileOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const persona = PERSONAS[role];
-  const current = NAV[role].find((n) => pathname === n.href || pathname.startsWith(n.href + "/"));
+  const current = NAV[role].find((n) => isActive(n, pathname));
 
   useEffect(() => {
     setRole(role);
@@ -319,7 +321,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
         <main id="main" className="px-4 pb-12 pt-6 lg:pr-4">
           {hydrated ? (
             <>
-              <AnnouncementBar role={role} />
+              <RulesBar />
               {children}
             </>
           ) : (
@@ -332,7 +334,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Reset demo data?"
-        description="This restores the original sample dataset for all four environments. Applications, skill updates, vacancies and other changes made in this browser will be removed."
+        description="This restores the original sample dataset for all five experiences. Projects, verifications, requirements, alert actions, interviews, experiments, the discovery table and the checklist entered in this browser will be removed."
       >
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => setConfirmReset(false)}>

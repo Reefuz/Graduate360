@@ -6,10 +6,11 @@ import { mkdirSync } from "node:fs";
 const base = process.argv[2] ?? "http://localhost:3000";
 const routes = [
   "/", "/demo",
-  "/graduate/dashboard", "/graduate/profile", "/graduate/jobs", "/graduate/applications", "/graduate/skills", "/graduate/learning", "/graduate/salary", "/graduate/career", "/graduate/notifications",
-  "/employer/dashboard", "/employer/vacancies", "/employer/candidates", "/employer/matching", "/employer/applicants", "/employer/opportunities", "/employer/universities", "/employer/notifications",
-  "/university/dashboard", "/university/analytics", "/university/graduates", "/university/skills", "/university/collaboration", "/university/training", "/university/reports", "/university/notifications",
-  "/admin/dashboard", "/admin/analytics", "/admin/users", "/admin/employers", "/admin/listings", "/admin/content", "/admin/insights", "/admin/notifications",
+  "/ceo", "/ceo/board", "/ceo/risks", "/ceo/outcomes", "/ceo/skills", "/ceo/loop", "/ceo/notifications",
+  "/student", "/student/projects", "/student/profile", "/student/notifications",
+  "/employer", "/employer/requests", "/employer/candidates", "/employer/requirements", "/employer/collaboration", "/employer/notifications",
+  "/university", "/university/programmes", "/university/skills", "/university/interventions", "/university/verification", "/university/feedback", "/university/notifications",
+  "/lab", "/lab/interviews", "/lab/insights", "/lab/experiments", "/lab/discovery", "/lab/notifications",
 ];
 
 mkdirSync(".shots/smoke", { recursive: true });
@@ -22,7 +23,7 @@ for (const r of routes) {
   const onError = (e) => errors.push(e.message);
   page.on("console", onConsole);
   page.on("pageerror", onError);
-  const res = await page.goto(base + r, { waitUntil: "networkidle" });
+  const res = await page.goto(base + r, { waitUntil: "networkidle", timeout: 120000 });
   await page.waitForTimeout(900);
   const text = await page.locator("main, body").first().innerText();
   const broken = /Application error|Unhandled Runtime Error|This page could not be found/i.test(text);

@@ -1,0 +1,25 @@
+type Row = Record<string, string | number | null | undefined>;
+
+export function toCSV(rows: Row[]): string {
+  if (rows.length === 0) return "";
+  const headers = Object.keys(rows[0]);
+  const esc = (v: unknown) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [headers.join(","), ...rows.map((r) => headers.map((h) => esc(r[h])).join(","))].join("\n");
+}
+
+/** Downloads a CSV whose first line states that the content is SAMPLE DATA. */
+export function downloadCSV(filename: string, rows: Row[]) {
+  const note = "# SAMPLE DATA. Lebih Cukup Living Lab prototype. Fictional figures, not actual university or national performance.\n";
+  const blob = new Blob([note + toCSV(rows)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}

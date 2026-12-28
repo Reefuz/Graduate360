@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Graduate360 design system: "Ink & Glass".
-   Ink-navy canvas, neutral silver glass, one cobalt accent (brand),
+/* Lebih Cukup Living Lab design system: "Ink & Glass".
+   Ink-navy canvas, neutral silver glass, one electric-blue accent (brand),
    a warm sand highlight used sparingly, and muted semantic colours.
    Rules: no gradient text, no glow shadows, no animated colour blobs. */
 
@@ -50,8 +50,8 @@
   --color-ink-900: #0b111d;
   --color-ink-800: #121a2a;
   --color-ink-700: #1b2538;
-  --color-brand: #3b5bdb;        /* cobalt: buttons, active states */
-  --color-brand-soft: #8fa7f0;   /* cobalt on dark: icons, data, links */
+  --color-brand: #2f6bff;        /* electric blue: buttons, active states */
+  --color-brand-soft: #8db4ff;   /* soft blue on dark: icons, data, links */
   --color-sand: #d9c3a0;         /* warm highlight: eyebrows, emphasis */
   --color-positive: #7fc4a0;     /* muted sage for "met" or "growth" */
   --color-caution: #e0b46e;      /* muted amber for "gap" */
@@ -74,7 +74,7 @@
   --card-foreground: #eef1f6;
   --popover: #141c2c;
   --popover-foreground: #eef1f6;
-  --primary: #3b5bdb;
+  --primary: #2f6bff;
   --primary-foreground: #ffffff;
   --secondary: rgb(255 255 255 / 0.07);
   --secondary-foreground: #eef1f6;
@@ -85,8 +85,8 @@
   --destructive: #e57f7f;
   --border: rgb(255 255 255 / 0.1);
   --input: rgb(255 255 255 / 0.12);
-  --ring: #8fa7f0;
-  --chart-1: #8fa7f0;
+  --ring: #8db4ff;
+  --chart-1: #8db4ff;
   --chart-2: #d9c3a0;
   --chart-3: #7fc4a0;
   --chart-4: #c9d1df;
@@ -94,12 +94,12 @@
   --radius: 0.75rem;
   --sidebar: rgb(255 255 255 / 0.04);
   --sidebar-foreground: #eef1f6;
-  --sidebar-primary: #3b5bdb;
+  --sidebar-primary: #2f6bff;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgb(255 255 255 / 0.08);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #8fa7f0;
+  --sidebar-ring: #8db4ff;
 }
 
 @layer base {
@@ -117,7 +117,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: rgb(59 91 219 / 0.45);
+    background: rgb(47 107 255 / 0.45);
   }
   * {
     scrollbar-width: thin;

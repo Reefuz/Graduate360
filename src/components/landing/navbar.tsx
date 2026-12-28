@@ -9,9 +9,10 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { label: "The problems", href: "#problems" },
-  { label: "How it works", href: "#how" },
-  { label: "Ecosystem", href: "#ecosystem" },
+  { label: "The problem", href: "/#problem" },
+  { label: "Evidence", href: "/#evidence" },
+  { label: "Feedback loop", href: "/#loop" },
+  { label: "Modules", href: "/#modules" },
 ];
 
 export function LandingNavbar() {
@@ -22,13 +23,13 @@ export function LandingNavbar() {
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/8 hover:text-white"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -51,14 +52,14 @@ export function LandingNavbar() {
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <div className="mt-10 flex flex-col gap-1 px-4">
             {LINKS.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="rounded-2xl px-4 py-3 text-base font-medium text-white hover:bg-white/8"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <Link href="/demo" className={cn(buttonVariants({ size: "lg" }), "mt-4 h-11 rounded-2xl bg-brand text-white")}>
               Enter demo

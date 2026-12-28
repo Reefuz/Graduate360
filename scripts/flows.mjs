@@ -1,4 +1,4 @@
-// Dev helper: end-to-end checks of the cross-environment scenarios.
+// Dev helper: end-to-end checks of the cross-module scenarios in the brief.
 // Usage: node scripts/flows.mjs [baseUrl]
 import { chromium } from "playwright";
 
@@ -13,108 +13,126 @@ const check = (ok, msg) => {
   if (!ok) failed++;
 };
 const go = async (path) => {
-  await page.goto(base + path, { waitUntil: "networkidle" });
-  await page.waitForTimeout(700);
+  await page.goto(base + path, { waitUntil: "networkidle", timeout: 120000 });
+  await page.waitForTimeout(600);
 };
-const statValue = async (label) => (await page.locator(`p:text-is("${label}") >> xpath=../..`).locator("p").nth(1).innerText()).trim();
-const mainText = async () => page.locator("main").innerText();
+const main = () => page.locator("main").innerText();
+const modal = () => page.getByRole("dialog");
 
-// Fresh dataset
 await go("/");
 await page.evaluate(() => localStorage.clear());
 
-/* 1. Graduate raises SQL from Beginner to Advanced */
-await go("/employer/candidates");
-await page.selectOption("#cs", "sql");
+/* 1. Student adds a project and submits it; employer sees and verifies it */
+await go("/student/projects");
+await page.getByRole("button", { name: "Add project" }).first().click();
+await page.fill("#pf-t", "Google Ads test for a student society");
+await page.fill("#pf-d", "Ran a two-week search ad test with a RM50 budget and reported cost per sign-up.");
+await page.fill("#pf-r", "Campaign analyst");
+await modal().getByRole("button", { name: "Digital Analytics" }).click();
+await modal().getByRole("button", { name: "SEO and Search Marketing" }).click();
+await page.fill("#pf-url", "https://example.com/sample/ads-test");
+await modal().getByRole("button", { name: "Add project", exact: true }).click();
 await page.waitForTimeout(300);
-const before = (await mainText()).includes("Aisyah Rahman");
-check(!before, "Employer skill filter (SQL Intermediate+) excludes Aisyah before the update");
-
-await go("/graduate/skills");
-const readyBefore = Number(await statValue("Graduate Readiness Score"));
-const skillBefore = await statValue("Skill readiness for Data Analyst");
-const matchBefore = await statValue("Average job compatibility");
-await page.selectOption('select[aria-label="Your SQL level"]', "4");
-await page.waitForTimeout(600);
-const readyAfter = Number(await statValue("Graduate Readiness Score"));
-const skillAfter = await statValue("Skill readiness for Data Analyst");
-const matchAfter = await statValue("Average job compatibility");
-check(readyAfter > readyBefore, `Readiness recalculated ${readyBefore} -> ${readyAfter}`);
-check(skillAfter !== skillBefore, `Skill readiness recalculated ${skillBefore} -> ${skillAfter}`);
-check(matchAfter !== matchBefore, `Average job compatibility recalculated ${matchBefore} -> ${matchAfter}`);
-
-await go("/employer/candidates");
-await page.selectOption("#cs", "sql");
+const card = page.locator("div.rounded-2xl", { hasText: "Google Ads test for a student society" }).last();
+await card.getByRole("button", { name: "Submit for verification" }).click();
 await page.waitForTimeout(300);
-check((await mainText()).includes("Aisyah Rahman"), "Employer candidate discovery reflects Aisyah's new SQL level");
+check((await card.innerText()).includes("Awaiting verification"), "Student project submitted for verification");
+await go("/student");
+check((await main()).includes("Supported by evidence"), "Skills Passport shows evidence-supported skills");
 
-/* 2. Employer publishes a Data Analyst vacancy */
-await go("/graduate/jobs");
-const countBefore = Number((await page.getByText(/ of \d+ vacancies/).innerText()).match(/of (\d+)/)[1]);
-await go("/employer/vacancies");
-await page.getByRole("button", { name: "Create vacancy" }).first().click();
-await page.getByRole("button", { name: "Fill with a Data Analyst example" }).click();
-await page.getByRole("button", { name: "Publish vacancy" }).click();
-await page.waitForTimeout(500);
-await go("/graduate/jobs");
-const countAfter = Number((await page.getByText(/ of \d+ vacancies/).innerText()).match(/of (\d+)/)[1]);
-check(countAfter === countBefore + 1, `Marketplace vacancies ${countBefore} -> ${countAfter}`);
-check(await page.getByRole("button", { name: "Data Analyst", exact: true }).count() > 0, "New Data Analyst vacancy is visible to graduates");
+await go("/employer/requests");
+check((await main()).includes("Google Ads test for a student society"), "Request appears in the Employer Verification Portal");
+const req = page.locator("div.rounded-2xl", { hasText: "Google Ads test for a student society" }).last();
+await req.getByRole("button", { name: "Start review" }).click();
+await modal().getByLabel("I reviewed the evidence").check();
+await modal().getByLabel(/matches what I observed/).check();
+for (const k of ["technical", "problemSolving", "communication", "teamwork", "execution"]) await page.selectOption(`#rt-${k}`, "4");
+await page.fill("#rv-c", "Clear test design and honest reporting of results.");
+await modal().getByRole("button", { name: "Verify skills" }).click();
+await page.waitForTimeout(400);
+await go("/student/projects");
+const verified = page.locator("div.rounded-2xl", { hasText: "Google Ads test for a student society" }).last();
+check(/Verified by Daniel Lim/.test(await verified.innerText()), "Verification by the employer appears on the student's record");
+check(!(await verified.innerText()).includes("SAMPLE VERIFICATION"), "A real prototype verification is not labelled as sample");
+
+/* 2. Employer adds a missing competency; university skills gap reflects it */
 await go("/university/skills");
-check((await mainText()).includes("Power BI"), "University demand analytics include the vacancy's skills");
-
-/* 3. Graduate applies for a vacancy */
-await go("/graduate/jobs");
-await page.getByRole("button", { name: "Junior Data Analyst", exact: true }).first().click();
-await page.getByRole("button", { name: "Apply now" }).click();
-await page.getByRole("button", { name: "Submit application" }).click();
-await page.waitForTimeout(500);
-await go("/employer/applicants");
-check((await mainText()).includes("Aisyah Rahman"), "Application appears in the employer applicant list");
-await go("/admin/dashboard");
-check((await mainText()).includes("Aisyah Rahman applied for Junior Data Analyst"), "Admin activity feed records the application");
-
-/* 4. Employer shortlists; graduate sees it */
-await go("/employer/applicants");
-const aisyahRow = page.locator("tr", { hasText: "Aisyah Rahman" }).filter({ hasText: "Junior Data Analyst" });
-await aisyahRow.locator("select").selectOption("shortlisted");
-await page.waitForTimeout(400);
-await go("/graduate/applications");
-const card = page.locator("div.glass", { has: page.getByRole("button", { name: "Junior Data Analyst", exact: true }) });
-check((await card.innerText()).includes("Shortlisted"), "Graduate application tracker shows the employer's status change");
-await go("/graduate/notifications");
-check((await mainText()).includes("Junior Data Analyst at Nusantara Digital Sdn Bhd: Shortlisted"), "Graduate received a notification");
-
-/* 5. University publishes a training programme; graduate enrols */
-await go("/university/training");
-await page.getByRole("button", { name: "Publish programme" }).first().click();
-await page.fill("#pt", "Cloud Data Pipelines");
-await page.fill("#pd", "Build data pipelines on cloud services with real datasets.");
-await page.selectOption('select[aria-label="Add skill"]', "cloud");
-await page.getByRole("button", { name: "Add", exact: true }).click();
-await page.getByRole("button", { name: "Publish", exact: true }).click();
-await page.waitForTimeout(400);
-await go("/graduate/learning");
-await page.getByRole("tab", { name: /All programmes/ }).click();
-const prog = page.locator("div.glass", { hasText: "Cloud Data Pipelines" }).last();
-check((await prog.count()) > 0, "University programme appears in graduate learning");
-await prog.getByRole("button", { name: "Enrol" }).click();
+const before = (await main()).includes("Project Management");
+await go("/employer/requirements");
+await page.getByRole("button", { name: "Add a missing competency" }).click();
+await page.selectOption("#rq-s", "pm");
+await modal().getByRole("button", { name: "Marketing", exact: true }).click();
+await modal().getByRole("button", { name: "Save" }).click();
 await page.waitForTimeout(300);
-await go("/university/training");
-const uniCard = page.locator("div.glass", { hasText: "Cloud Data Pipelines" }).last();
-check(/1\s*Enrolled/.test(await uniCard.innerText()), "Enrolment appears in university training analytics");
+await go("/university/skills");
+check(!before && (await main()).includes("Project Management"), "New employer requirement appears in university skills gap analysis");
 
-/* 6. Persistence and reset */
+/* 3. University creates an intervention; it appears in the experiment tracker */
+await page.locator("li", { hasText: "Project Management" }).getByRole("button", { name: "Create intervention" }).first().click();
+await page.fill("#ui-b", "0 of 40 students (to be measured)");
+await page.fill("#ui-tg", "10 of 40 students");
+await modal().getByRole("button", { name: "Create intervention" }).click();
+await page.waitForTimeout(300);
+await go("/lab/experiments");
+check((await main()).includes("Practical project management workshop"), "University intervention appears in the Living Lab experiment tracker");
+
+/* 4. CEO assigns owner, reviews, records and completes an intervention */
+await go("/ceo");
+await page.getByRole("button", { name: "View details and act" }).first().click();
+await page.selectOption('select[aria-label="Assign owner"]', "Career Services");
+await modal().getByRole("button", { name: "Assign" }).click();
+await modal().getByRole("button", { name: "Mark as under review" }).click();
+await modal().getByRole("button", { name: "Record an intervention" }).click();
+await page.fill("#iv-g", "12 of 40 graduates reviewed with employers");
+await modal().getByRole("button", { name: "Save intervention" }).click();
+await page.waitForTimeout(300);
+await modal().getByRole("button", { name: "Mark intervention completed" }).click();
+await page.fill("#iv-a", "9 of 40 graduates reviewed");
+await page.fill("#iv-n", "Employers were slower to respond than planned.");
+await modal().getByRole("button", { name: "Mark completed" }).click();
+await page.waitForTimeout(300);
+const m = await modal().innerText();
+check(m.includes("Intervention completed") && m.includes("9 of 40 graduates reviewed"), "Alert shows completed status and measured outcome");
+await page.keyboard.press("Escape");
+await page.waitForTimeout(300);
+check((await main()).includes("Measured: 9 of 40 graduates reviewed"), "Dashboard 'one measurable result' reflects the outcome");
+await go("/lab/experiments");
+check((await main()).includes("9 of 40 graduates reviewed"), "Completed CEO intervention updates the linked experiment");
+
+/* 5. Team records a graduate interview; discovery table and progress update */
+await go("/lab/interviews");
+check((await main()).includes("0 / 10"), "Interview progress starts at zero");
+await page.fill("#g-code", "G-01");
+await page.fill("#g-year", "2024");
+await page.selectOption("#g-use", "no");
+await page.fill("#g-ans", "Not really yet. My job does not use my degree.");
+await page.fill("#g-ch", "Could not show employers what I had actually done.");
+await page.selectOption("#g-con", "given");
+await page.getByRole("button", { name: "Save interview" }).click();
+await page.waitForTimeout(300);
+check((await main()).includes("1 / 10"), "Graduate interview progress updates");
+await go("/lab/discovery");
+const clientRow = page.locator("tr", { has: page.locator('textarea[aria-label="Perspective for Client"]') });
+check((await clientRow.innerText()).includes("1 recorded"), "Discovery table shows the recorded interview");
+await clientRow.getByRole("button", { name: /Use latest pain/ }).click();
+await page.waitForTimeout(200);
+check((await page.locator('textarea[aria-label="Biggest pain we heard for Client"]').inputValue()).includes("Could not show employers"), "Pain point copied from the consented interview");
+
+/* Checklist and persistence */
+await page.locator('textarea[aria-label="Notes for question 1"]').fill("Final-year students first: they can act on it this semester.");
+await page.selectOption('select[aria-label="Status for question 1"]', "answered");
+await page.waitForTimeout(200);
+check((await main()).includes("1 of 8 answered"), "Checklist progress updates");
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(600);
-check((await mainText()).includes("Cloud Data Pipelines"), "Data persists after a browser refresh");
+check((await page.locator('textarea[aria-label="Notes for question 1"]').inputValue()).startsWith("Final-year"), "Checklist and table persist after refresh");
+
+/* Reset */
 await page.getByRole("button", { name: "Account menu" }).click();
 await page.getByRole("menuitem", { name: "Reset demo data" }).click();
 await page.getByRole("button", { name: "Reset data" }).click();
 await page.waitForTimeout(400);
-check(!(await mainText()).includes("Cloud Data Pipelines"), "Reset restores the original dataset");
-await go("/graduate/skills");
-check((await page.locator('select[aria-label="Your SQL level"]').inputValue()) === "1", "Reset restores Aisyah's SQL to Beginner");
+check((await page.locator('textarea[aria-label="Notes for question 1"]').inputValue()) === "", "Reset restores the blank checklist");
 
 check(errors.length === 0, `No runtime errors${errors.length ? ": " + errors.join(" | ") : ""}`);
 await browser.close();
