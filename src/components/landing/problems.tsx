@@ -33,7 +33,7 @@ const PROBLEMS: Problem[] = [
       "Smart Job Matching scores every vacancy with a transparent formula, then explains why a role is recommended and which skills are missing.",
     module: "Module 1 · Smart Job Matching",
     points: ["Qualification relevance 30%", "Skills compatibility 40%", "Experience 20% · Interests 10%"],
-    accent: "text-bloom bg-bloom/15",
+    accent: "text-brand-soft bg-brand/15",
     visual: "match",
   },
   {
@@ -45,7 +45,7 @@ const PROBLEMS: Problem[] = [
       "Salary Transparency compares pay by industry, role and qualification, and an interactive calculator shows disposable income and savings.",
     module: "Module 2 · Salary Transparency",
     points: ["Compare by industry and job title", "Rent, food and transport planner", "Instant disposable income"],
-    accent: "text-emerald-300 bg-emerald-400/15",
+    accent: "text-brand-soft bg-brand/15",
     visual: "salary",
   },
   {
@@ -57,7 +57,7 @@ const PROBLEMS: Problem[] = [
       "Skill Gap Analysis compares your proficiency with employer requirements, recommends training and updates your readiness as you learn.",
     module: "Module 3 · Skill Gap Analysis",
     points: ["Proficiency vs required level", "Personalised learning paths", "Live skill readiness"],
-    accent: "text-lilac bg-lilac/15",
+    accent: "text-brand-soft bg-brand/15",
     visual: "skills",
   },
   {
@@ -69,7 +69,7 @@ const PROBLEMS: Problem[] = [
       "The Collaboration Portal lets employers publish internships and projects while universities see demand, skill gaps and graduate outcomes.",
     module: "Module 4 · Collaboration Portal",
     points: ["Internships and trainee programmes", "Industry demand for universities", "Employer partnerships"],
-    accent: "text-fuchsia-300 bg-fuchsia-400/15",
+    accent: "text-brand-soft bg-brand/15",
     visual: "collab",
   },
   {
@@ -81,7 +81,7 @@ const PROBLEMS: Problem[] = [
       "The Career and Financial Tracker records salary history, milestones and savings, with a clearly labelled purchasing-power comparison.",
     module: "Module 5 · Career & Financial Tracker",
     points: ["Salary history and growth", "Milestones and savings goals", "Inflation-aware comparison"],
-    accent: "text-amber-300 bg-amber-300/15",
+    accent: "text-brand-soft bg-brand/15",
     visual: "finance",
   },
 ];
@@ -99,7 +99,7 @@ function Visual({ kind }: { kind: Problem["visual"] }) {
             <div key={t as string} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
               <span className="flex-1 text-xs text-white">{t}</span>
               <div className="h-1.5 w-20 rounded-full bg-white/10">
-                <div className="h-full rounded-full bg-gradient-to-r from-brand to-bloom" style={{ width: `${s}%` }} />
+                <div className="h-full rounded-full bg-brand" style={{ width: `${s}%` }} />
               </div>
               <span className="w-9 text-right font-mono text-xs font-bold text-white">{s}%</span>
             </div>
@@ -118,7 +118,7 @@ function Visual({ kind }: { kind: Problem["visual"] }) {
           ].map(([t, h]) => (
             <div key={t as string} className="flex h-full flex-1 flex-col items-center gap-1.5">
               <div className="flex w-full flex-1 items-end">
-                <div className="w-full rounded-t-lg bg-gradient-to-t from-emerald-500/40 to-emerald-300/90" style={{ height: `${h}%` }} />
+                <div className="w-full rounded-t-lg bg-brand" style={{ height: `${h}%` }} />
               </div>
               <span className="text-[10px] text-muted-foreground">{t}</span>
             </div>
@@ -138,7 +138,7 @@ function Visual({ kind }: { kind: Problem["visual"] }) {
               <span className="w-24 text-white/90">{t}</span>
               <div className="relative h-1.5 flex-1 rounded-full bg-white/10">
                 <div
-                  className={cn("h-full rounded-full", (have as number) >= (need as number) ? "bg-emerald-400" : "bg-amber-300")}
+                  className={cn("h-full rounded-full", (have as number) >= (need as number) ? "bg-positive" : "bg-sand")}
                   style={{ width: `${((have as number) / 5) * 100}%` }}
                 />
                 <span className="absolute top-1/2 h-3 w-0.5 -translate-y-1/2 rounded bg-white/70" style={{ left: `${((need as number) / 5) * 100}%` }} />
@@ -188,8 +188,8 @@ export function Problems() {
     <section id="problems" className="scroll-mt-24 px-4 py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-bloom">Five problems, one platform</p>
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-sand">Five problems, one platform</p>
+          <h2 className="font-display text-balance text-4xl font-normal tracking-[-0.01em] text-white sm:text-5xl">
             What holds Malaysian graduates back, and how Graduate360 responds
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -214,7 +214,7 @@ export function Problems() {
                     <h3 className="text-xl font-bold text-white sm:text-2xl">{p.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.problem}</p>
                     <div className="mt-5 rounded-2xl border border-brand/25 bg-brand/[0.08] p-4">
-                      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-bloom">
+                      <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sand">
                         <ArrowRight className="size-3.5" /> Graduate360 response
                       </p>
                       <p className="text-sm leading-relaxed text-white/90">{p.solution}</p>
@@ -227,7 +227,7 @@ export function Problems() {
                       ))}
                     </ul>
                   </div>
-                  <div className={cn("rounded-2xl border border-white/10 bg-night-900/50 p-5", i % 2 === 1 && "lg:order-1")}>
+                  <div className={cn("rounded-2xl border border-white/10 bg-ink-900/50 p-5", i % 2 === 1 && "lg:order-1")}>
                     <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{p.module}</p>
                     <Visual kind={p.visual} />
                     <p className="mt-4 text-[11px] text-muted-foreground">Illustrative prototype visual.</p>

@@ -46,7 +46,7 @@ function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void })
             )}
           >
             {active && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-brand" />}
-            <Icon className={cn("size-[18px] shrink-0", active ? "text-bloom" : "group-hover:text-bloom")} />
+            <Icon className={cn("size-[18px] shrink-0", active ? "text-sand" : "group-hover:text-sand")} />
             {item.label}
           </Link>
         );
@@ -63,15 +63,15 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
         <Logo href="/" />
       </div>
       <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-bloom">{ROLE_LABEL[role]} demo</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sand">{ROLE_LABEL[role]} demo</p>
         <p className="mt-1 truncate text-sm font-semibold text-white">{persona.name}</p>
         <p className="truncate text-xs text-muted-foreground">{persona.organisation}</p>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <NavLinks role={role} onNavigate={onNavigate} />
       </div>
-      <div className="flex items-start gap-2 rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] p-3 text-[11px] leading-relaxed text-amber-100/90">
-        <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-amber-300" aria-hidden />
+      <div className="flex items-start gap-2 rounded-2xl border border-sand/20 bg-sand/[0.07] p-3 text-[11px] leading-relaxed text-sand/90">
+        <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-sand" aria-hidden />
         Stakeholder prototype. All people, companies and figures are fictional.
       </div>
     </div>
@@ -104,7 +104,7 @@ function RoleSwitcher({ role }: { role: Role }) {
                 <span className="text-sm font-medium">{ROLE_LABEL[r]}</span>
                 <span className="truncate text-xs text-muted-foreground">{PERSONAS[r].name}</span>
               </span>
-              {r === role && <Check className="size-4 text-bloom" />}
+              {r === role && <Check className="size-4 text-sand" />}
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
@@ -131,7 +131,7 @@ function NotificationBell({ role }: { role: Role }) {
       >
         <Bell className="size-[18px]" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white shadow-[0_0_12px_#7c6bff]">
+          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">
             {unread}
           </span>
         )}
@@ -144,7 +144,7 @@ function NotificationBell({ role }: { role: Role }) {
               type="button"
               onClick={() => markAll(role)}
               disabled={unread === 0}
-              className="text-xs font-medium text-bloom hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
+              className="text-xs font-medium text-sand hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
             >
               Mark all read
             </button>
@@ -225,7 +225,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
 
       {/* Mobile drawer */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" showCloseButton className="w-72 border-white/10 bg-night-800/95 p-0 backdrop-blur-xl">
+        <SheetContent side="left" showCloseButton className="w-72 border-white/10 bg-ink-800/95 p-0 backdrop-blur-xl">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SidebarBody role={role} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
@@ -247,14 +247,14 @@ export function AppShell({ role, children }: { role: Role; children: React.React
               <p className="truncate text-sm font-semibold text-white">{current?.label ?? "Graduate360"}</p>
               <p className="hidden truncate text-xs text-muted-foreground sm:block">{current?.description}</p>
             </div>
-            <span className="hidden items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-1 text-[11px] font-medium text-amber-100 md:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-sand/25 bg-sand/10 px-2.5 py-1 text-[11px] font-medium text-sand md:inline-flex">
               <FlaskConical className="size-3" /> Prototype data
             </span>
             <NotificationBell role={role} />
             <RoleSwitcher role={role} />
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-brand to-lilac text-sm font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid size-10 place-items-center rounded-2xl bg-brand text-sm font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Account menu"
               >
                 {persona.initials}

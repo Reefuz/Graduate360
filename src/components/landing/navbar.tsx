@@ -36,7 +36,7 @@ export function LandingNavbar() {
             href="/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-10 rounded-full bg-brand px-5 text-sm font-semibold text-white shadow-[0_0_24px_-4px_#7c6bff] hover:bg-brand/90",
+              "h-10 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand/90",
             )}
           >
             Enter demo
@@ -47,7 +47,7 @@ export function LandingNavbar() {
         </div>
       </div>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="right" className="w-72 border-white/10 bg-night-800/95 backdrop-blur-xl">
+        <SheetContent side="right" className="w-72 border-white/10 bg-ink-800/95 backdrop-blur-xl">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <div className="mt-10 flex flex-col gap-1 px-4">
             {LINKS.map((l) => (

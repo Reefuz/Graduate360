@@ -15,11 +15,11 @@ export function PrototypeNotice({
   return (
     <p
       className={cn(
-        "inline-flex items-start gap-2 rounded-xl border border-amber-300/20 bg-amber-300/[0.07] px-3 py-1.5 text-xs leading-relaxed text-amber-100/90",
+        "inline-flex items-start gap-2 rounded-xl border border-sand/20 bg-sand/[0.07] px-3 py-1.5 text-xs leading-relaxed text-sand/90",
         className,
       )}
     >
-      <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-amber-300" aria-hidden />
+      <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-sand" aria-hidden />
       <span>{children}</span>
     </p>
   );

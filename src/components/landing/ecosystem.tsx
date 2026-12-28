@@ -21,7 +21,7 @@ const ROLES: RoleCard[] = [
     title: "Graduates",
     benefit: "Know where you stand and what to do next.",
     items: ["Readiness Score", "Matched jobs with reasons", "Skill gap coaching", "Salary and savings planner"],
-    tone: "text-bloom bg-bloom/15",
+    tone: "text-brand-soft bg-brand/15",
   },
   {
     href: "/employer/dashboard",
@@ -37,7 +37,7 @@ const ROLES: RoleCard[] = [
     title: "Universities",
     benefit: "See outcomes, gaps and industry demand.",
     items: ["Employment analytics", "Common skill gaps", "Industry requirements", "Employer connections"],
-    tone: "text-lilac bg-lilac/15",
+    tone: "text-brand-soft bg-brand/15",
   },
   {
     href: "/admin/dashboard",
@@ -45,7 +45,7 @@ const ROLES: RoleCard[] = [
     title: "Administrators",
     benefit: "Keep the ecosystem trusted and healthy.",
     items: ["Approve employers", "Moderate listings", "Platform analytics", "User management"],
-    tone: "text-emerald-300 bg-emerald-400/15",
+    tone: "text-brand-soft bg-brand/15",
   },
 ];
 
@@ -70,7 +70,7 @@ function Card({ r }: { r: RoleCard }) {
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-xs font-semibold text-bloom">Open {r.title.toLowerCase()} demo</p>
+        <p className="mt-5 text-xs font-semibold text-sand">Open {r.title.toLowerCase()} demo</p>
       </Link>
     </GlassCard>
   );
@@ -81,8 +81,8 @@ export function Ecosystem() {
     <section id="ecosystem" className="scroll-mt-24 px-4 py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-bloom">The platform ecosystem</p>
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-sand">The platform ecosystem</p>
+          <h2 className="font-display text-balance text-4xl font-normal tracking-[-0.01em] text-white sm:text-5xl">
             Four communities, one shared data layer
           </h2>
           <p className="mt-4 text-muted-foreground">
@@ -99,9 +99,9 @@ export function Ecosystem() {
 
           <Reveal className="hidden items-center justify-center lg:flex">
             <div className="relative grid size-56 place-items-center">
-              <div className="absolute inset-0 animate-[spin_40s_linear_infinite] rounded-full border border-dashed border-brand/40" />
-              <div className="absolute inset-6 animate-[spin_28s_linear_infinite_reverse] rounded-full border border-dashed border-bloom/30" />
-              <div className="glass glass-strong grid size-32 place-items-center rounded-full shadow-[0_0_60px_-10px_#7c6bff]">
+              <div className="absolute inset-0 rounded-full border border-white/10" />
+              <div className="absolute inset-6 rounded-full border border-dashed border-white/10" />
+              <div className="glass glass-strong grid size-32 place-items-center rounded-full">
                 <LogoMark className="size-14" />
               </div>
               <span className="glass absolute -top-1 rounded-full px-3 py-1 text-[11px] font-medium text-white">Skills</span>
