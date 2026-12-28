@@ -42,3 +42,5 @@ next-env.d.ts
 
 # visual QA screenshots
 /.shots/
+.vercel
+.env*
