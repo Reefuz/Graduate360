@@ -45,8 +45,8 @@ function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void })
                 : "text-muted-foreground hover:bg-white/7 hover:text-white",
             )}
           >
-            {active && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-electric" />}
-            <Icon className={cn("size-[18px] shrink-0", active ? "text-cyan-glow" : "group-hover:text-cyan-glow")} />
+            {active && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-brand" />}
+            <Icon className={cn("size-[18px] shrink-0", active ? "text-bloom" : "group-hover:text-bloom")} />
             {item.label}
           </Link>
         );
@@ -63,7 +63,7 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
         <Logo href="/" />
       </div>
       <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-glow">{ROLE_LABEL[role]} demo</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-bloom">{ROLE_LABEL[role]} demo</p>
         <p className="mt-1 truncate text-sm font-semibold text-white">{persona.name}</p>
         <p className="truncate text-xs text-muted-foreground">{persona.organisation}</p>
       </div>
@@ -86,7 +86,7 @@ function RoleSwitcher({ role }: { role: Role }) {
         className="glass flex h-10 items-center gap-2 rounded-2xl px-3 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Switch demo role"
       >
-        <span className="grid size-6 place-items-center rounded-lg bg-electric/30 text-[11px] font-bold text-white">
+        <span className="grid size-6 place-items-center rounded-lg bg-brand/30 text-[11px] font-bold text-white">
           {PERSONAS[role].initials}
         </span>
         <span className="hidden sm:inline">{ROLE_LABEL[role]}</span>
@@ -104,7 +104,7 @@ function RoleSwitcher({ role }: { role: Role }) {
                 <span className="text-sm font-medium">{ROLE_LABEL[r]}</span>
                 <span className="truncate text-xs text-muted-foreground">{PERSONAS[r].name}</span>
               </span>
-              {r === role && <Check className="size-4 text-cyan-glow" />}
+              {r === role && <Check className="size-4 text-bloom" />}
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
@@ -131,7 +131,7 @@ function NotificationBell({ role }: { role: Role }) {
       >
         <Bell className="size-[18px]" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-electric px-1 text-[10px] font-bold text-white shadow-[0_0_12px_#3b82ff]">
+          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white shadow-[0_0_12px_#7c6bff]">
             {unread}
           </span>
         )}
@@ -144,7 +144,7 @@ function NotificationBell({ role }: { role: Role }) {
               type="button"
               onClick={() => markAll(role)}
               disabled={unread === 0}
-              className="text-xs font-medium text-cyan-glow hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
+              className="text-xs font-medium text-bloom hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
             >
               Mark all read
             </button>
@@ -163,7 +163,7 @@ function NotificationBell({ role }: { role: Role }) {
                 if (n.href) router.push(n.href);
               }}
             >
-              <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.read ? "bg-white/20" : "bg-electric")} />
+              <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.read ? "bg-white/20" : "bg-brand")} />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="truncate text-sm font-semibold text-white">{n.title}</span>
@@ -213,7 +213,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
       <AmbientBackground />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-electric focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
@@ -225,7 +225,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
 
       {/* Mobile drawer */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" showCloseButton className="w-72 border-white/10 bg-navy-800/95 p-0 backdrop-blur-xl">
+        <SheetContent side="left" showCloseButton className="w-72 border-white/10 bg-night-800/95 p-0 backdrop-blur-xl">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SidebarBody role={role} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
@@ -254,7 +254,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
             <RoleSwitcher role={role} />
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-electric to-violet-glow text-sm font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-brand to-lilac text-sm font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Account menu"
               >
                 {persona.initials}

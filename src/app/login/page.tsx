@@ -17,9 +17,9 @@ const ICON: Record<Role, LucideIcon> = {
   admin: ShieldCheck,
 };
 const TONE: Record<Role, string> = {
-  graduate: "text-cyan-glow bg-cyan-glow/15",
-  employer: "text-electric bg-electric/20",
-  university: "text-violet-glow bg-violet-glow/15",
+  graduate: "text-bloom bg-bloom/15",
+  employer: "text-brand bg-brand/20",
+  university: "text-lilac bg-lilac/15",
   admin: "text-emerald-300 bg-emerald-400/15",
 };
 
@@ -36,7 +36,7 @@ export default function LoginPage() {
         </div>
 
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-glow">Stakeholder demonstration</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-bloom">Stakeholder demonstration</p>
           <h1 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">Choose a demo environment</h1>
           <p className="mt-3 text-muted-foreground">
             No registration or password. Pick a role to explore the platform as that user. You can switch roles at any time from
@@ -62,7 +62,7 @@ export default function LoginPage() {
                 <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
 
                 <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3">
-                  <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-electric to-violet-glow text-sm font-bold text-white">
+                  <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-lilac text-sm font-bold text-white">
                     {p.initials}
                   </span>
                   <div className="min-w-0">
@@ -82,7 +82,7 @@ export default function LoginPage() {
 
                 <Link
                   href={`/${role}/dashboard`}
-                  className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-electric px-5 text-sm font-semibold text-white shadow-[0_0_28px_-8px_#3b82ff] transition-colors hover:bg-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-sm font-semibold text-white shadow-[0_0_28px_-8px_#7c6bff] transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   Enter demo as {ROLE_LABEL[role].toLowerCase()} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>

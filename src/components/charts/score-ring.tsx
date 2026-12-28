@@ -36,9 +36,9 @@ export function ScoreRing({ value, size = 220, stroke = 14, label, sublabel, cla
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90 overflow-visible">
         <defs>
           <linearGradient id={`ring-${id}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4fd8f5" />
-            <stop offset="55%" stopColor="#3b82ff" />
-            <stop offset="100%" stopColor="#9b8cff" />
+            <stop offset="0%" stopColor="#ff9ecb" />
+            <stop offset="55%" stopColor="#8b7bff" />
+            <stop offset="100%" stopColor="#5eead4" />
           </linearGradient>
           <filter id={`glow-${id}`} x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="5" result="b" />
@@ -69,7 +69,7 @@ export function ScoreRing({ value, size = 220, stroke = 14, label, sublabel, cla
           {Math.round(shown)}
         </span>
         {showMax && <span className="mt-1 text-xs font-medium text-muted-foreground">out of 100</span>}
-        {sublabel && <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-glow">{sublabel}</span>}
+        {sublabel && <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-bloom">{sublabel}</span>}
       </div>
     </div>
   );

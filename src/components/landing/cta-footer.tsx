@@ -12,7 +12,7 @@ export function CallToAction() {
     <section className="px-4 py-24">
       <Reveal>
         <GlassCard strong pad="lg" className="relative mx-auto max-w-4xl overflow-hidden text-center">
-          <div aria-hidden className="absolute -top-24 left-1/2 -z-10 size-72 -translate-x-1/2 rounded-full bg-electric/40 blur-[90px]" />
+          <div aria-hidden className="absolute -top-24 left-1/2 -z-10 size-72 -translate-x-1/2 rounded-full bg-brand/40 blur-[90px]" />
           <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
             See the platform from every side
           </h2>
@@ -25,7 +25,7 @@ export function CallToAction() {
               href="/login"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-12 rounded-full bg-electric px-8 text-base font-semibold text-white shadow-[0_0_36px_-6px_#3b82ff] hover:bg-electric/90",
+                "h-12 rounded-full bg-brand px-8 text-base font-semibold text-white shadow-[0_0_36px_-6px_#7c6bff] hover:bg-brand/90",
               )}
             >
               Enter the demo <ArrowRight className="size-4" />

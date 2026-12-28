@@ -17,7 +17,7 @@ export function PageHeader({
     <div className={cn("mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="min-w-0">
         {eyebrow && (
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-glow">{eyebrow}</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-bloom">{eyebrow}</p>
         )}
         <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
         {description && <div className="mt-1.5 max-w-2xl text-sm text-muted-foreground">{description}</div>}

@@ -20,7 +20,7 @@ export function PlatformPreview() {
 
   return (
     <div className="relative mx-auto w-full max-w-[34rem]" aria-hidden>
-      <div className="absolute -inset-10 -z-10 rounded-full bg-electric/25 blur-[90px]" />
+      <div className="absolute -inset-10 -z-10 rounded-full bg-brand/25 blur-[90px]" />
 
       {/* Main window */}
       <motion.div
@@ -39,7 +39,7 @@ export function PlatformPreview() {
         <div className="grid grid-cols-[auto_1fr] items-center gap-5">
           <ScoreRing value={78} size={132} stroke={11} showMax={false} sublabel="Ready" />
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-cyan-glow">Graduate Readiness</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-bloom">Graduate Readiness</p>
             {[
               ["Academic", 85],
               ["Skills", 72],
@@ -53,7 +53,7 @@ export function PlatformPreview() {
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-electric to-cyan-glow"
+                    className="h-full rounded-full bg-gradient-to-r from-brand to-bloom"
                     initial={reduce ? false : { width: 0 }}
                     animate={{ width: `${v}%` }}
                     transition={{ duration: 1.2, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -69,7 +69,7 @@ export function PlatformPreview() {
             {BARS.map((h, i) => (
               <motion.div
                 key={i}
-                className="flex-1 rounded-t-md bg-gradient-to-t from-electric/40 to-cyan-glow/90"
+                className="flex-1 rounded-t-md bg-gradient-to-t from-brand/40 to-bloom/90"
                 initial={reduce ? false : { height: 0 }}
                 animate={{ height: `${h}%` }}
                 transition={{ duration: 0.9, delay: 0.9 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
@@ -89,8 +89,8 @@ export function PlatformPreview() {
       <motion.div {...float(0.4, 7)} className="absolute -left-4 -top-6 hidden w-56 sm:block sm:-left-10">
         <div className="glass glass-strong rounded-2xl p-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-electric/25">
-              <Briefcase className="size-4 text-cyan-glow" />
+            <span className="grid size-9 place-items-center rounded-xl bg-brand/25">
+              <Briefcase className="size-4 text-bloom" />
             </span>
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-white">Junior Data Analyst</p>
@@ -106,7 +106,7 @@ export function PlatformPreview() {
       {/* Floating skill gap card */}
       <motion.div {...float(1.2, 8)} className="absolute -bottom-10 -right-2 hidden w-60 sm:-right-8 sm:block">
         <div className="glass glass-strong rounded-2xl p-3.5">
-          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-glow">
+          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-lilac">
             <Sparkles className="size-3" /> Skill gap
           </p>
           <div className="space-y-2">
@@ -128,7 +128,7 @@ export function PlatformPreview() {
 
       <motion.div {...float(0.8, 6)} className="absolute -right-3 top-10 hidden sm:block">
         <div className="glass glass-strong flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold text-white">
-          <BadgeCheck className="size-4 text-cyan-glow" /> Shortlisted
+          <BadgeCheck className="size-4 text-bloom" /> Shortlisted
         </div>
       </motion.div>
     </div>

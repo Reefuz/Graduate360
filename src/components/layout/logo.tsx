@@ -7,12 +7,12 @@ export function LogoMark({ className }: { className?: string }) {
     <svg viewBox="0 0 40 40" className={cn("size-9", className)} aria-hidden>
       <defs>
         <linearGradient id="g360-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6aa3ff" />
-          <stop offset="1" stopColor="#4fd8f5" />
+          <stop offset="0" stopColor="#a897ff" />
+          <stop offset="1" stopColor="#ff9ecb" />
         </linearGradient>
         <linearGradient id="g360-b" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#3b82ff" />
-          <stop offset="1" stopColor="#9b8cff" />
+          <stop offset="0" stopColor="#7c6bff" />
+          <stop offset="1" stopColor="#c4b0ff" />
         </linearGradient>
       </defs>
       <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#g360-b)" opacity="0.25" />
@@ -30,7 +30,7 @@ export function Logo({ href = "/", className, compact = false }: { href?: string
       <LogoMark />
       {!compact && (
         <span className="text-[1.15rem] font-bold tracking-tight text-white">
-          Graduate<span className="text-gradient-blue">360</span>
+          Graduate<span className="text-gradient-brand">360</span>
         </span>
       )}
     </Link>

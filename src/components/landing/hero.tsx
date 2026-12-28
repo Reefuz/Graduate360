@@ -24,8 +24,8 @@ export function Hero() {
             className="glass mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-white/90"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan-glow opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-cyan-glow" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-bloom opacity-70" />
+              <span className="relative inline-flex size-2 rounded-full bg-bloom" />
             </span>
             Graduate employability ecosystem for Malaysia
           </motion.p>
@@ -34,7 +34,7 @@ export function Hero() {
             {...item(1, reduce)}
             className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.1rem] xl:text-[3.4rem]"
           >
-            Bridging Graduate Potential with <span className="text-gradient-blue">Industry Opportunities.</span>
+            Bridging Graduate Potential with <span className="text-gradient-brand">Industry Opportunities.</span>
           </motion.h1>
 
           <motion.p {...item(2, reduce)} className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -47,7 +47,7 @@ export function Hero() {
               href="/login"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-12 rounded-full bg-electric px-7 text-base font-semibold text-white shadow-[0_0_36px_-6px_#3b82ff] hover:bg-electric/90",
+                "h-12 rounded-full bg-brand px-7 text-base font-semibold text-white shadow-[0_0_36px_-6px_#7c6bff] hover:bg-brand/90",
               )}
             >
               Explore the demo <ArrowRight className="size-4" />
@@ -56,7 +56,7 @@ export function Hero() {
               href="#how"
               className={cn(buttonVariants({ variant: "outline", size: "lg" }), "glass h-12 rounded-full border-white/15 px-6 text-base text-white")}
             >
-              <PlayCircle className="size-4 text-cyan-glow" /> See how it works
+              <PlayCircle className="size-4 text-bloom" /> See how it works
             </a>
           </motion.div>
 
