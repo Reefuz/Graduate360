@@ -282,3 +282,148 @@ export interface AppNotification {
   read: boolean;
   href?: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Graduate360 verification backend types (add-on)                           */
+/* Added to support the curated verification backend (src/lib/** and          */
+/* src/app/api/**). These are additive: no existing types were modified.     */
+/* -------------------------------------------------------------------------- */
+
+export type EducationLevel = "diploma" | "bachelor" | "master" | "phd";
+export const EDUCATION_LABEL: Record<EducationLevel, string> = {
+  diploma: "Diploma",
+  bachelor: "Bachelor's degree",
+  master: "Master's degree",
+  phd: "PhD",
+};
+export const EDUCATION_RANK: Record<EducationLevel, number> = { diploma: 1, bachelor: 2, master: 3, phd: 4 };
+
+export type EmploymentStatus = "employed" | "underemployed" | "seeking" | "unemployed" | "further_study";
+export const EMPLOYMENT_LABEL: Record<EmploymentStatus, string> = {
+  employed: "Employed",
+  underemployed: "Underemployed",
+  seeking: "Seeking employment",
+  unemployed: "Unemployed",
+  further_study: "Further studies",
+};
+
+export type EmploymentType = "Full-time" | "Contract" | "Part-time" | "Graduate trainee" | "Internship";
+export const EMPLOYMENT_TYPES: EmploymentType[] = ["Full-time", "Contract", "Part-time", "Graduate trainee", "Internship"];
+
+export type Location = "Kuala Lumpur" | "Selangor" | "Penang" | "Johor Bahru";
+export const LOCATIONS: Location[] = ["Kuala Lumpur", "Selangor", "Penang", "Johor Bahru"];
+
+export type Industry =
+  | "Technology"
+  | "Finance"
+  | "Logistics"
+  | "Manufacturing"
+  | "Healthcare"
+  | "Marketing & Media"
+  | "Retail"
+  | "Energy";
+export const INDUSTRIES: Industry[] = [
+  "Technology",
+  "Finance",
+  "Logistics",
+  "Manufacturing",
+  "Healthcare",
+  "Marketing & Media",
+  "Retail",
+  "Energy",
+];
+
+export interface Requirement {
+  skillId: string;
+  level: Level;
+  importance: "required" | "preferred";
+}
+
+export interface Graduate {
+  id: string;
+  name: string;
+  universityId: string;
+  faculty: string;
+  programme: string;
+  fieldId: string;
+  level: EducationLevel;
+  graduationYear: number;
+  cgpa: number;
+  location: Location;
+  skills: Record<string, Level>;
+  experienceMonths: number;
+  interests: string[];
+  employmentStatus: EmploymentStatus;
+  currentTitle?: string;
+  currentEmployer?: string;
+  currentSalary: number | null;
+  expectedSalary: number;
+  active: boolean;
+  discoverable: boolean;
+  bio?: string;
+  avatar?: string;
+  resumeName?: string;
+  email: string;
+  registeredAt: string;
+}
+
+export interface StudyField {
+  id: string;
+  name: string;
+  group: "computing" | "business" | "engineering" | "communication" | "health";
+}
+
+export interface CareerCategory {
+  id: string;
+  name: string;
+  industries: Industry[];
+}
+
+export interface Budget {
+  income: number;
+  rent: number;
+  food: number;
+  transport: number;
+  utilities: number;
+  other: number;
+  savingsCommitment: number;
+}
+
+export interface EmploymentRecord {
+  id: string;
+  title: string;
+  employer: string;
+  type: EmploymentType;
+  start: string;
+  end?: string;
+  fieldRelevant: boolean;
+}
+
+export interface SalaryRecord {
+  id: string;
+  date: string;
+  amount: number;
+  note: string;
+}
+
+export interface Job {
+  id: string;
+  employerId: string;
+  title: string;
+  department: string;
+  industry: Industry;
+  categoryId: string;
+  location: Location;
+  employmentType: EmploymentType;
+  salaryMin: number;
+  salaryMax: number;
+  minEducation: EducationLevel;
+  fieldIds: string[];
+  minExperienceMonths: number;
+  requirements: Requirement[];
+  description: string;
+  status: "published" | "paused" | "draft";
+  moderation: "approved" | "pending" | "rejected" | "suspended";
+  moderationNote?: string;
+  postedAt: string;
+}
