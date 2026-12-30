@@ -137,6 +137,7 @@ const STATUS_TONE: Record<string, Tone> = {
   approved: "positive",
   pending: "caution",
   suspended: "danger",
+  invited: "caution",
   active: "positive",
   inactive: "neutral",
   proposed: "caution",

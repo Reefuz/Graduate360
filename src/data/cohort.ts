@@ -23,7 +23,7 @@ interface Profile {
 const PROFILES: Record<string, Profile> = {
   cs: { employment: [92, 93, 91, 92], match: [80, 82, 81, 83], ready: [30, 32, 31, 34], salaryMatched: 4200, salaryMismatched: 2400, skills: { python: 3.6, webdev: 3.4, sql: 3.1, cloud: 2.2, problem: 3.4, teamwork: 3.5, communication: 3.0 } },
   ds: { employment: [90, 91, 92, 90], match: [82, 78, 79, 80], ready: [28, 29, 31, 30], salaryMatched: 4100, salaryMismatched: 2500, skills: { python: 3.7, sql: 3.3, dataviz: 3.0, ml: 2.6, problem: 3.4, communication: 2.9, presentation: 2.7 } },
-  mkt: { employment: [91, 92, 92, 93], match: [66, 63, 56, 49], ready: [24, 22, 20, 17], salaryMatched: 3300, salaryMismatched: 1900, skills: { analytics: 2.1, seo: 2.3, content: 3.4, dataviz: 2.0, communication: 3.6, client: 2.7, presentation: 3.3 } },
+  mkt: { employment: [91, 92, 93, 94], match: [66, 63, 56, 49], ready: [24, 22, 20, 17], salaryMatched: 3300, salaryMismatched: 1900, skills: { analytics: 2.1, seo: 2.3, content: 3.4, dataviz: 2.0, communication: 3.6, client: 2.7, presentation: 3.3 } },
   acc: { employment: [93, 94, 93, 94], match: [84, 85, 86, 85], ready: [27, 28, 30, 31], salaryMatched: 3600, salaryMismatched: 2300, skills: { accounting: 3.8, audit: 3.2, excel: 3.4, sql: 1.8, communication: 3.1, problem: 3.2 } },
   mech: { employment: [88, 89, 88, 90], match: [72, 74, 69, 64], ready: [22, 24, 23, 21], salaryMatched: 3900, salaryMismatched: 2300, skills: { cad: 3.5, simulation: 2.6, pm: 2.2, python: 1.9, problem: 3.5, teamwork: 3.4 } },
   media: { employment: [86, 87, 88, 89], match: [58, 57, 55, 49], ready: [20, 21, 19, 18], salaryMatched: 3000, salaryMismatched: 1800, skills: { video: 3.5, content: 3.4, seo: 2.0, analytics: 1.8, communication: 3.6, presentation: 3.4, teamwork: 3.5 } },
@@ -97,3 +97,29 @@ function generate(): OutcomeRecord[] {
 
 export const OUTCOMES: OutcomeRecord[] = generate();
 export const RESPONDENTS_PER_COHORT = RESPONDENTS;
+
+/**
+ * SAMPLE DATA. Fictional employer feedback records per programme and graduating
+ * cohort: how many structured feedback forms were received, and how many reported
+ * at least one required competency below the expected level. Marketing is the
+ * simulated early-warning scenario: gap reports rise while employment stays high.
+ */
+const FEEDBACK: Record<string, { forms: number[]; gaps: number[] }> = {
+  cs: { forms: [16, 18, 17, 19], gaps: [4, 4, 4, 4] },
+  ds: { forms: [12, 13, 14, 14], gaps: [3, 3, 4, 3] },
+  mkt: { forms: [18, 20, 22, 24], gaps: [4, 6, 8, 11] },
+  acc: { forms: [15, 15, 16, 17], gaps: [3, 3, 3, 3] },
+  mech: { forms: [11, 12, 12, 13], gaps: [3, 3, 4, 4] },
+  media: { forms: [9, 10, 10, 11], gaps: [3, 3, 3, 4] },
+};
+
+export interface EmployerFeedbackPoint {
+  programmeId: string;
+  year: number;
+  forms: number;
+  gapReports: number;
+}
+
+export const EMPLOYER_FEEDBACK: EmployerFeedbackPoint[] = PROGRAMMES.flatMap((p) =>
+  YEARS.map((year, yi) => ({ programmeId: p.id, year, forms: FEEDBACK[p.id].forms[yi], gapReports: FEEDBACK[p.id].gaps[yi] })),
+);

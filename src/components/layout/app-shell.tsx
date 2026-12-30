@@ -21,12 +21,12 @@ import { AmbientBackground } from "@/components/layout/ambient-background";
 import { Logo } from "@/components/layout/logo";
 import { NAV, isActive } from "@/components/layout/nav-config";
 import { Modal } from "@/components/dashboard/kit";
-import { PERSONAS, ROLE_LABEL, personaInitials } from "@/data/personas";
+import { ENVIRONMENTS, PERSONAS, ROLE_LABEL, personaInitials } from "@/data/personas";
 import { NON_NEGOTIABLES } from "@/data/framework";
 import { useAppStore, useHydrated } from "@/lib/store";
 import { timeAgo } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { ROLES, type Role } from "@/types";
+import type { Role } from "@/types";
 
 function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -94,7 +94,7 @@ function DemoSwitcher({ role }: { role: Role }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         className="glass flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={`Demo switcher. Current environment: ${ROLE_LABEL[role]}`}
+        aria-label={`Demo switcher. Current workspace: ${ROLE_LABEL[role]}`}
       >
         <Icon className="size-4 text-sand" />
         <span className="hidden sm:inline">
@@ -104,9 +104,11 @@ function DemoSwitcher({ role }: { role: Role }) {
         <ChevronsUpDown className="size-3.5 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-72">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Switch demo environment</DropdownMenuLabel>
-          {ROLES.map((r) => {
+        {ENVIRONMENTS.map((env, ei) => (
+        <DropdownMenuGroup key={env.id}>
+          {ei > 0 && <DropdownMenuSeparator />}
+          <DropdownMenuLabel>{env.label} environment</DropdownMenuLabel>
+          {env.roles.map((r) => {
             const RIcon = PERSONAS[r].icon;
             return (
               <DropdownMenuItem
@@ -129,6 +131,7 @@ function DemoSwitcher({ role }: { role: Role }) {
             );
           })}
         </DropdownMenuGroup>
+        ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => router.push("/demo")} className="gap-2">
           <LayoutGrid className="size-4" /> Demo Access page
@@ -334,7 +337,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Reset demo data?"
-        description="This restores the original sample dataset for all five experiences. Projects, verifications, requirements, alert actions, interviews, experiments, the discovery table and the checklist entered in this browser will be removed."
+        description="This restores the original sample dataset for every workspace. Projects, verifications, requirements, alert actions, interventions, interviews, experiments, the discovery table, the checklist, user changes and configuration entered in this browser will be removed."
       >
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => setConfirmReset(false)}>

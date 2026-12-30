@@ -4,11 +4,13 @@ import { useState } from "react";
 import { Mic, Trash2, ShieldCheck, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { PageHeader } from "@/components/dashboard/page-header";
+import { ProvenanceBadge } from "@/components/dashboard/prototype-notice";
 import { EmptyState, Field, Meter, Section, Segmented, Select, StatusBadge, TextArea, TextInput } from "@/components/dashboard/kit";
 import { useAppStore } from "@/lib/store";
 import { PROGRAMMES, PROGRAMME_BY_ID } from "@/data/institution";
-import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION } from "@/data/framework";
+import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION, SAMPLE_CAVEAT } from "@/data/framework";
 import { SALARY_BANDS, type ConsentStatus, type EmployerInterview, type GraduateInterview, type LeadershipInterview } from "@/types";
 
 type Kind = "graduate" | "employer" | "leadership";
@@ -70,7 +72,10 @@ export default function InterviewsPage() {
         <Progress n={s.employerInterviews.length} target={INTERVIEW_TARGETS.employer} label="Employer interviews" />
         <Progress n={s.leadershipInterviews.length} target={INTERVIEW_TARGETS.leadership} label="Leadership and department interviews" />
       </div>
-      <Segmented className="mb-4" value={kind} onChange={setKind} options={[{ value: "graduate", label: "Graduates", count: s.graduateInterviews.length }, { value: "employer", label: "Employers", count: s.employerInterviews.length }, { value: "leadership", label: "Leadership and departments", count: s.leadershipInterviews.length }]} />
+      <p className="mb-5 flex items-start gap-2 rounded-2xl border border-caution/25 bg-caution/[0.07] px-4 py-2.5 text-xs leading-relaxed text-caution">
+        <ProvenanceBadge kind="user" className="mt-px" />
+        <span>{SAMPLE_CAVEAT} <Link href="/lab/evidence" className="underline underline-offset-2">Evidence standards</Link></span>
+      </p>      <Segmented className="mb-4" value={kind} onChange={setKind} options={[{ value: "graduate", label: "Graduates", count: s.graduateInterviews.length }, { value: "employer", label: "Employers", count: s.employerInterviews.length }, { value: "leadership", label: "Leadership and departments", count: s.leadershipInterviews.length }]} />
 
       <div className="grid gap-5 xl:grid-cols-[1fr_1fr]">
         <Section title="Record an interview" description="Only record interviews you have actually conducted.">

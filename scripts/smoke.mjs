@@ -10,7 +10,8 @@ const routes = [
   "/student", "/student/projects", "/student/profile", "/student/notifications",
   "/employer", "/employer/requests", "/employer/candidates", "/employer/requirements", "/employer/collaboration", "/employer/notifications",
   "/university", "/university/programmes", "/university/skills", "/university/interventions", "/university/verification", "/university/feedback", "/university/notifications",
-  "/lab", "/lab/interviews", "/lab/insights", "/lab/experiments", "/lab/discovery", "/lab/notifications",
+  "/lab", "/lab/evidence", "/lab/interviews", "/lab/insights", "/lab/experiments", "/lab/discovery", "/lab/notifications",
+  "/admin", "/admin/users", "/admin/access", "/admin/data", "/admin/settings", "/admin/notifications",
 ];
 
 mkdirSync(".shots/smoke", { recursive: true });

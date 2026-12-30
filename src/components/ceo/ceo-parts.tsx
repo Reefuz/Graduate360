@@ -12,7 +12,7 @@ import { PROGRAMMES, YEARS } from "@/data/institution";
 import type { GapRow } from "@/lib/metrics";
 import { cn } from "@/lib/utils";
 
-/** Top bar: Campus Living Lab / Lebih Cukup Living Lab, with programme and year filters. */
+/** Top bar: Sample University / Graduate360, with programme and year filters. */
 export function CeoTopBar({ title }: { title?: string }) {
   const filters = useAppStore((s) => s.ceoFilters);
   const set = useAppStore((s) => s.setCeoFilters);
@@ -20,7 +20,7 @@ export function CeoTopBar({ title }: { title?: string }) {
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
         <p className="text-xs text-muted-foreground">
-          Campus Living Lab <span className="mx-1 text-white/30">/</span> <span className="text-white">Lebih Cukup Living Lab</span>
+          Sample University <span className="mx-1 text-white/30">/</span> <span className="text-white">Graduate360</span>
         </p>
         {title && <h1 className="font-display mt-1 text-3xl text-white sm:text-4xl">{title}</h1>}
       </div>

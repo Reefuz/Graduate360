@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, Legend as RLegend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartTooltip, C, axisProps, gridProps } from "@/components/charts/chart-kit";
-import { byProgramme, records, salaryBands, satisfactionDist, trend } from "@/lib/metrics";
+import { byProgramme, records, riskTrend, salaryBands, satisfactionDist, trend } from "@/lib/metrics";
 
 const legend = { wrapperStyle: { fontSize: 12, color: C.axis } };
 
@@ -43,6 +43,27 @@ export function QualityTrendChart({ programmeId, height = "h-64" }: { programmeI
           <Line type="monotone" dataKey="Degree job-match rate" stroke={C.brand} strokeWidth={2.5} dot={{ r: 3 }} />
           <Line type="monotone" dataKey="Matched and RM3,000+" stroke={C.positive} strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
           <Line type="monotone" dataKey="Feel ready for work" stroke={C.sand} strokeWidth={2} dot={{ r: 3 }} />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+/** Risk explanation: employment holds while alignment falls and employer-reported gaps rise. */
+export function RiskTrendChart({ programmeId, height = "h-64" }: { programmeId: string; height?: string }) {
+  const data = riskTrend(programmeId);
+  return (
+    <div className={height}>
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={data} margin={{ left: -16, right: 12, top: 8 }}>
+          <CartesianGrid {...gridProps} />
+          <XAxis dataKey="year" {...axisProps} />
+          <YAxis {...axisProps} domain={[0, 100]} unit="%" />
+          <Tooltip content={<ChartTooltip format={(v) => `${v}%`} />} />
+          <RLegend {...legend} />
+          <Line type="monotone" dataKey="Employment rate" stroke={C.neutral} strokeWidth={2} dot={{ r: 3 }} />
+          <Line type="monotone" dataKey="Degree-job alignment" stroke={C.brand} strokeWidth={2.5} dot={{ r: 3 }} />
+          <Line type="monotone" dataKey="Employer-reported competency gap" stroke={C.danger} strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>

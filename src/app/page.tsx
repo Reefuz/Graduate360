@@ -1,23 +1,18 @@
-import { AmbientBackground } from "@/components/layout/ambient-background";
 import { LandingNavbar } from "@/components/landing/navbar";
-import { Hero, ProblemSection, EvidenceSection, PerspectivesSection, LoopSection, ModulesSection, RulesSection } from "@/components/landing/sections";
-import { Footer } from "@/components/landing/cta-footer";
+import { EcosystemChapter, GapChapter, Hero, LandingFooter, LoopChapter, ScopeChapter } from "@/components/landing/editorial";
 
 export default function LandingPage() {
   return (
-    <div className="relative">
-      <AmbientBackground />
+    <div className="relative min-h-dvh bg-black text-white">
       <LandingNavbar />
       <main>
         <Hero />
-        <ProblemSection />
-        <EvidenceSection />
-        <PerspectivesSection />
-        <LoopSection />
-        <ModulesSection />
-        <RulesSection />
+        <GapChapter />
+        <LoopChapter />
+        <EcosystemChapter />
+        <ScopeChapter />
       </main>
-      <Footer />
+      <LandingFooter />
     </div>
   );
 }

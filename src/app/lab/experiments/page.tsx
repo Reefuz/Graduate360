@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { EmptyState, Field, Modal, Pill, Section, Segmented, Select, StatusBadge, TextArea, TextInput } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { PrototypeNotice, ProvenanceBadge, SampleBadge } from "@/components/dashboard/prototype-notice";
 import { useAppStore } from "@/lib/store";
 import { ALERTS } from "@/lib/metrics";
 import { DEPARTMENTS } from "@/data/institution";
@@ -60,7 +60,7 @@ export default function ExperimentsPage() {
                   <p className="text-xs text-muted-foreground">From {SOURCE_LABEL[e.source]} · owner {e.owner}</p>
                 </div>
                 <StatusBadge status={e.status} />
-                {e.sample && <SampleBadge />}
+                {e.sample ? <SampleBadge /> : <ProvenanceBadge kind="user" />}
               </div>
               <p className="mt-3 text-sm text-white/90"><span className="text-muted-foreground">Hypothesis: </span>{e.hypothesis}</p>
               <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-2">

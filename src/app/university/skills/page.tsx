@@ -38,7 +38,7 @@ export default function UniversitySkillsPage() {
             <Button
               variant="outline"
               onClick={() => {
-                downloadCSV(`lebih-cukup-${programmeId}-skills-gap-${year}.csv`, gap.map((g) => ({ skill: g.name, employer_required_level: g.demandLevel.toFixed(1), graduate_avg_level: g.proficiency?.toFixed(1) ?? "not surveyed", graduates_below_required_pct: g.belowPct === null ? "" : Math.round(g.belowPct), employers: g.employers })));
+                downloadCSV(`graduate360-${programmeId}-skills-gap-${year}.csv`, gap.map((g) => ({ skill: g.name, employer_required_level: g.demandLevel.toFixed(1), graduate_avg_level: g.proficiency?.toFixed(1) ?? "not surveyed", graduates_below_required_pct: g.belowPct === null ? "" : Math.round(g.belowPct), employers: g.employers })));
                 toast.success("Skills gap exported");
               }}
             >

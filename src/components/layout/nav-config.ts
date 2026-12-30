@@ -23,6 +23,12 @@ import {
   Lightbulb,
   Beaker,
   ClipboardCheck,
+  ScrollText,
+  ShieldCheck,
+  UserCog,
+  KeyRound,
+  Database,
+  SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
 import type { Role } from "@/types";
@@ -38,13 +44,13 @@ export interface NavItem {
 
 export const NAV: Record<Role, NavItem[]> = {
   ceo: [
-    { label: "Executive overview", href: "/ceo", icon: LayoutDashboard, description: "Key measures, one risk, one action, one result", exact: true },
-    { label: "Dashboard board", href: "/ceo/board", icon: Columns3, description: "The five-part Living Lab dashboard" },
+    { label: "CEO dashboard", href: "/ceo", icon: LayoutDashboard, description: "Where is the risk, why, what to do, and did it work", exact: true },
+    { label: "Dashboard board", href: "/ceo/board", icon: Columns3, description: "The five-part dashboard board" },
     { label: "Hidden risks and actions", href: "/ceo/risks", icon: Siren, description: "Alerts, owners, interventions and outcomes" },
-    { label: "Graduate outcomes", href: "/ceo/outcomes", icon: BarChart3, description: "Match quality, pay bands, satisfaction and readiness" },
+    { label: "Graduate outcomes", href: "/ceo/outcomes", icon: BarChart3, description: "Degree-job alignment, pay bands, satisfaction and readiness" },
     { label: "Skills gap intelligence", href: "/ceo/skills", icon: Puzzle, description: "Employer demand versus graduate proficiency" },
     { label: "Feedback loop", href: "/ceo/loop", icon: RefreshCcw, description: "Proposed theory of change" },
-    { label: "Notifications", href: "/ceo/notifications", icon: Bell, description: "Updates from across the Living Lab" },
+    { label: "Notifications", href: "/ceo/notifications", icon: Bell, description: "Updates from across Graduate360" },
   ],
   student: [
     { label: "My Skills Passport", href: "/student", icon: BookUser, description: "Your skills by level of evidence", exact: true },
@@ -71,11 +77,20 @@ export const NAV: Record<Role, NavItem[]> = {
   ],
   lab: [
     { label: "Living Lab overview", href: "/lab", icon: FlaskConical, description: "Research progress and the two rules", exact: true },
+    { label: "Evidence standards", href: "/lab/evidence", icon: ScrollText, description: "Data labels, metric definitions, validation and SDGs" },
     { label: "Interviews", href: "/lab/interviews", icon: Mic, description: "Graduate, employer and leadership interviews" },
     { label: "Insight board", href: "/lab/insights", icon: Lightbulb, description: "Pain points, quotes and assumptions" },
     { label: "Experiment tracker", href: "/lab/experiments", icon: Beaker, description: "Hypotheses, interventions and results" },
     { label: "Discovery and decisions", href: "/lab/discovery", icon: ClipboardCheck, description: "Stakeholder table and team checklist" },
     { label: "Notifications", href: "/lab/notifications", icon: Bell, description: "New experiments and reminders" },
+  ],
+  admin: [
+    { label: "Overview and monitoring", href: "/admin", icon: ShieldCheck, description: "Platform health, backend status and audit log", exact: true },
+    { label: "User management", href: "/admin/users", icon: UserCog, description: "Accounts, roles and status" },
+    { label: "Access control", href: "/admin/access", icon: KeyRound, description: "Who can see and change what" },
+    { label: "Data governance and quality", href: "/admin/data", icon: Database, description: "Data sources, provenance and quality checks" },
+    { label: "Configuration", href: "/admin/settings", icon: SlidersHorizontal, description: "Reporting rules and retention" },
+    { label: "Notifications", href: "/admin/notifications", icon: Bell, description: "Administrative updates" },
   ],
 };
 

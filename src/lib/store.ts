@@ -25,15 +25,19 @@ import type {
   Student,
   CollaborationRecord,
   ConsentStatus,
+  DemoUser,
+  PlatformSettings,
 } from "@/types";
 
 /**
- * One shared, persisted store for all five Living Lab experiences. Actions map to
+ * One shared, persisted store for every Graduate360 workspace. Actions map to
  * future API calls. Nothing here is real data or real authentication.
  */
-export const STORAGE_KEY = "lebihcukup:demo";
+export const STORAGE_KEY = "graduate360:demo";
 /** The demo employer persona. */
 export const CURRENT_EMPLOYER_ID = "e-nusa";
+/** The demo administrator's own account. */
+export const CURRENT_ADMIN_ID = "u-admin";
 
 let counter = 0;
 const uid = (p: string) => `${p}-${Date.now().toString(36)}${(counter++).toString(36)}`;
@@ -92,6 +96,11 @@ interface Actions {
   removeDiscoveryRow: (id: string) => void;
   updateChecklist: (id: string, patch: Partial<ChecklistItem>) => void;
   setOwnIdea: (patch: Partial<OwnIdea>) => void;
+
+  // Administration
+  updateUser: (id: string, patch: Partial<Pick<DemoUser, "role" | "status">>) => void;
+  inviteUser: (u: Pick<DemoUser, "name" | "email" | "role" | "organisation">) => boolean;
+  updateSettings: (patch: Partial<Pick<PlatformSettings, "minCohortSize" | "minEmployerForms" | "interviewRetentionMonths">>) => void;
 }
 
 export type AppState = DemoData & { hydrated: boolean; role: Role | null } & Actions;
@@ -301,11 +310,38 @@ export const useAppStore = create<AppState>()(
         removeDiscoveryRow: (id) => set((s) => ({ discovery: s.discovery.filter((r) => r.id !== id) })),
         updateChecklist: (id, patch) => set((s) => ({ checklist: s.checklist.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
         setOwnIdea: (patch) => set((s) => ({ ownIdea: { ...s.ownIdea, ...patch } })),
-      };
+
+        /* ---------- Administration ---------- */
+        updateUser: (id, patch) => {
+          const u = get().users.find((x) => x.id === id);
+          // Administrators cannot change their own role or status (prevents self-lockout and self-escalation).
+          if (!u || id === CURRENT_ADMIN_ID) return;
+          const changes = Object.entries(patch).map(([k, v]) => `${k} → ${v}`).join(", ");
+          set((s) => ({
+            users: s.users.map((x) => (x.id === id ? { ...x, ...patch } : x)),
+            auditLog: [{ id: uid("a"), at: now(), actor: "Siti Rahman (admin)", action: `Updated ${u.name}: ${changes}.` }, ...s.auditLog].slice(0, 100),
+          }));
+        },
+        inviteUser: (input) => {
+          const email = input.email.trim().toLowerCase();
+          if (get().users.some((x) => x.email.toLowerCase() === email)) return false;
+          set((s) => ({
+            users: [...s.users, { ...input, email, name: input.name.trim(), organisation: input.organisation.trim(), id: uid("u"), status: "invited", lastActive: "" }],
+            auditLog: [{ id: uid("a"), at: now(), actor: "Siti Rahman (admin)", action: `Invited ${input.name.trim()} as ${input.role}.` }, ...s.auditLog].slice(0, 100),
+          }));
+          return true;
+        },
+        updateSettings: (patch) => {
+          const changes = Object.entries(patch).map(([k, v]) => `${k} = ${v}`).join(", ");
+          set((s) => ({
+            settings: { ...s.settings, ...patch },
+            auditLog: [{ id: uid("a"), at: now(), actor: "Siti Rahman (admin)", action: `Configuration changed: ${changes}.` }, ...s.auditLog].slice(0, 100),
+          }));
+        },      };
     },
     {
       name: STORAGE_KEY,
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => (typeof window === "undefined" ? undefined! : window.localStorage)),
       skipHydration: true,
       partialize: (s) => {

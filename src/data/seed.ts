@@ -1,5 +1,8 @@
 import type {
   AlertState,
+  AuditEntry,
+  DemoUser,
+  PlatformSettings,
   AppNotification,
   ChecklistItem,
   CollaborationRecord,
@@ -37,6 +40,9 @@ export interface DemoData {
   ownIdea: OwnIdea;
   collaborations: CollaborationRecord[];
   notifications: AppNotification[];
+  users: DemoUser[];
+  settings: PlatformSettings;
+  auditLog: AuditEntry[];
 }
 
 const req = (id: string, skillId: string, level: Level, programmeIds: string[], employerId: string, note = ""): IndustryRequirement => ({
@@ -122,6 +128,25 @@ function seedActions(): { alertStates: Record<string, AlertState>; interventions
   return { alertStates, interventions, experiments };
 }
 
+/** SAMPLE accounts for the Administration environment. Fictional people. */
+const USERS: DemoUser[] = [
+  { id: "u-ceo", name: "Prof. Hana Aziz", email: "ceo@demo.graduate360.my", role: "ceo", organisation: "Sample University", status: "active", lastActive: "2026-02-10" },
+  { id: "u-aqo", name: "Dr. Kamal Hisham", email: "aqo@demo.graduate360.my", role: "university", organisation: "Sample University", status: "active", lastActive: "2026-02-09" },
+  { id: "u-lab", name: "Living Lab team", email: "team@demo.graduate360.my", role: "lab", organisation: "Sample University", status: "active", lastActive: "2026-02-10" },
+  { id: "u-aina", name: "Aina Sofea", email: "aina.sofea@demo.graduate360.my", role: "student", organisation: "Sample University", status: "active", lastActive: "2026-02-08" },
+  { id: "u-daniel", name: "Daniel Lim", email: "daniel.lim@demo.graduate360.my", role: "employer", organisation: "Nusa Digital Agency (sample)", status: "active", lastActive: "2026-02-07" },
+  { id: "u-admin", name: "Siti Rahman", email: "admin@demo.graduate360.my", role: "admin", organisation: "Sample University IT and Data Office", status: "active", lastActive: "2026-02-10" },
+  { id: "u-farid", name: "Farid Osman", email: "farid.osman@demo.graduate360.my", role: "university", organisation: "Faculty of Business (sample)", status: "invited", lastActive: "" },
+  { id: "u-mei", name: "Tan Mei Ling", email: "mei.ling@demo.graduate360.my", role: "employer", organisation: "Kirana Analytics (sample)", status: "suspended", lastActive: "2025-11-21" },
+];
+
+export const DEFAULT_SETTINGS: PlatformSettings = {
+  minCohortSize: 30,
+  minEmployerForms: 10,
+  interviewRetentionMonths: 12,
+  requireOptInSharing: true,
+  requireConsentForQuotes: true,
+};
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 
 export function createSeed(): DemoData {
@@ -156,7 +181,11 @@ export function createSeed(): DemoData {
       { id: "n2", role: "employer", title: "Verification request", body: "Nur Farah asked you to verify a brand video series.", href: "/employer/requests", read: false, createdAt: minutesAgo(90) },
       { id: "n3", role: "university", title: "Lecturer verification pending", body: "Arjun Raman submitted a design project for lecturer verification.", href: "/university/verification", read: false, createdAt: minutesAgo(120) },
       { id: "n4", role: "student", title: "Project ready to submit", body: "Your SEO audit has evidence attached. Submit it for verification.", href: "/student/projects", read: false, createdAt: minutesAgo(15) },
+      { id: "n6", role: "admin", title: "Account suspended", body: "Tan Mei Ling (employer, SAMPLE) is suspended pending a partner agreement review.", href: "/admin/users", read: false, createdAt: minutesAgo(45) },
       { id: "n5", role: "lab", title: "Interviews not started", body: "0 of 10 graduate interviews recorded. Record consented interviews only.", href: "/lab/interviews", read: false, createdAt: minutesAgo(60) },
     ],
+    users: USERS.map((u) => ({ ...u })),
+    settings: { ...DEFAULT_SETTINGS },
+    auditLog: [],
   };
 }

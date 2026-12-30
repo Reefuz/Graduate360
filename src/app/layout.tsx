@@ -28,15 +28,15 @@ const serif = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "Lebih Cukup Living Lab | Graduate employability intelligence",
-    template: "%s | Lebih Cukup Living Lab",
+    default: "Graduate360 | Graduate outcome intelligence and early warning",
+    template: "%s | Graduate360",
   },
   description:
-    "Lebih Cukup Living Lab helps students prove practical ability and helps universities find hidden graduate employability risks early. Interactive prototype with SAMPLE DATA.",
+    "Graduate360 shows university leaders which programmes produce graduates who are employed but not in degree-aligned work, why, what to do and whether it worked. Interactive prototype with SAMPLE DATA.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b111d",
+  themeColor: "#0a0b0d",
   colorScheme: "dark",
 };
 

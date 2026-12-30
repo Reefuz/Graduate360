@@ -127,7 +127,50 @@ await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(600);
 check((await page.locator('textarea[aria-label="Notes for question 1"]').inputValue()).startsWith("Final-year"), "Checklist and table persist after refresh");
 
+/* 6. Landing page: hero copy, sample gap figures, tabs, stepper and collapsible scope */
+await go("/");
+const home = await page.locator("body").innerText();
+check(home.includes("Graduate employment isn’t graduate success.") && home.includes("94%") && home.includes("49%"), "Landing hero and 94% vs 49% SAMPLE DATA gap");
+await page.getByRole("tab", { name: "Employer" }).click();
+check((await page.locator("#gap-panel").innerText()).includes("transcript"), "Chapter 01 viewpoint tabs switch");
+await page.getByRole("button", { name: "Stage 3: Satisfied graduates" }).click();
+check(/stage 03 of 06/i.test(await page.locator("#loop").innerText()), "Chapter 02 stepper moves to stage 3");
+await page.getByText("Read the scope, data labels and guardrails").click();
+check(await page.locator("#scope details").evaluate((d) => d.open), "Chapter 04 guardrails expand");
+
+/* 7. CEO dashboard sections A to G and programme focus */
+await go("/ceo");
+const ceo = await main();
+check(["Executive overview", "Programme intelligence", "Early warning", "Risk explanation", "Recommended actions", "Intervention monitoring", "Outcome monitoring"].every((t) => ceo.includes(t)), "CEO dashboard shows sections A to G");
+const mechRow = page.locator("tr", { hasText: "Mechanical Engineering" });
+await mechRow.getByRole("button", { name: "Focus" }).click();
+await page.waitForTimeout(300);
+check((await main()).includes("Risk explanation · BEng Mechanical Engineering"), "Programme focus changes the risk explanation");
+await page.locator("tr", { hasText: "Mechanical Engineering" }).getByRole("button", { name: "Show all" }).click();
+
+/* 8. Administration: invite, change role, configuration feeds data quality */
+await go("/admin/users");
+await page.fill("#au-n", "Nadia Yusof");
+await page.fill("#au-e", "not-an-email");
+await page.fill("#au-o", "Faculty of Business (sample)");
+await page.getByRole("button", { name: "Invite" }).click();
+check(!(await main()).includes("nadia"), "Invalid email is rejected");
+await page.fill("#au-e", "nadia.yusof@demo.graduate360.my");
+await page.getByRole("button", { name: "Invite" }).click();
+await page.waitForTimeout(300);
+check((await main()).includes("nadia.yusof@demo.graduate360.my"), "Admin can invite a user");
+check(await page.locator('select[aria-label="Role for Siti Rahman"]').isDisabled(), "Admin cannot change their own role");
+await go("/admin/settings");
+await page.fill("#cfg-minCohortSize", "60");
+await page.getByRole("button", { name: "Save configuration" }).click();
+await page.waitForTimeout(300);
+await go("/admin/data");
+check((await main()).includes("below the minimum of 60"), "Configuration threshold changes the data quality check");
+await go("/admin");
+check((await main()).includes("Configuration changed: minCohortSize = 60") && (await main()).includes("Invited Nadia Yusof"), "Audit log records admin changes");
+
 /* Reset */
+await go("/lab/discovery");
 await page.getByRole("button", { name: "Account menu" }).click();
 await page.getByRole("menuitem", { name: "Reset demo data" }).click();
 await page.getByRole("button", { name: "Reset data" }).click();

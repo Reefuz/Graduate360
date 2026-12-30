@@ -65,7 +65,7 @@ export default function FeedbackPage() {
         title="Industry collaboration records"
         action={
           <>
-            <Button variant="outline" size="sm" onClick={() => { downloadCSV("lebih-cukup-collaborations.csv", collaborations.map((c) => ({ employer: EMPLOYER_BY_ID[c.employerId]?.name, programme: PROGRAMME_BY_ID[c.programmeId]?.name, activity: c.activity, date: c.date, status: c.status }))); toast.success("Collaboration records exported"); }}><Download className="size-3.5" />CSV</Button>
+            <Button variant="outline" size="sm" onClick={() => { downloadCSV("graduate360-collaborations.csv", collaborations.map((c) => ({ employer: EMPLOYER_BY_ID[c.employerId]?.name, programme: PROGRAMME_BY_ID[c.programmeId]?.name, activity: c.activity, date: c.date, status: c.status }))); toast.success("Collaboration records exported"); }}><Download className="size-3.5" />CSV</Button>
             <Button size="sm" className="bg-brand text-white hover:bg-brand/90" onClick={() => setDraft({ employerId: EMPLOYERS[0].id, programmeId: PROGRAMMES[0].id, activity: "", date: new Date().toISOString().slice(0, 10), status: "proposed" })}><Plus className="size-3.5" />Add record</Button>
           </>
         }

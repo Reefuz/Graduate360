@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mic, Lightbulb, Beaker, ClipboardCheck, ShieldAlert, ArrowRight } from "lucide-react";
+import { Mic, Lightbulb, Beaker, ClipboardCheck, ShieldAlert, ArrowRight, ScrollText } from "lucide-react";
 import { Meter, Section, StatCard } from "@/components/dashboard/kit";
 import { useAppStore } from "@/lib/store";
 import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION, NON_NEGOTIABLES } from "@/data/framework";
@@ -19,7 +19,7 @@ export default function LabOverview() {
   return (
     <div className="grid gap-5">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-sand">Living Lab Experiments</p>
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-sand">Living Lab</p>
         <h1 className="font-display text-3xl text-white sm:text-4xl">Prove the problem, then test the fix</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
           The workspace for stakeholder interviews, insights, experiments and team decisions. Research records start empty: progress only moves when the team records real work.
@@ -54,8 +54,9 @@ export default function LabOverview() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {[
+          { href: "/lab/evidence", icon: ScrollText, title: "Evidence standards", body: "Data labels, metric definitions, validation questions and SDGs." },
           { href: "/lab/interviews", icon: Mic, title: "Interviews", body: "Graduates, employers, leadership and departments." },
           { href: "/lab/insights", icon: Lightbulb, title: "Insight board", body: "Pain points, quotes and assumptions." },
           { href: "/lab/experiments", icon: Beaker, title: "Experiment tracker", body: "Hypotheses, interventions and one-semester results." },

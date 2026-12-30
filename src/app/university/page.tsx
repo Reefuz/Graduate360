@@ -38,7 +38,7 @@ export default function ProgrammeIntelligencePage() {
             <Button
               variant="outline"
               onClick={() => {
-                downloadCSV(`lebih-cukup-${programmeId}-outcome-trend.csv`, trend(programmeId));
+                downloadCSV(`graduate360-${programmeId}-outcome-trend.csv`, trend(programmeId));
                 toast.success("Outcome trend exported", { description: "CSV labelled as SAMPLE DATA." });
               }}
             >
@@ -58,7 +58,7 @@ export default function ProgrammeIntelligencePage() {
         <Section title="Employment quality trend" description={programmeName(programmeId)} action={<SampleBadge />}>
           <QualityTrendChart programmeId={programmeId} />
         </Section>
-        <Section title="Salary bands by job match" description={`Cohort ${year}. Context for cukup makan risk, not a salary prediction.`} action={<SampleBadge />}>
+        <Section title="Salary bands by job match" description={`Cohort ${year}. Context for under-utilisation risk, not a salary prediction.`} action={<SampleBadge />}>
           <SalaryBandChart programmeId={programmeId} year={year} />
         </Section>
       </div>

@@ -1,6 +1,11 @@
-/** The five Living Lab experiences, each with its own demo persona. */
-export type Role = "ceo" | "student" | "employer" | "university" | "lab";
-export const ROLES: Role[] = ["ceo", "student", "employer", "university", "lab"];
+/**
+ * Demo workspaces, each with its own persona. They group into four environments:
+ * University (ceo, university, lab), Graduate (student), Employer and Administration (admin).
+ */
+export type Role = "ceo" | "student" | "employer" | "university" | "lab" | "admin";
+export const ROLES: Role[] = ["ceo", "university", "lab", "student", "employer", "admin"];
+
+export type Environment = "university" | "graduate" | "employer" | "administration";
 
 export type Level = 0 | 1 | 2 | 3 | 4 | 5;
 export const LEVEL_LABEL: Record<Level, string> = {
@@ -271,6 +276,38 @@ export interface CollaborationRecord {
   activity: string;
   date: string;
   status: "proposed" | "active" | "completed";
+}
+
+/** A fictional platform account managed in the Administration environment. */
+export interface DemoUser {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  organisation: string;
+  status: "active" | "invited" | "suspended";
+  lastActive: string;
+}
+
+/** Platform configuration editable by administrators. */
+export interface PlatformSettings {
+  /** Rates for a cohort smaller than this are flagged as unreliable. */
+  minCohortSize: number;
+  /** Employer gap rates from fewer forms than this are flagged as unreliable. */
+  minEmployerForms: number;
+  /** Months before interview records should be reviewed for deletion. */
+  interviewRetentionMonths: number;
+  /** Employers only see graduates who opted in to sharing. Always on. */
+  requireOptInSharing: true;
+  /** Insight quotes require recorded consent. Always on. */
+  requireConsentForQuotes: true;
+}
+
+export interface AuditEntry {
+  id: string;
+  at: string;
+  actor: string;
+  action: string;
 }
 
 export interface AppNotification {

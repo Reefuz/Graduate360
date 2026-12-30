@@ -43,7 +43,7 @@ export default function ProgrammeComparisonPage() {
             <Button
               variant="outline"
               onClick={() => {
-                downloadCSV(`lebih-cukup-programme-comparison-${year}.csv`, rows.map((r) => ({ programme: PROGRAMME_BY_ID[r.id].name, respondents: r.respondents, employment_pct: Math.round(r.employmentRate), job_match_pct: Math.round(r.matchRate), hidden_risk_pct: Math.round(r.hiddenRiskRate), ready_pct: Math.round(r.readyRate), satisfaction: r.satisfaction.toFixed(1), choose_again_pct: Math.round(r.chooseAgainRate) })));
+                downloadCSV(`graduate360-programme-comparison-${year}.csv`, rows.map((r) => ({ programme: PROGRAMME_BY_ID[r.id].name, respondents: r.respondents, employment_pct: Math.round(r.employmentRate), job_match_pct: Math.round(r.matchRate), hidden_risk_pct: Math.round(r.hiddenRiskRate), ready_pct: Math.round(r.readyRate), satisfaction: r.satisfaction.toFixed(1), choose_again_pct: Math.round(r.chooseAgainRate) })));
                 toast.success("Comparison exported");
               }}
             >

@@ -18,7 +18,7 @@ export default function OutcomesPage() {
       <CeoTopBar title="Graduate outcomes intelligence" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Respondents (sample cohort)" value={k.respondents} sub={programmeName(c.programmeId)} />
-        <StatCard label="Matched and earning RM3,000+" value={`${Math.round(k.lebihCukupRate)}%`} sub="Share of all respondents" tone="positive" />
+        <StatCard label="Matched and earning RM3,000+" value={`${Math.round(k.wellMatchedRate)}%`} sub="Share of all respondents" tone="positive" />
         <StatCard label="Average satisfaction" value={`${k.satisfaction.toFixed(1)} / 5`} tone="sand" />
         <StatCard label="Would choose us again" value={`${Math.round(k.chooseAgainRate)}%`} />
       </div>
@@ -34,7 +34,7 @@ export default function OutcomesPage() {
         <Section title="Salary bands" description={`${programmeName(c.programmeId)}, cohort ${c.year}.`} action={<SampleBadge />}>
           <SalaryBandChart programmeId={c.programmeId} year={c.year} />
           <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
-            <Info className="mt-0.5 size-3.5 shrink-0" />Salary is contextual insight about cukup makan risk. It is not a salary prediction or a promise of future pay.
+            <Info className="mt-0.5 size-3.5 shrink-0" />Salary is context for under-utilisation risk. It is not a salary prediction or a promise of future pay.
           </p>
         </Section>
         <Section title="Graduate satisfaction" description="1 = very dissatisfied, 5 = very satisfied." action={<SampleBadge />}>

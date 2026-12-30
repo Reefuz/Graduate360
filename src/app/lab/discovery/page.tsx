@@ -44,7 +44,7 @@ export default function DiscoveryPage() {
         description="Edits save automatically in this browser."
         action={
           <>
-            <Button size="sm" variant="outline" onClick={() => { downloadCSV("lebih-cukup-discovery-table.csv", s.discovery.map((r) => ({ perspective: r.perspective, who_we_spoke_to: r.spokeTo, biggest_pain: r.pain, our_feature: r.feature, how_we_prove_it: r.proof }))); toast.success("Discovery table exported"); }}><Download className="size-3.5" />CSV</Button>
+            <Button size="sm" variant="outline" onClick={() => { downloadCSV("graduate360-discovery-table.csv", s.discovery.map((r) => ({ perspective: r.perspective, who_we_spoke_to: r.spokeTo, biggest_pain: r.pain, our_feature: r.feature, how_we_prove_it: r.proof }))); toast.success("Discovery table exported"); }}><Download className="size-3.5" />CSV</Button>
             <Button size="sm" variant="outline" onClick={() => { s.addDiscoveryRow(); toast("Row added"); }}><Plus className="size-3.5" />Add row</Button>
           </>
         }
