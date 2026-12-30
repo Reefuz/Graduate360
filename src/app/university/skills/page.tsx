@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { SkillsGapChart } from "@/components/ceo/ceo-parts";
 import { ProgrammeFilter } from "@/components/university/programme-filter";
 import { InterventionForm, type InterventionPreset } from "@/components/university/intervention-form";
@@ -30,8 +29,8 @@ export default function UniversitySkillsPage() {
     <>
       <PageHeader
         eyebrow="Skills gap analysis"
-        title="Which skills need more attention?"
-        description="Employer competency requirements compared with graduates' self-reported proficiency. Requirements update live when employers change them."
+        title="Skills needing attention"
+        description="Employer requirements against graduate skills."
         actions={
           <>
             <ProgrammeFilter programmeId={programmeId} year={year} onProgramme={setProgrammeId} onYear={setYear} />
@@ -47,17 +46,17 @@ export default function UniversitySkillsPage() {
           </>
         }
       />
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
-        <Section title="Employer demand versus graduate proficiency" description={`${programmeName(programmeId)}, cohort ${year}`} action={<SampleBadge />}>
+      <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
+        <Section title="Demand vs proficiency" description={`${programmeName(programmeId)}, cohort ${year}`} >
           <SkillsGapChart rows={gap} />
         </Section>
-        <Section title="Curriculum improvement opportunities" description="Skills with a gap of 1 level or more, half of graduates below the required level, or not surveyed at all." action={<SampleBadge />}>
+        <Section title="Curriculum improvement opportunities" description="Gap of 1+ level, or half below required." >
           {attention.length === 0 ? (
             <p className="text-sm text-muted-foreground">No skill currently meets the attention rule.</p>
           ) : (
             <ul className="grid gap-2.5">
               {attention.map((g) => (
-                <li key={g.skillId} className="rounded-xl border border-white/10 bg-white/4 p-3">
+                <li key={g.skillId} className="rounded-xl bg-white/[0.035] p-3">
                   <div className="flex flex-wrap items-start gap-2">
                     <Lightbulb className={cn("mt-0.5 size-4 shrink-0", g.proficiency === null ? "text-sand" : "text-caution")} />
                     <div className="min-w-0 flex-1 text-sm">
@@ -91,10 +90,10 @@ export default function UniversitySkillsPage() {
           )}
         </Section>
       </div>
-      <Section className="mt-5" title="Employer competency requirements" description={`Requirements that apply to ${p.name}.`} action={<SampleBadge />}>
+      <Section className="mt-5" title="Employer competency requirements" >
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {reqs.map((r) => (
-            <li key={r.id} className="rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-xs">
+            <li key={r.id} className="rounded-xl bg-white/[0.035] px-3 py-2 text-xs">
               <span className="text-white">{skillName(r.skillId)}</span> · level <span className="font-mono text-white">{r.level}</span>
               <span className="block text-muted-foreground">{EMPLOYER_BY_ID[r.employerId]?.name} · {r.addedAt}</span>
               {r.note && <span className="block text-muted-foreground">“{r.note}”</span>}

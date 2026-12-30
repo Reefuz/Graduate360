@@ -56,7 +56,7 @@ export default function InsightsPage() {
       <PageHeader
         eyebrow="Living Lab · Research insights"
         title="Insight board"
-        description="Group recurring pain points, link them to stakeholder perspectives and support them with quotes taken word for word from consented interviews."
+        description="Pain points, backed by consented quotes."
         actions={<Button className="bg-brand text-white hover:bg-brand/90" onClick={() => setDraft({ title: "", painGroup: groups[0] ?? "", perspectives: [] })}><Plus className="size-4" />Add insight or assumption</Button>}
       />
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export default function InsightsPage() {
           <Section key={col.status} title={col.title} description={col.hint}>
             <ul className="grid gap-3">
               {visible.filter((i) => i.status === col.status).map((i) => (
-                <li key={i.id} className="rounded-xl border border-white/10 bg-white/4 p-3">
+                <li key={i.id} className="rounded-xl bg-white/[0.035] p-3">
                   <p className="text-sm font-medium text-white">{i.title}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     <Pill tone="sand">{i.painGroup}</Pill>
@@ -111,11 +111,11 @@ export default function InsightsPage() {
         ))}
       </div>
 
-      <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title={draft?.id ? "Edit insight" : "Add insight or assumption"} description="New items start as assumptions until interviews support them.">
+      <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title={draft?.id ? "Edit insight" : "Add insight or assumption"}>
         {draft && (
           <div className="grid gap-3">
             <Field label="Statement" htmlFor="in-t"><TextInput id="in-t" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} /></Field>
-            <Field label="Pain point group" htmlFor="in-g" hint="Reuse a group name to cluster related points."><TextInput id="in-g" list="pain-groups" value={draft.painGroup} onChange={(e) => setDraft({ ...draft, painGroup: e.target.value })} /></Field>
+            <Field label="Pain point group" htmlFor="in-g"><TextInput id="in-g" list="pain-groups" value={draft.painGroup} onChange={(e) => setDraft({ ...draft, painGroup: e.target.value })} /></Field>
             <datalist id="pain-groups">{groups.map((g) => <option key={g} value={g} />)}</datalist>
             <Field label="Stakeholder perspectives">
               <div className="flex flex-wrap gap-1.5">
@@ -141,7 +141,7 @@ export default function InsightsPage() {
         )}
       </Modal>
 
-      <Modal open={!!quoteFor} onOpenChange={(o) => !o && setQuoteFor(null)} title="Link a supporting quote" description="Quotes are copied word for word from consented interviews. They cannot be typed in.">
+      <Modal open={!!quoteFor} onOpenChange={(o) => !o && setQuoteFor(null)} title="Link a supporting quote" description="From consented interviews only.">
         {excerpts.length === 0 ? (
           <p className="text-sm text-muted-foreground">No consented interview content yet. Record interviews first.</p>
         ) : (
@@ -152,7 +152,7 @@ export default function InsightsPage() {
                 {excerpts.map((x) => <option key={x.key} value={x.key} className="bg-ink-800">{x.label}: {x.text.slice(0, 60)}{x.text.length > 60 ? "…" : ""}</option>)}
               </Select>
             </Field>
-            {source && <p className="rounded-xl border border-white/10 bg-white/4 p-3 text-sm text-white/90">“{excerpts.find((x) => x.key === source)?.text}”</p>}
+            {source && <p className="rounded-xl bg-white/[0.035] p-3 text-sm text-white/90">“{excerpts.find((x) => x.key === source)?.text}”</p>}
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setQuoteFor(null)}>Cancel</Button>
               <Button className="bg-brand text-white hover:bg-brand/90" disabled={!source} onClick={() => {

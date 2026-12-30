@@ -25,7 +25,7 @@ export default function RequestsPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Employer Verification Portal" title="Verification requests" description="Open the evidence, confirm the student's role, rate five competencies, then verify or request changes. Nothing is verified until you complete a review." />
+      <PageHeader eyebrow="Employer Verification Portal" title="Verification requests" description="Open the evidence, rate five competencies, then verify." />
       <Segmented className="mb-4" value={tab} onChange={setTab} options={[{ value: "pending", label: "Waiting for review", count: pending.length }, { value: "reviewed", label: "Reviewed", count: reviewed.length }]} />
       {list.length === 0 ? (
         <EmptyState icon={Inbox} title={tab === "pending" ? "No requests waiting" : "Nothing reviewed yet"} body={tab === "pending" ? "When a student submits a project naming Nusa Digital Agency as verifier, it appears here." : undefined} />
@@ -41,7 +41,7 @@ export default function RequestsPage() {
           ))}
         </div>
       )}
-      <PrototypeNotice className="mt-5">Prototype verification. Reviews recorded here are demonstration actions, not real employer endorsements.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Demo reviews, not real endorsements.</PrototypeNotice>
       <ReviewModal project={open} studentName={open ? name(open.studentId) : ""} reviewer={PERSONAS.employer.name} organisation={EMPLOYER_BY_ID[CURRENT_EMPLOYER_ID].name} open={!!open} onOpenChange={(o) => !o && setOpenId(null)} />
     </>
   );

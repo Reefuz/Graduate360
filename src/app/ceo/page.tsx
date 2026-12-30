@@ -49,19 +49,16 @@ export default function CeoDashboard() {
   });
 
   return (
-    <div className="grid grid-cols-1 gap-6">
+    <div className="grid grid-cols-1 gap-8">
       <CeoTopBar title="CEO dashboard" />
 
       {/* Central question and the four strategic questions */}
-      <div className="glass rounded-3xl p-5 sm:p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">The central question</p>
-        <p className="mt-1.5 max-w-4xl text-balance text-xl font-medium leading-snug text-white sm:text-2xl">{CENTRAL_QUESTION}</p>
-        <nav aria-label="Strategic questions" className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="border-y border-white/8 py-8">
+        <p className="max-w-4xl text-balance text-2xl font-medium leading-snug tracking-tight text-white sm:text-[2rem]">{CENTRAL_QUESTION}</p>
+        <nav aria-label="Strategic questions" className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
           {STRATEGIC_QUESTIONS.map((q) => (
-            <a key={q.id} href={`#${q.id}`} className="group rounded-2xl border border-white/10 bg-white/4 p-3 transition-colors hover:border-white/25">
-              <p className="font-mono text-[11px] text-muted-foreground">{q.n} · {q.sections.length > 1 ? "Sections" : "Section"} {q.sections.join(", ")}</p>
-              <p className="mt-0.5 font-semibold text-white">{q.question}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{q.answer}</p>
+            <a key={q.id} href={`#${q.id}`} className="text-sm text-muted-foreground transition-colors hover:text-white">
+              <span className="mr-2 font-mono text-xs">{q.n}</span>{q.question}
             </a>
           ))}
         </nav>
@@ -69,24 +66,20 @@ export default function CeoDashboard() {
 
       {/* A. Executive overview */}
       <section aria-labelledby="sec-a">
-        <Heading letter="A" title={`Executive overview · ${programmeName(c.programmeId)}, cohort ${c.year}`}><SampleBadge /><ViewAll href="/ceo/outcomes">Graduate outcomes</ViewAll></Heading>
+        <Heading letter="A" title={`Executive overview · ${programmeName(c.programmeId)}, cohort ${c.year}`}><ViewAll href="/ceo/outcomes">Graduate outcomes</ViewAll></Heading>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          <KpiCard label="Graduate employment rate" value={c.now.employmentRate} previous={c.before?.employmentRate} prevYear={c.prev} hint="Any paid work, including jobs that do not use the degree." />
-          <KpiCard label="Degree-job alignment" value={c.now.matchRate} previous={c.before?.matchRate} prevYear={c.prev} hint="Employed graduates whose job uses their qualification." />
-          <KpiCard label="Employer-reported competency gap" value={c.employerGapNow.rate} previous={c.employerGapBefore?.rate} prevYear={c.prev} higherIsBetter={false} hint={`${c.employerGapNow.gapReports} of ${c.employerGapNow.forms} employer forms report a gap.`} />
-          <KpiCard label="Employed but under-utilised" value={c.now.hiddenRiskRate} previous={c.before?.hiddenRiskRate} prevYear={c.prev} higherIsBetter={false} hint="Employed, not degree-aligned and earning below RM3,000." />
-          <KpiCard label="Programmes on early warning" value={flagged} unit={` of ${c.programmes.length}`} hint={c.year === latest ? "Based on the detection rules in section C." : `Early warnings are computed for the latest cohort (${latest}).`} />
+          <KpiCard label="Graduate employment rate" value={c.now.employmentRate} previous={c.before?.employmentRate} prevYear={c.prev} />
+          <KpiCard label="Degree-job alignment" value={c.now.matchRate} previous={c.before?.matchRate} prevYear={c.prev} />
+          <KpiCard label="Employer-reported competency gap" value={c.employerGapNow.rate} previous={c.employerGapBefore?.rate} prevYear={c.prev} higherIsBetter={false} hint={`${c.employerGapNow.gapReports} of ${c.employerGapNow.forms} forms`} />
+          <KpiCard label="Employed but under-utilised" value={c.now.hiddenRiskRate} previous={c.before?.hiddenRiskRate} prevYear={c.prev} higherIsBetter={false} hint="Not aligned, below RM3,000" />
+          <KpiCard label="Programmes on early warning" value={flagged} unit={` of ${c.programmes.length}`} hint={c.year === latest ? undefined : `Latest cohort (${latest}) only`} />
         </div>
-        <p className="mt-3 flex items-start gap-2 text-xs text-muted-foreground">
-          <Info className="mt-0.5 size-3.5 shrink-0" />
-          The headline employment rate and degree-job alignment answer different questions. A programme can look excellent on the first and be declining on the second.
-        </p>
       </section>
 
       {/* B. Programme intelligence */}
       <section id="where" aria-labelledby="sec-b" className="scroll-mt-24">
         <Section pad="md">
-          <Heading letter="B" title="Programme intelligence" question="01 · Where is the risk?"><SampleBadge /><ViewAll href="/university/programmes">Compare programmes</ViewAll></Heading>
+          <Heading letter="B" title="Programme intelligence" question="01 · Where is the risk?"><ViewAll href="/university/programmes">Compare programmes</ViewAll></Heading>
           <div className="-mx-1 overflow-x-auto">
             <table className="w-full min-w-[46rem] text-left text-sm">
               <thead className="text-xs text-muted-foreground">
@@ -134,7 +127,7 @@ export default function CeoDashboard() {
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {c.alerts.slice(1).map((a) => (
                     <li key={a.alert.id}>
-                      <button type="button" onClick={() => setOpenId(a.alert.id)} className="flex w-full items-start gap-2 rounded-xl border border-white/10 bg-white/4 p-3 text-left hover:border-white/25">
+                      <button type="button" onClick={() => setOpenId(a.alert.id)} className="flex w-full items-start gap-2 rounded-xl bg-white/[0.035] p-3 text-left hover:border-white/25">
                         <Siren className="mt-0.5 size-4 shrink-0 text-danger" />
                         <span className="min-w-0 flex-1 text-sm text-white">{a.alert.title}<span className="block text-xs text-muted-foreground">{ALERT_STATUS_LABEL[a.state.status]}{a.state.owner ? ` · ${a.state.owner}` : ""}</span></span>
                         <RiskLevel level={a.alert.level} />
@@ -153,11 +146,10 @@ export default function CeoDashboard() {
       {/* D. Risk explanation */}
       <section id="why" aria-labelledby="sec-d" className="scroll-mt-24">
         <Section pad="md">
-          <Heading letter="D" title={`Risk explanation · ${focus.name}`} question="02 · Why is the risk occurring?"><SampleBadge />{c.programmeId === "all" && <ProvenanceBadge kind="simulated" />}</Heading>
-          {c.programmeId === "all" && <p className="-mt-1 mb-3 text-xs text-muted-foreground">Showing the highest-risk programme. Use Focus in section B to explain another programme.</p>}
-          <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
+          <Heading letter="D" title={`Risk explanation · ${focus.name}`} question="02 · Why is the risk occurring?">{c.programmeId === "all" && <ProvenanceBadge kind="simulated" />}</Heading>
+          {c.programmeId === "all" && <p className="-mt-1 mb-3 text-xs text-muted-foreground">Highest-risk programme. Use Focus in B to change it.</p>}
+          <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
             <div>
-              <p className="mb-2 text-sm text-white/90">Employment holds, degree-job alignment falls and employers report more competency gaps.</p>
               <RiskTrendChart programmeId={c.focusId} />
             </div>
             <div className="grid content-start gap-4">
@@ -166,16 +158,16 @@ export default function CeoDashboard() {
                 <SkillsGapBars rows={c.focusGap} limit={4} />
               </div>
               {focusAlert && (
-                <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
+                <div className="rounded-2xl bg-white/[0.035] p-4">
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Evidence behind the warning</p>
                   <ul className="grid gap-1.5 text-sm text-white/85">{focusAlert.alert.evidence.map((e) => <li key={e}>• {e}</li>)}</ul>
                 </div>
               )}
             </div>
           </div>
-          <p className="mt-4 flex items-start gap-2 rounded-xl border border-caution/25 bg-caution/[0.07] px-3 py-2 text-xs leading-relaxed text-caution">
+          <p className="mt-5 flex items-start gap-2 text-sm text-muted-foreground">
             <Info className="mt-0.5 size-3.5 shrink-0" />
-            These measures show a pattern, not a cause. Possible explanations to test: curriculum no longer matches employer requirements; graduates lack evidence of skills they have; or the local job market for the field has weakened. Section E proposes how to find out.
+            A pattern, not a cause. Test it before acting.
           </p>
         </Section>
       </section>
@@ -189,7 +181,7 @@ export default function CeoDashboard() {
           ) : (
             <ul className="grid gap-3 lg:grid-cols-2">
               {c.alerts.map((a) => (
-                <li key={a.alert.id} className="flex flex-col rounded-2xl border border-white/10 bg-white/4 p-4">
+                <li key={a.alert.id} className="flex flex-col rounded-2xl bg-white/[0.035] p-4">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     <p className="min-w-0 flex-1 text-xs text-muted-foreground">{PROGRAMME_BY_ID[a.alert.programmeId].name}</p>
                     <RiskLevel level={a.alert.level} />
@@ -205,7 +197,7 @@ export default function CeoDashboard() {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted-foreground">Recommendations are produced by fixed rules from the evidence above. They are prompts for leadership judgement, not decisions.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Rule-based prompts, not decisions.</p>
         </Section>
       </section>
 
@@ -247,7 +239,7 @@ export default function CeoDashboard() {
       {/* G. Outcome monitoring */}
       <section aria-labelledby="sec-g">
         <Section pad="md">
-          <Heading letter="G" title="Outcome monitoring: before and after" question="04 · Did the intervention work?" />
+          <Heading letter="G" title="Outcome monitoring" question="04 · Did the intervention work?" />
           {scoped.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nothing to compare yet.</p>
           ) : (
@@ -256,7 +248,7 @@ export default function CeoDashboard() {
                 const alert = iv.alertId ? ALERT_BY_ID[iv.alertId] : undefined;
                 const baseline = alert ? kpis(records(alert.programmeId, latest)) : null;
                 return (
-                  <li key={iv.id} className="rounded-2xl border border-white/10 bg-white/4 p-4">
+                  <li key={iv.id} className="rounded-2xl bg-white/[0.035] p-4">
                     <p className="font-semibold text-white">{iv.title}</p>
                     {alert && <p className="text-xs text-muted-foreground">{PROGRAMME_BY_ID[alert.programmeId].name}</p>}
                     <div className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -288,7 +280,7 @@ export default function CeoDashboard() {
               })}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted-foreground">Graduate360 does not claim an improvement until an after measure is recorded. Results entered here are user-submitted and should be checked against the source before reporting.</p>
+          <p className="mt-3 text-xs text-muted-foreground">No improvement is claimed until an after result is recorded.</p>
         </Section>
       </section>
 

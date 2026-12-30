@@ -25,7 +25,7 @@ export const PERSONAS: Record<Role, Persona> = {
     organisation: "Sample University",
     email: "ceo@demo.graduate360.my",
     icon: LayoutDashboard,
-    description: "See which programmes are producing graduates who are employed but not achieving meaningful career outcomes, why, what to do and whether it worked.",
+    description: "Where the risk is, why, what to do, and whether it worked.",
     capabilities: ["Executive overview and programme intelligence", "Early warning with evidence", "Risk explanation", "Recommended actions with rationale", "Intervention and before-and-after monitoring"],
   },
   university: {
@@ -37,7 +37,7 @@ export const PERSONAS: Record<Role, Persona> = {
     organisation: "Sample University",
     email: "aqo@demo.graduate360.my",
     icon: Building,
-    description: "Understand programme outcomes and skills gaps, and track the interventions that respond to them.",
+    description: "Programme outcomes, skills gaps and interventions.",
     capabilities: ["Graduate outcome analytics", "Programme comparison", "Skills gap and employer requirements", "Interventions and lecturer verification", "CSV exports"],
   },
   lab: {
@@ -49,7 +49,7 @@ export const PERSONAS: Record<Role, Persona> = {
     organisation: "Sample University",
     email: "team@demo.graduate360.my",
     icon: FlaskConical,
-    description: "Validate the problem with stakeholders, test interventions and record what was learned, with every record labelled by where it came from.",
+    description: "Validate the problem and test the fix.",
     capabilities: ["Graduate, employer and leadership interviews", "Insight board", "Experiment tracker", "Discovery table and decision checklist", "Evidence standards and metric definitions"],
   },
   student: {
@@ -61,7 +61,7 @@ export const PERSONAS: Record<Role, Persona> = {
     organisation: "Sample University",
     email: "aina.sofea@demo.graduate360.my",
     icon: BookUser,
-    description: "Prove what you can do with projects, evidence and verification, instead of grades alone.",
+    description: "Prove what you can do, not just your grades.",
     capabilities: ["Project evidence records", "Self-reported, evidenced and verified skills", "Verification requests", "Skills over time", "Shareable profile for employers"],
   },
   employer: {
@@ -73,7 +73,7 @@ export const PERSONAS: Record<Role, Persona> = {
     organisation: "Nusa Digital Agency (sample)",
     email: "daniel.lim@demo.graduate360.my",
     icon: BadgeCheck,
-    description: "Review real work, verify skills and tell universities which competencies you cannot find.",
+    description: "Verify real work and name the skills you can't find.",
     capabilities: ["Verification requests", "Competency feedback", "Transcript versus skills record", "Industry skill requirements", "Collaboration opportunities"],
   },
   admin: {
@@ -85,7 +85,7 @@ export const PERSONAS: Record<Role, Persona> = {
     organisation: "Sample University IT and Data Office",
     email: "admin@demo.graduate360.my",
     icon: ShieldCheck,
-    description: "Manage accounts and access, govern data and its quality, configure reporting rules and monitor the platform.",
+    description: "Accounts, access and data quality.",
     capabilities: ["User management", "Access control matrix", "Data governance and quality checks", "Configuration", "Monitoring and audit log"],
   },
 };

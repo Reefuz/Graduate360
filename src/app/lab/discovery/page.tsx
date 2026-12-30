@@ -36,12 +36,11 @@ export default function DiscoveryPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Living Lab · Discovery and decisions" title="Stakeholder discovery and team decisions" description="Fill these in from real conversations. They start blank on purpose." />
+      <PageHeader eyebrow="Living Lab · Discovery and decisions" title="Discovery and decisions" description="Fill in from real conversations." />
 
       <Section
         className="mb-5"
         title="Stakeholder discovery table"
-        description="Edits save automatically in this browser."
         action={
           <>
             <Button size="sm" variant="outline" onClick={() => { downloadCSV("graduate360-discovery-table.csv", s.discovery.map((r) => ({ perspective: r.perspective, who_we_spoke_to: r.spokeTo, biggest_pain: r.pain, our_feature: r.feature, how_we_prove_it: r.proof }))); toast.success("Discovery table exported"); }}><Download className="size-3.5" />CSV</Button>
@@ -105,14 +104,14 @@ export default function DiscoveryPage() {
         </div>
       </Section>
 
-      <Section title="Team decision checklist" description="Mark progress honestly. An unanswered question is not resolved.">
+      <Section title="Team decision checklist">
         <div className="mb-4 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
           <Meter value={(answered / s.checklist.length) * 100} tone="positive" className="h-2" label="Checklist completion" />
           <p className="text-xs text-muted-foreground"><span className="font-mono text-white">{answered}</span> of {s.checklist.length} answered · {inProgress} in progress · {s.checklist.length - answered - inProgress} not started</p>
         </div>
         <ol className="grid gap-3">
           {s.checklist.map((c, i) => (
-            <li key={c.id} className="rounded-xl border border-white/10 bg-white/4 p-3">
+            <li key={c.id} className="rounded-xl bg-white/[0.035] p-3">
               <div className="flex flex-wrap items-start gap-3">
                 <span className="font-mono text-sm text-sand">{i + 1}.</span>
                 <p className="min-w-0 flex-1 text-sm font-medium text-white">{c.question}</p>

@@ -79,7 +79,6 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
       <div className="border-t border-white/8 px-5 py-4">
         <p className="truncate text-sm text-white">{persona.name}</p>
         <p className="truncate text-xs text-muted-foreground">{persona.organisation}</p>
-        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">Prototype. Figures are SAMPLE DATA for a fictional university.</p>
       </div>
     </div>
   );
@@ -301,7 +300,7 @@ export function AppShell({ role, children }: { role: Role; children: React.React
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Reset demo data?"
-        description="This restores the original sample dataset for every workspace. Projects, verifications, requirements, alert actions, interventions, interviews, experiments, the discovery table, the checklist, user changes and configuration entered in this browser will be removed."
+        description="Restores the original sample data. Everything entered in this browser is removed."
       >
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => setConfirmReset(false)}>

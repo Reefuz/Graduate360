@@ -140,7 +140,7 @@
   .glass {
     position: relative;
     background: var(--card);
-    border: 1px solid rgb(255 255 255 / 0.08);
+    border: 1px solid transparent;
   }
   .glass-strong {
     background: #131315;
@@ -149,8 +149,7 @@
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .glass-interactive:hover {
-    border-color: rgb(255 255 255 / 0.22);
-    background: #151518;
+    background: #18181b;
   }
 
   /* Fine film grain to keep large dark areas from looking flat */

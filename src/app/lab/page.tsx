@@ -18,11 +18,11 @@ export default function LabOverview() {
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <PageHeader className="mb-0" eyebrow="University · Living Lab" title="Prove the problem, then test the fix" description="The workspace for stakeholder interviews, insights, experiments and team decisions. Research records start empty: progress only moves when the team records real work." />
+    <div className="grid grid-cols-1 gap-8">
+      <PageHeader className="mb-0" eyebrow="University · Living Lab" title="Prove the problem, then test the fix" description="Progress moves only when real work is recorded." />
 
 
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
+      <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
         <Section title="Research progress" description={`Central graduate question: “${MAIN_INTERVIEW_QUESTION}”`} action={<Link href="/lab/interviews" className="text-xs font-medium text-brand-soft hover:underline">Record interviews</Link>}>
           <div className="grid gap-4">
             {progress.map((p) => (

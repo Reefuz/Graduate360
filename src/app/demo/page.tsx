@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { GlassCard } from "@/components/ui/glass-card";
 import { ENVIRONMENTS, PERSONAS } from "@/data/personas";
@@ -21,7 +21,7 @@ export default function DemoAccessPage() {
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Demo Access</p>
           <h1 className="font-display text-balance text-3xl text-white sm:text-4xl">Choose an environment</h1>
-          <p className="mt-3 text-muted-foreground">Four environments share one dataset. What a graduate submits, an employer can verify, the university sees in its gaps and the CEO sees in the dashboard. Administration governs the accounts and the data. Switch at any time from the top bar.</p>
+          <p className="mt-3 text-muted-foreground">Four environments, one shared dataset. Switch any time from the top bar.</p>
         </div>
         {ENVIRONMENTS.map((env) => (
         <section key={env.id} className="mb-10" aria-labelledby={`env-${env.id}`}>
@@ -29,7 +29,7 @@ export default function DemoAccessPage() {
             <h2 id={`env-${env.id}`} className="text-sm font-semibold uppercase tracking-[0.16em] text-white">{env.label}</h2>
             <p className="text-xs text-muted-foreground">{env.description}</p>
           </div>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {env.roles.map((r) => {
             const p = PERSONAS[r];
             const main = r === "ceo";
@@ -41,11 +41,7 @@ export default function DemoAccessPage() {
                 </div>
                 <h3 className="font-display text-2xl text-white">{p.experience}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
-                <p className="mt-2 text-xs text-muted-foreground">Demo persona: {p.name}, {p.title}</p>
-                <ul className="mt-4 grid gap-1.5 text-sm text-white/85">
-                  {p.capabilities.map((c) => <li key={c} className="flex items-center gap-2"><Check className="size-3.5 shrink-0 text-muted-foreground" />{c}</li>)}
-                </ul>
-                <Link href={`/${r}`} onClick={() => setRole(r)} className={cn("mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [margin-top:max(1.5rem,auto)]", main ? "bg-brand text-white hover:bg-brand/90" : "border border-white/15 text-white hover:bg-white/5")}>
+                <Link href={`/${r}`} onClick={() => setRole(r)} className={cn("mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", main ? "bg-brand text-white hover:bg-brand/90" : "border border-white/15 text-white hover:bg-white/5")}>
                   Enter <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </GlassCard>
@@ -57,7 +53,7 @@ export default function DemoAccessPage() {
         <div className="mx-auto mt-8 max-w-3xl border-t border-white/10 pt-6 text-sm text-white/90">
           <p className="mb-2 font-semibold">Before you present</p>
           <ol className="grid gap-1 text-muted-foreground">{NON_NEGOTIABLES.map((r, i) => <li key={r}><span className="font-mono">{i + 1}.</span> {r}</li>)}</ol>
-          <p className="mt-2 text-xs text-muted-foreground">This is an interactive prototype. The demo has no real login; the role switcher is for walkthroughs only. Changes stay in this browser and can be reset from the account menu. The separate verification API enforces real sign-in and role checks when a backend is configured.</p>
+          <p className="mt-2 text-xs text-muted-foreground">No real login. Changes stay in this browser and can be reset from the account menu.</p>
         </div>
       </div>
     </div>

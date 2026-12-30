@@ -130,7 +130,7 @@ export function FeedbackLoop({ className }: { className?: string }) {
         <ul className="grid gap-1 text-sm text-muted-foreground">
           {stage.evidence.map((e) => <li key={e}>• {e}</li>)}
         </ul>
-        <div className="mt-4 rounded-xl border border-white/10 bg-white/4 p-3">
+        <div className="mt-4 rounded-xl bg-white/[0.035] p-3">
           <p className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Current indicator {value && <SampleBadge />}
           </p>

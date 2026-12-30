@@ -1,7 +1,6 @@
 "use client";
 
 import { Section } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar, SkillsGapChart } from "@/components/ceo/ceo-parts";
 import { useCeo } from "@/hooks/use-ceo";
 import { PROGRAMMES, EMPLOYER_BY_ID, skillName } from "@/data/institution";
@@ -13,13 +12,13 @@ export default function CeoSkillsPage() {
   const heat = PROGRAMMES.map((p) => ({ p, rows: skillsGap(p.id, c.year, c.requirements).filter((r) => r.proficiency !== null) }));
 
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <CeoTopBar title="Skills gap intelligence" />
-      <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
-        <Section title="Employer demand versus graduate proficiency" description={`${programmeName(c.programmeId)}, cohort ${c.year}. Demand updates when employers change requirements.`} action={<SampleBadge />}>
+      <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
+        <Section title="Demand vs proficiency" description={`${programmeName(c.programmeId)}, cohort ${c.year}`} >
           <SkillsGapChart rows={c.gap} />
         </Section>
-        <Section title="Skills gap detail" description="Gap = required level minus average self-reported level." action={<SampleBadge />}>
+        <Section title="Skills gap detail" description="Required minus self-reported level." >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[26rem] text-sm">
               <thead className="text-left text-xs text-muted-foreground">
@@ -42,10 +41,10 @@ export default function CeoSkillsPage() {
         </Section>
       </div>
 
-      <Section title="Programme-level competency gaps" description={`Largest gaps per programme, cohort ${c.year}. Skills that may need curriculum or practical learning attention are highlighted.`} action={<SampleBadge />}>
+      <Section title="Programme-level competency gaps" description={`Cohort ${c.year}`} >
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {heat.map(({ p, rows }) => (
-            <div key={p.id} className={cn("rounded-2xl border border-white/10 bg-white/4 p-4", c.programmeId === p.id && "border-brand-soft/40")}>
+            <div key={p.id} className={cn("rounded-2xl bg-white/[0.035] p-4", c.programmeId === p.id && "border-brand-soft/40")}>
               <p className="text-sm font-semibold text-white">{p.name}</p>
               <ul className="mt-2 grid gap-2">
                 {rows.slice(0, 3).map((r) => (
@@ -61,10 +60,10 @@ export default function CeoSkillsPage() {
         </div>
       </Section>
 
-      <Section title="Employer-demanded skills" description="Requirements recorded by sample employers in the Employer Verification Portal." action={<SampleBadge />}>
+      <Section title="Employer-demanded skills" >
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {c.requirements.filter((r) => c.programmeId === "all" || r.programmeIds.includes(c.programmeId)).map((r) => (
-            <li key={r.id} className="rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-xs">
+            <li key={r.id} className="rounded-xl bg-white/[0.035] px-3 py-2 text-xs">
               <span className="text-white">{skillName(r.skillId)}</span> at level <span className="font-mono text-white">{r.level}</span>
               <span className="block text-muted-foreground">{EMPLOYER_BY_ID[r.employerId]?.name} · added {r.addedAt}</span>
             </li>

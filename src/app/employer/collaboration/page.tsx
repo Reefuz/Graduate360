@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Field, Modal, Section, Select, StatusBadge, TextInput } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { useAppStore, CURRENT_EMPLOYER_ID } from "@/lib/store";
 import { PROGRAMMES, PROGRAMME_BY_ID } from "@/data/institution";
 import { skillsGap } from "@/lib/metrics";
@@ -24,14 +23,14 @@ export default function EmployerCollaborationPage() {
     <>
       <PageHeader
         eyebrow="Employer collaboration"
-        title="Work with programmes on the skills you need"
-        description="Suggestions come from the gap between your requirements and graduates' self-reported proficiency."
+        title="Collaboration"
+        description="Based on your requirements and graduate skills."
         actions={<Button className="bg-brand text-white hover:bg-brand/90" onClick={() => setDraft({ programmeId: myProgrammes[0] ?? PROGRAMMES[0].id, activity: "" })}><Plus className="size-4" />Propose a collaboration</Button>}
       />
-      <Section title="Collaboration opportunities" action={<SampleBadge />} className="mb-5">
+      <Section title="Collaboration opportunities"  className="mb-5">
         <div className="grid gap-4 md:grid-cols-2">
           {opportunities.map(({ pid, gaps }) => (
-            <div key={pid} className="rounded-2xl border border-white/10 bg-white/4 p-4">
+            <div key={pid} className="rounded-2xl bg-white/[0.035] p-4">
               <p className="font-semibold text-white">{PROGRAMME_BY_ID[pid]?.name}</p>
               {gaps.length === 0 ? (
                 <p className="mt-1 text-xs text-muted-foreground">No large gap against your requirements.</p>
@@ -60,7 +59,7 @@ export default function EmployerCollaborationPage() {
           ))}
         </ul>
       </Section>
-      <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title="Propose a collaboration" description="The university sees the proposal in Feedback and collaboration.">
+      <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title="Propose a collaboration">
         {draft && (
           <div className="grid gap-3">
             <Field label="Programme" htmlFor="co-p">

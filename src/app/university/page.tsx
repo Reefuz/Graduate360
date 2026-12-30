@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section, StatusBadge } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { KpiCard, RiskLevel } from "@/components/ceo/ceo-parts";
 import { QualityTrendChart, SalaryBandChart } from "@/components/ceo/outcome-charts";
 import { ProgrammeFilter } from "@/components/university/programme-filter";
@@ -30,11 +29,11 @@ export default function ProgrammeIntelligencePage() {
     <>
       <PageHeader
         eyebrow="University · Programme Intelligence"
-        title="Graduate outcomes by programme"
-        description="How each programme's graduates are doing: employment, degree-job alignment, readiness and pay."
+        title="Graduate outcomes"
+        description="Employment, alignment, readiness and pay."
         actions={
           <>
-            <SampleBadge />
+            
             <ProgrammeFilter programmeId={programmeId} year={year} onProgramme={setProgrammeId} onYear={setYear} />
             <Button
               variant="outline"
@@ -55,16 +54,16 @@ export default function ProgrammeIntelligencePage() {
         <KpiCard label="Employed but under-utilised" value={k.hiddenRiskRate} previous={p?.hiddenRiskRate} prevYear={prev} higherIsBetter={false} />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Employment quality trend" description={programmeName(programmeId)} action={<SampleBadge />}>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title="Quality trend" description={programmeName(programmeId)} >
           <QualityTrendChart programmeId={programmeId} />
         </Section>
-        <Section title="Salary bands by degree-job alignment" description={`Cohort ${year}. Context for under-utilisation risk, not a salary prediction.`} action={<SampleBadge />}>
+        <Section title="Salary bands" description={`Cohort ${year}. Context, not a prediction.`} >
           <SalaryBandChart programmeId={programmeId} year={year} />
         </Section>
       </div>
 
-      <Section className="mt-5" title="Risks and actions for this programme" description="Alerts the CEO dashboard raised for this programme and the actions taken.">
+      <Section className="mt-5" title="Risks and actions">
         {alerts.length === 0 ? (
           <p className="text-sm text-muted-foreground">No hidden risk alert for {programmeName(programmeId)} on the sample data.</p>
         ) : (
@@ -73,7 +72,7 @@ export default function ProgrammeIntelligencePage() {
               const st = alertStates[a.id];
               const iv = interventions.find((x) => x.id === st?.interventionId);
               return (
-                <li key={a.id} className="rounded-2xl border border-white/10 bg-white/4 p-4">
+                <li key={a.id} className="rounded-2xl bg-white/[0.035] p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <Siren className="size-4 text-danger" />
                     <p className="min-w-0 flex-1 text-sm font-semibold text-white">{a.title}</p>

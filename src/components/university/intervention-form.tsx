@@ -38,7 +38,7 @@ export function InterventionForm({ preset, open, onOpenChange }: { preset: Inter
   }));
 
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title="Create a practical training intervention" description="Pick something you can measure within one semester. It is added to the experiment tracker automatically." wide>
+    <Modal open={open} onOpenChange={onOpenChange} title="New intervention" description="Pick something measurable within a semester." wide>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Intervention" htmlFor="ui-t" className="sm:col-span-2"><TextInput id="ui-t" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
         <Field label="Responsible department" htmlFor="ui-d"><Select id="ui-d" value={f.department} onChange={(e) => setF({ ...f, department: e.target.value })}>{DEPARTMENTS.map((d) => <option key={d} className="bg-ink-800">{d}</option>)}</Select></Field>

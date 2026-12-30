@@ -6,11 +6,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { PageHeader } from "@/components/dashboard/page-header";
-import { ProvenanceBadge } from "@/components/dashboard/prototype-notice";
 import { EmptyState, Field, Meter, Section, Segmented, Select, StatusBadge, TextArea, TextInput } from "@/components/dashboard/kit";
 import { useAppStore } from "@/lib/store";
 import { PROGRAMMES, PROGRAMME_BY_ID } from "@/data/institution";
-import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION, SAMPLE_CAVEAT } from "@/data/framework";
+import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION } from "@/data/framework";
 import { SALARY_BANDS, type ConsentStatus, type EmployerInterview, type GraduateInterview, type LeadershipInterview } from "@/types";
 
 type Kind = "graduate" | "employer" | "leadership";
@@ -32,7 +31,7 @@ function ConsentSelect({ value, onChange, id }: { value: ConsentStatus; onChange
 
 function Progress({ n, target, label }: { n: number; target: number; label: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/4 p-3">
+    <div className="rounded-2xl bg-white/[0.035] p-3">
       <p className="flex justify-between text-xs text-muted-foreground">{label}<span className="font-mono text-white">{n} / {target}</span></p>
       <Meter value={(n / target) * 100} tone={n >= target ? "positive" : "brand"} className="mt-2" label={label} />
     </div>
@@ -66,19 +65,16 @@ export default function InterviewsPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Living Lab · Stakeholder validation" title="Interviews" description="Record real conversations to prove the problem instead of repeating assumptions. Use anonymised codes, never names. Nothing here is pre-filled." />
+      <PageHeader eyebrow="Living Lab · Stakeholder validation" title="Interviews" description="Real conversations only. Use codes, not names." />
       <div className="mb-5 grid gap-3 sm:grid-cols-3">
         <Progress n={s.graduateInterviews.length} target={INTERVIEW_TARGETS.graduate} label="Graduate interviews" />
         <Progress n={s.employerInterviews.length} target={INTERVIEW_TARGETS.employer} label="Employer interviews" />
         <Progress n={s.leadershipInterviews.length} target={INTERVIEW_TARGETS.leadership} label="Leadership and department interviews" />
       </div>
-      <p className="mb-5 flex items-start gap-2 rounded-2xl border border-caution/25 bg-caution/[0.07] px-4 py-2.5 text-xs leading-relaxed text-caution">
-        <ProvenanceBadge kind="user" className="mt-px" />
-        <span>{SAMPLE_CAVEAT} <Link href="/lab/evidence" className="underline underline-offset-2">Evidence standards</Link></span>
-      </p>      <Segmented className="mb-4" value={kind} onChange={setKind} options={[{ value: "graduate", label: "Graduates", count: s.graduateInterviews.length }, { value: "employer", label: "Employers", count: s.employerInterviews.length }, { value: "leadership", label: "Leadership and departments", count: s.leadershipInterviews.length }]} />
+      <p className="mb-6 text-sm text-muted-foreground">A convenience sample: it shows a problem exists, not how common it is. <Link href="/lab/evidence" className="text-white underline underline-offset-4">Evidence standards</Link></p>      <Segmented className="mb-4" value={kind} onChange={setKind} options={[{ value: "graduate", label: "Graduates", count: s.graduateInterviews.length }, { value: "employer", label: "Employers", count: s.employerInterviews.length }, { value: "leadership", label: "Leadership and departments", count: s.leadershipInterviews.length }]} />
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_1fr]">
-        <Section title="Record an interview" description="Only record interviews you have actually conducted.">
+      <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
+        <Section title="Record an interview">
           {kind === "graduate" && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-brand-soft/30 bg-brand/[0.08] p-3 sm:col-span-2">
@@ -145,7 +141,7 @@ export default function InterviewsPage() {
           <div className="mt-4 flex justify-end"><Button className="bg-brand text-white hover:bg-brand/90" onClick={save}><Mic className="size-4" />Save interview</Button></div>
         </Section>
 
-        <Section title="Recorded interviews" description="Content from interviews without consent is hidden and cannot be quoted.">
+        <Section title="Recorded interviews" description="No consent, no quotes.">
           {list.length === 0 ? (
             <EmptyState icon={Mic} title="No interviews recorded" body="Progress starts at zero. Interviews are never fabricated in this prototype." />
           ) : (
@@ -153,7 +149,7 @@ export default function InterviewsPage() {
               {list.map((x) => {
                 const hidden = x.consent !== "given";
                 return (
-                  <li key={x.id} className="rounded-xl border border-white/10 bg-white/4 p-3">
+                  <li key={x.id} className="rounded-xl bg-white/[0.035] p-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-mono text-sm font-semibold text-white">{x.code}</p>
                       <StatusBadge status={x.consent} label={CONSENT_LABEL[x.consent]} />
@@ -179,7 +175,7 @@ export default function InterviewsPage() {
               })}
             </ul>
           )}
-          <p className="mt-3 flex items-start gap-1.5 text-[11px] text-muted-foreground"><ShieldCheck className="mt-0.5 size-3.5 shrink-0" />Prototype storage is this browser only. For real research, follow your institution&apos;s ethics and data-protection process.</p>
+          <p className="mt-3 flex items-start gap-1.5 text-[11px] text-muted-foreground"><ShieldCheck className="mt-0.5 size-3.5 shrink-0" />For real research, follow your ethics process.</p>
         </Section>
       </div>
     </>

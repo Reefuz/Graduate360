@@ -38,13 +38,13 @@ export default function AdminSettings() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <PageHeader eyebrow="Administration" title="Configuration" description="Reporting rules used by the data quality checks, and the privacy rules that cannot be switched off." />
+    <div className="grid grid-cols-1 gap-8">
+      <PageHeader eyebrow="Administration" title="Configuration" description="Thresholds for data quality checks." />
 
       <Section title="Reporting thresholds">
         <div className="grid gap-4 md:grid-cols-3">
           {(Object.keys(LIMITS) as Key[]).map((k) => (
-            <Field key={k} label={LIMITS[k].label} htmlFor={`cfg-${k}`} hint={`${LIMITS[k].hint} Allowed: ${LIMITS[k].min} to ${LIMITS[k].max}.`}>
+            <Field key={k} label={LIMITS[k].label} htmlFor={`cfg-${k}`} hint={`${LIMITS[k].min} to ${LIMITS[k].max}`}>
               <TextInput id={`cfg-${k}`} type="number" inputMode="numeric" min={LIMITS[k].min} max={LIMITS[k].max} value={draft[k]} onChange={(e) => setDraft({ ...draft, [k]: e.target.value })} />
             </Field>
           ))}
@@ -54,7 +54,7 @@ export default function AdminSettings() {
         </div>
       </Section>
 
-      <Section title="Fixed rules" description="These protect graduates and the integrity of the data, so they are not configurable.">
+      <Section title="Fixed rules">
         <ul className="grid gap-2 text-sm">
           {[
             ["Opt-in sharing", "Employers see a graduate's skills record only if the graduate chose to share it."],
@@ -62,7 +62,7 @@ export default function AdminSettings() {
             ["SAMPLE DATA labels", "Fictional figures are always labelled, on screen and in every CSV export."],
             ["No self-assigned verified levels", "A verified skill level comes only from an artefact audit or a signed attestation."],
           ].map(([t, d]) => (
-            <li key={t} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/4 p-3">
+            <li key={t} className="flex items-start gap-3 rounded-xl bg-white/[0.035] p-3">
               <Lock className="mt-0.5 size-4 shrink-0 text-sand" />
               <span><span className="font-medium text-white">{t}. </span><span className="text-muted-foreground">{d}</span></span>
             </li>

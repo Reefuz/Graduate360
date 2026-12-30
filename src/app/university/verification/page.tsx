@@ -25,8 +25,8 @@ export default function LecturerVerificationPage() {
     <>
       <PageHeader
         eyebrow="Lecturer verification"
-        title="Verify student project evidence"
-        description="Requests naming a lecturer as verifier. In a live system only the named, authorised lecturer could act; this prototype lets you play that role."
+        title="Lecturer verification"
+        description="Projects that name a lecturer as verifier."
       />
       <Segmented className="mb-4" value={tab} onChange={setTab} options={[{ value: "pending", label: "Waiting", count: pending.length }, { value: "reviewed", label: "Reviewed", count: reviewed.length }]} />
       {list.length === 0 ? (
@@ -38,7 +38,7 @@ export default function LecturerVerificationPage() {
           ))}
         </div>
       )}
-      <PrototypeNotice className="mt-5">Prototype verification only. No real lecturer has reviewed these projects.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Demo only. No real lecturer reviewed these.</PrototypeNotice>
       <ReviewModal key={open?.id} project={open} studentName={open ? name(open.studentId) : ""} reviewer={open?.verifierName ?? ""} organisation="Sample University (lecturer)" open={!!open} onOpenChange={(o) => !o && setOpenId(null)} />
     </>
   );

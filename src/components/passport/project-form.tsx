@@ -77,7 +77,7 @@ export function ProjectForm({ project, open, onOpenChange }: { project: Project 
   };
 
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title={project ? "Edit project" : "Add a project"} description="Describe real work you did. A skill only becomes verified after a lecturer or employer reviews it." wide>
+    <Modal open={open} onOpenChange={onOpenChange} title={project ? "Edit project" : "Add a project"} description="Describe real work. Skills are verified only after review." wide>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Project title" htmlFor="pf-t" className="sm:col-span-2"><TextInput id="pf-t" value={d.title} onChange={(e) => set("title", e.target.value)} aria-invalid={!!errors.title} />{errors.title && <p className="text-xs text-danger">{errors.title}</p>}</Field>
         <Field label="Project description" htmlFor="pf-d" className="sm:col-span-2"><TextArea id="pf-d" value={d.description} onChange={(e) => set("description", e.target.value)} maxLength={600} aria-invalid={!!errors.description} />{errors.description && <p className="text-xs text-danger">{errors.description}</p>}</Field>
@@ -106,13 +106,13 @@ export function ProjectForm({ project, open, onOpenChange }: { project: Project 
           </Select>
         </Field>
         {d.verifierType === "employer" ? (
-          <Field label="Employer verifier" htmlFor="pf-emp" hint="Sample employers only. Nusa Digital Agency is the employer demo account.">
+          <Field label="Employer verifier" htmlFor="pf-emp" hint="Nusa Digital Agency is the demo employer.">
             <Select id="pf-emp" value={d.verifierEmployerId} onChange={(e) => set("verifierEmployerId", e.target.value)}>
               {EMPLOYERS.map((e) => <option key={e.id} value={e.id} className="bg-ink-800">{e.name}</option>)}
             </Select>
           </Field>
         ) : (
-          <Field label="Lecturer name" htmlFor="pf-lec" hint="Lecturer requests appear in University Programme Intelligence."><TextInput id="pf-lec" value={d.lecturerName} onChange={(e) => set("lecturerName", e.target.value)} aria-invalid={!!errors.verifier} />{errors.verifier && <p className="text-xs text-danger">{errors.verifier}</p>}</Field>
+          <Field label="Lecturer name" htmlFor="pf-lec"><TextInput id="pf-lec" value={d.lecturerName} onChange={(e) => set("lecturerName", e.target.value)} aria-invalid={!!errors.verifier} />{errors.verifier && <p className="text-xs text-danger">{errors.verifier}</p>}</Field>
         )}
       </div>
       <div className="flex justify-end gap-2">

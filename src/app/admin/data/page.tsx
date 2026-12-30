@@ -30,10 +30,10 @@ export default function DataGovernance() {
   const tone = { pass: "text-positive", warn: "text-caution", fail: "text-danger" };
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <PageHeader eyebrow="Administration" title="Data governance and quality" description="What data the platform holds, where it came from, who owns it, and whether it is fit to report." />
+    <div className="grid grid-cols-1 gap-8">
+      <PageHeader eyebrow="Administration" title="Data governance and quality" description="Where data comes from and whether it's fit to report." />
 
-      <Section title="Data sources" description="Each source carries exactly one provenance label.">
+      <Section title="Data sources">
         <div className="-mx-1 overflow-x-auto">
           <table className="w-full min-w-[52rem] text-left text-sm">
             <thead className="text-xs text-muted-foreground">
@@ -67,12 +67,12 @@ export default function DataGovernance() {
         </ul>
       </Section>
 
-      <Section title="Quality checks" description="Thresholds are set in Configuration.">
+      <Section title="Quality checks">
         <ul className="grid gap-2">
           {checks.map((c) => {
             const Icon = icon[c.status];
             return (
-              <li key={c.id} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/4 p-3">
+              <li key={c.id} className="flex items-start gap-3 rounded-xl bg-white/[0.035] p-3">
                 <Icon className={cn("mt-0.5 size-4 shrink-0", tone[c.status])} />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-white">{c.title} <span className="ml-1 text-xs font-normal text-muted-foreground">{c.area}</span></p>

@@ -2,7 +2,6 @@
 
 import { Info } from "lucide-react";
 import { Section, StatCard } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar } from "@/components/ceo/ceo-parts";
 import { MatchByProgrammeChart, QualityTrendChart, SalaryBandChart, SatisfactionChart } from "@/components/ceo/outcome-charts";
 import { useCeo } from "@/hooks/use-ceo";
@@ -14,7 +13,7 @@ export default function OutcomesPage() {
   const rows = byProgramme(c.year);
   const k = c.now;
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <CeoTopBar title="Graduate outcomes intelligence" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Respondents (sample cohort)" value={k.respondents} sub={programmeName(c.programmeId)} />
@@ -23,25 +22,25 @@ export default function OutcomesPage() {
         <StatCard label="Would choose us again" value={`${Math.round(k.chooseAgainRate)}%`} />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Employment quality trend" description="Employment, degree-job alignment, aligned with RM3,000+ and readiness over reporting periods." action={<SampleBadge />}>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title="Quality trend" >
           <QualityTrendChart programmeId={c.programmeId} />
         </Section>
-        <Section title="Matched and mismatched employment" description={`By programme, cohort ${c.year}.`} action={<SampleBadge />}>
+        <Section title="Aligned vs not aligned" description={`By programme, cohort ${c.year}.`} >
           <MatchByProgrammeChart year={c.year} />
         </Section>
-        <Section title="Salary bands" description={`${programmeName(c.programmeId)}, cohort ${c.year}.`} action={<SampleBadge />}>
+        <Section title="Salary bands" description={`${programmeName(c.programmeId)}, cohort ${c.year}.`} >
           <SalaryBandChart programmeId={c.programmeId} year={c.year} />
           <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
-            <Info className="mt-0.5 size-3.5 shrink-0" />Salary is context for under-utilisation risk. It is not a salary prediction or a promise of future pay.
+            <Info className="mt-0.5 size-3.5 shrink-0" />Salary is context only, not a prediction.
           </p>
         </Section>
-        <Section title="Graduate satisfaction" description="1 = very dissatisfied, 5 = very satisfied." action={<SampleBadge />}>
+        <Section title="Graduate satisfaction" description="1 to 5" >
           <SatisfactionChart programmeId={c.programmeId} year={c.year} />
         </Section>
       </div>
 
-      <Section title="Employment by programme" description={`Cohort ${c.year}. Career readiness and employment quality side by side.`} action={<SampleBadge />}>
+      <Section title="Employment by programme" description={`Cohort ${c.year}`} >
         <div className="overflow-x-auto">
           <table className="w-full min-w-[46rem] text-sm">
             <thead className="text-left text-xs text-muted-foreground">

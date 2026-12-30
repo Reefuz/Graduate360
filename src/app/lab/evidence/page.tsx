@@ -8,17 +8,17 @@ export const metadata: Metadata = { title: "Evidence standards" };
 
 export default function EvidenceStandards() {
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <PageHeader
         eyebrow="Living Lab"
         title="Evidence standards"
-        description="How Graduate360 labels data, defines its measures and decides when a claim is supported. Use this page before presenting any figure."
+        description="How data is labelled and measured."
       />
 
-      <Section title="Five kinds of data" description="Every figure or record belongs to one of these. The label travels with it.">
+      <Section title="Five kinds of data">
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
           {(Object.keys(PROVENANCE) as Provenance[]).map((k) => (
-            <li key={k} className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/4 p-4">
+            <li key={k} className="flex flex-col gap-2 rounded-2xl bg-white/[0.035] p-4">
               <ProvenanceBadge kind={k} className="self-start" />
               <p className="text-sm font-semibold text-white">{PROVENANCE[k].label}</p>
               <p className="text-xs leading-relaxed text-white/80">{PROVENANCE[k].meaning}</p>
@@ -28,7 +28,7 @@ export default function EvidenceStandards() {
         </ul>
       </Section>
 
-      <Section title="Metric definitions" description="These measures are often reported as if they were one. Report each separately, with its denominator.">
+      <Section title="Metric definitions" description="Report each one separately.">
         <div className="-mx-1 overflow-x-auto">
           <table className="w-full min-w-[52rem] text-left text-sm">
             <thead className="text-xs text-muted-foreground">
@@ -53,24 +53,24 @@ export default function EvidenceStandards() {
         </div>
       </Section>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Before a real statistic is shown as verified" description={`${NATIONAL_STATS.length} national figures from the brief are waiting for these fields.`}>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title="Before a statistic counts as verified" description={`${NATIONAL_STATS.length} figures still need these.`}>
           <ol className="grid gap-1.5 text-sm text-white/90">
             {CITATION_FIELDS.map((f, i) => <li key={f}><span className="mr-2 font-mono text-sand">{i + 1}.</span>{f}</li>)}
           </ol>
-          <p className="mt-3 text-xs text-muted-foreground">Figures from different years, populations or definitions are never combined or compared as one dataset.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Never combine figures from different sources.</p>
         </Section>
 
         <Section title="Interview sample caveat">
           <p className="text-sm leading-relaxed text-white/90">{SAMPLE_CAVEAT}</p>
-          <p className="mt-3 text-xs text-muted-foreground">Report interview findings as “n of N people we spoke to said…”, name how they were recruited, and avoid percentages for small groups.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Report as “n of N people said…”.</p>
         </Section>
       </div>
 
-      <Section title="Validation questions" description="Ask these of real stakeholders before claiming the problem is proven. Record answers in Interviews.">
+      <Section title="Validation questions" description="Ask real stakeholders before claiming proof.">
         <div className="grid gap-4 md:grid-cols-3">
           {VALIDATION_QUESTIONS.map((g) => (
-            <div key={g.group} className="rounded-2xl border border-white/10 bg-white/4 p-4">
+            <div key={g.group} className="rounded-2xl bg-white/[0.035] p-4">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{g.group}</p>
               <ul className="mt-2 grid gap-2 text-sm text-white/90">{g.questions.map((q) => <li key={q}>• {q}</li>)}</ul>
             </div>
@@ -81,7 +81,7 @@ export default function EvidenceStandards() {
       <Section title="Sustainable Development Goals">
         <ul className="grid gap-3 md:grid-cols-2">
           {SDG_NOTES.map((s) => (
-            <li key={s.sdg} className="rounded-2xl border border-white/10 bg-white/4 p-4">
+            <li key={s.sdg} className="rounded-2xl bg-white/[0.035] p-4">
               <p className="text-sm font-semibold text-white">{s.sdg} · {s.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-white/80">{s.link}</p>
             </li>

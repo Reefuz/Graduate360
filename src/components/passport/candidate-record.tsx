@@ -35,12 +35,12 @@ export function CandidateRecord({ studentId, compareTranscript = true }: { stude
         </div>
       </Section>
 
-      <div className={compareTranscript ? "grid gap-5 xl:grid-cols-[18rem_1fr]" : "grid gap-5"}>
+      <div className={compareTranscript ? "grid gap-6 xl:grid-cols-[18rem_1fr]" : "grid gap-5"}>
         {compareTranscript && (
-          <Section title="What a transcript shows" description="Course names and grades. It does not say what the person did or who saw it.">
+          <Section title="What a transcript shows" description="Courses and grades only.">
             <ul className="grid gap-2">
               {transcript.map((t) => (
-                <li key={t.code} className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-sm">
+                <li key={t.code} className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.035] px-3 py-2 text-sm">
                   <span className="min-w-0"><span className="block truncate text-white/90">{t.course}</span><span className="font-mono text-[11px] text-muted-foreground">{t.code}</span></span>
                   <span className="font-mono text-white">{t.grade}</span>
                 </li>
@@ -49,7 +49,7 @@ export function CandidateRecord({ studentId, compareTranscript = true }: { stude
             <p className="mt-3 text-[11px] text-muted-foreground">Sample transcript extract.</p>
           </Section>
         )}
-        <Section title="What the skills record shows" description="Skills grouped by how strongly they are supported.">
+        <Section title="What the skills record shows">
           <div className="grid gap-4">
             {groups.map((g) => {
               const list = records.filter((r) => r.status === g.status);
@@ -61,7 +61,7 @@ export function CandidateRecord({ studentId, compareTranscript = true }: { stude
                   ) : (
                     <ul className="flex flex-wrap gap-2">
                       {list.map((r) => (
-                        <li key={r.skillId} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/4 px-2.5 py-1.5 text-xs">
+                        <li key={r.skillId} className="flex items-center gap-2 rounded-xl bg-white/[0.035] px-2.5 py-1.5 text-xs">
                           <span className="text-white">{skillName(r.skillId)}</span>
                           <EvidenceChip status={r.status} />
                           {r.verifiedBy.length > 0 && <span className="text-muted-foreground">by {r.verifiedBy[0]}</span>}

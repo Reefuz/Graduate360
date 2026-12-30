@@ -40,14 +40,14 @@ const API = [
 
 export default function AccessControl() {
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <PageHeader
         eyebrow="Administration"
         title="Access control"
-        description="Least privilege by default: each workspace sees only what its job needs, and individual graduate data never appears on leadership dashboards."
+        description="Each workspace sees only what it needs."
       />
 
-      <Section title="Workspace permissions" description="Intended permissions. In this browser demo the role switcher is open so the walkthrough can show every view; it is not a security boundary.">
+      <Section title="Workspace permissions" description="In this demo the role switcher is open for walkthroughs.">
         <div className="-mx-1 overflow-x-auto">
           <table className="w-full min-w-[56rem] text-left text-sm">
             <thead className="text-xs text-muted-foreground">
@@ -75,17 +75,17 @@ export default function AccessControl() {
         </div>
       </Section>
 
-      <Section title="Enforced by the verification API" description="These rules run on the server. Identity comes from a Supabase bearer token, never from the request body.">
+      <Section title="Enforced on the server" description="Checked on the server for every request.">
         <ul className="grid gap-2 text-sm">
           {API.map((a) => (
-            <li key={a.endpoint} className="grid gap-1 rounded-xl border border-white/10 bg-white/4 p-3 sm:grid-cols-[20rem_1fr]">
+            <li key={a.endpoint} className="grid gap-1 rounded-xl bg-white/[0.035] p-3 sm:grid-cols-[20rem_1fr]">
               <code className="font-mono text-xs text-brand-soft">{a.endpoint}</code>
               <span className="text-white/85">{a.who}</span>
             </li>
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted-foreground">
-          The service-role key stays on the server. Row-level security in the database schema is a second layer behind these checks. Graduates cannot set their own verified level: it comes only from an AI artefact audit or a signed third-party attestation.
+          Graduates can’t set their own verified level.
         </p>
       </Section>
     </div>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock, Circle } from "lucide-react";
 import { Section } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar, KpiCard, SkillsGapBars, ViewAll } from "@/components/ceo/ceo-parts";
 import { AlertSummary, AlertWorkflowModal } from "@/components/ceo/risk-workflow";
 import { OwnIdeaPanel } from "@/components/ceo/own-idea";
@@ -28,21 +27,20 @@ export default function CeoBoard() {
   const cov = verifiedCoverage(c.students, c.projects, c.programmeId);
 
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <CeoTopBar title="Five-part board" />
-      <SampleBadge className="-mt-2 self-start justify-self-start" />
 
       {/* Row 1 */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard part="A" label="Degree-job alignment" value={c.now.matchRate} previous={c.before?.matchRate} prevYear={c.prev} />
         <KpiCard part="A" label="Feel ready for work" value={c.now.readyRate} previous={c.before?.readyRate} prevYear={c.prev} />
-        <KpiCard part="Your measure" label="Verified skills coverage" value={cov.verifiedPct} hint={`${cov.verified} of ${cov.total} claimed skills verified across ${cov.students} Skills Passport${cov.students === 1 ? "" : "s"}. Updates when employers or lecturers verify.`} />
-        <KpiCard part="Your measure" label="Graduates reporting degree-to-job mismatch" value={c.now.mismatchRate} previous={c.before?.mismatchRate} prevYear={c.prev} higherIsBetter={false} hint="Share of employed graduates whose job does not use their degree." />
+        <KpiCard part="Your measure" label="Verified skills coverage" value={cov.verifiedPct} hint={`${cov.verified} of ${cov.total} skills verified`} />
+        <KpiCard part="Your measure" label="Graduates reporting degree-to-job mismatch" value={c.now.mismatchRate} previous={c.before?.mismatchRate} prevYear={c.prev} higherIsBetter={false} />
       </div>
 
       {/* Row 2 */}
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title={<><span className="font-mono text-sand">B.</span> Skills gap</>} description={programmeName(c.programmeId)} action={<><SampleBadge /><ViewAll href="/ceo/skills">Details</ViewAll></>}>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title={<><span className="font-mono text-sand">B.</span> Skills gap</>} description={programmeName(c.programmeId)} action={<><ViewAll href="/ceo/skills">Details</ViewAll></>}>
           <SkillsGapBars rows={c.gap} />
         </Section>
         <Section title={<><span className="font-mono text-sand">C.</span> Hidden risk alert</>} action={<ViewAll href="/ceo/risks">All alerts</ViewAll>}>
@@ -51,8 +49,8 @@ export default function CeoBoard() {
       </div>
 
       {/* Row 3 */}
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title={<><span className="font-mono text-sand">D.</span> Student skills record</>} description="What can this person really do?" action={<><SampleBadge /><ViewAll href="/employer/candidates">Employer view</ViewAll></>}>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title={<><span className="font-mono text-sand">D.</span> Student skills record</>} description="What can this person really do?" action={<><ViewAll href="/employer/candidates">Employer view</ViewAll></>}>
           {rows.length === 0 ? (
             <p className="text-sm text-muted-foreground">No Skills Passport projects for this programme yet.</p>
           ) : (
@@ -83,12 +81,12 @@ export default function CeoBoard() {
             </div>
           )}
         </Section>
-        <Section title={<><span className="font-mono text-sand">E.</span> Your own idea</>} description="Team-defined. Configure it to show your Living Lab experiment.">
+        <Section title={<><span className="font-mono text-sand">E.</span> Your own idea</>}>
           <OwnIdeaPanel />
         </Section>
       </div>
 
-      <Section title="Dashboard parts and stakeholder questions" description="Each part of the dashboard exists to answer one question for one audience.">
+      <Section title="What each part answers">
         <DashboardParts />
       </Section>
 

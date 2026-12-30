@@ -7,7 +7,6 @@ import { Bar, BarChart, CartesianGrid, Legend as RLegend, ResponsiveContainer, T
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section, Select } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { ChartTooltip, C, axisProps, gridProps } from "@/components/charts/chart-kit";
 import { MatchByProgrammeChart } from "@/components/ceo/outcome-charts";
 import { byProgramme, kpis, records } from "@/lib/metrics";
@@ -34,7 +33,7 @@ export default function ProgrammeComparisonPage() {
       <PageHeader
         eyebrow="Programme comparison"
         title="Compare programme outcomes"
-        description="Programme-level degree-job alignment and readiness, side by side."
+        description="Side by side."
         actions={
           <>
             <Select aria-label="Year" value={year} onChange={(e) => setYear(Number(e.target.value))} className="w-full sm:w-36">
@@ -52,7 +51,7 @@ export default function ProgrammeComparisonPage() {
           </>
         }
       />
-      <Section className="mb-5" title="Sample programme comparison" action={<SampleBadge />}>
+      <Section className="mb-5" title="Sample programme comparison" >
         <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
           <Select aria-label="First programme" value={a} onChange={(e) => setA(e.target.value)} className="w-full sm:w-60">{PROGRAMMES.map((p) => <option key={p.id} value={p.id} className="bg-ink-800">{p.name}</option>)}</Select>
           <span className="text-muted-foreground">versus</span>
@@ -72,7 +71,7 @@ export default function ProgrammeComparisonPage() {
           </ResponsiveContainer>
         </div>
       </Section>
-      <Section className="mb-5" title="Degree-job alignment by programme" description={`Cohort ${year}`} action={<SampleBadge />}>
+      <Section className="mb-5" title="Degree-job alignment by programme" description={`Cohort ${year}`} >
         <MatchByProgrammeChart year={year} />
       </Section>
     </>

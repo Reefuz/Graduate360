@@ -10,7 +10,7 @@ interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   pad?: "none" | "sm" | "md" | "lg";
 }
 
-const PAD = { none: "", sm: "p-4", md: "p-5 sm:p-6", lg: "p-6 sm:p-8" } as const;
+const PAD = { none: "", sm: "p-5", md: "p-6 sm:p-7", lg: "p-7 sm:p-10" } as const;
 
 /** The base card surface used across the product (flat, one border, one radius). */
 export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(function GlassCard(
@@ -21,7 +21,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(functi
     <div
       ref={ref}
       className={cn(
-        "glass rounded-xl",
+        "glass rounded-2xl",
         strong && "glass-strong",
         interactive && "glass-interactive",
         PAD[pad],

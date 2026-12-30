@@ -8,7 +8,7 @@ import { Bar, BarChart, CartesianGrid, Legend as RLegend, ResponsiveContainer, T
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Field, Modal, Section, Select, TextInput } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { PrototypeNotice } from "@/components/dashboard/prototype-notice";
 import { ChartTooltip, C, axisProps, gridProps } from "@/components/charts/chart-kit";
 import { useAppStore } from "@/lib/store";
 import { byProgramme } from "@/lib/metrics";
@@ -27,9 +27,9 @@ export default function FeedbackPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Graduate feedback and industry collaboration" title="Feedback and collaboration" description="What graduates say about their degree, and the records of working with industry." />
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Graduate feedback from the outcome survey" description={`Cohort ${year}. Satisfaction is shown on a 0 to 100 scale (score × 20).`} action={<SampleBadge />}>
+      <PageHeader eyebrow="Graduate feedback and industry collaboration" title="Feedback and collaboration" description="Graduate feedback and industry work." />
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title="Survey feedback" description={`Cohort ${year}, 0 to 100`} >
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rows} margin={{ left: -16, right: 8 }}>
@@ -44,13 +44,13 @@ export default function FeedbackPage() {
             </ResponsiveContainer>
           </div>
         </Section>
-        <Section title="Graduate interviews from the Living Lab" description={`Answers to “${MAIN_INTERVIEW_QUESTION}” from consented interviews only.`}>
+        <Section title="Interview answers" description={`Answers to “${MAIN_INTERVIEW_QUESTION}” from consented interviews only.`}>
           {consented.length === 0 ? (
             <p className="text-sm text-muted-foreground">No consented graduate interviews recorded yet. <Link href="/lab/interviews" className="text-brand-soft hover:underline">Record interviews in the Living Lab</Link>.</p>
           ) : (
             <ul className="grid gap-2">
               {consented.slice(0, 6).map((i) => (
-                <li key={i.id} className="rounded-xl border border-white/10 bg-white/4 p-3 text-sm">
+                <li key={i.id} className="rounded-xl bg-white/[0.035] p-3 text-sm">
                   <p className="text-white/90">“{i.answer}”</p>
                   <p className="mt-1 text-xs text-muted-foreground">{i.code} · {PROGRAMME_BY_ID[i.programmeId]?.short} · {i.graduationYear}</p>
                 </li>
@@ -93,7 +93,7 @@ export default function FeedbackPage() {
           </table>
         </div>
       </Section>
-      <PrototypeNotice className="mt-5">Survey figures and seeded collaboration records are SAMPLE DATA. Sample employers are not actual partners.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Sample employers are not real partners.</PrototypeNotice>
 
       <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title="Add a collaboration record">
         {draft && (

@@ -43,7 +43,7 @@ export interface NavItem {
 
 export const NAV: Record<Role, NavItem[]> = {
   ceo: [
-    { label: "CEO dashboard", href: "/ceo", icon: LayoutDashboard, description: "Where is the risk, why, what to do, and did it work", exact: true },
+    { label: "Overview", href: "/ceo", icon: LayoutDashboard, description: "Where is the risk, why, what to do, and did it work", exact: true },
     { label: "Five-part board", href: "/ceo/board", icon: Columns3, description: "The five-part dashboard board" },
     { label: "Risks and actions", href: "/ceo/risks", icon: Siren, description: "Alerts, owners, interventions and outcomes" },
     { label: "Graduate outcomes", href: "/ceo/outcomes", icon: BarChart3, description: "Degree-job alignment, pay bands, satisfaction and readiness" },

@@ -54,7 +54,7 @@ export function OwnIdeaPanel() {
         <div className="rounded-2xl border border-dashed border-white/15 p-5 text-center">
           <Lightbulb className="mx-auto size-6 text-sand" />
           <p className="mt-2 text-sm text-white">This panel is yours to define.</p>
-          <p className="mt-1 text-xs text-muted-foreground">Add the idea or experiment that would make the solution memorable and useful.</p>
+          <p className="mt-1 text-xs text-muted-foreground">Add your own idea or experiment.</p>
         </div>
       ) : (
         <div>

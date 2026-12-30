@@ -26,7 +26,7 @@ export default function ProjectsPage() {
       <PageHeader
         eyebrow="Graduate Skills Passport"
         title="Projects and evidence"
-        description="Record practical work with your role, the skills you used and a link to the evidence. Then ask a lecturer or employer to verify it."
+        description="Add your work, then ask for verification."
         actions={<Button className="bg-brand text-white hover:bg-brand/90" onClick={() => setEditing("new")}><Plus className="size-4" />Add project</Button>}
       />
       {sorted.length === 0 ? (
@@ -61,7 +61,7 @@ export default function ProjectsPage() {
           ))}
         </div>
       )}
-      <PrototypeNotice className="mt-5">Evidence links in sample projects point to placeholder addresses. Verification here is a prototype action, not a real endorsement.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Sample evidence links are placeholders.</PrototypeNotice>
       {editing && <ProjectForm key={editing === "new" ? "new" : editing.id} project={editing === "new" ? null : editing} open onOpenChange={(o) => !o && setEditing(null)} />}
       <Modal open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)} title={`Delete "${deleting?.title}"?`} description="This removes the project and any verification attached to it.">
         <div className="flex justify-end gap-2">

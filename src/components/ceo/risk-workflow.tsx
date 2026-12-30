@@ -42,11 +42,10 @@ export function AlertSummary({ item, onOpen, compact = false }: { item: AlertIte
         <p className="min-w-0 flex-1 text-sm font-semibold text-white">{alert.title}</p>
         <RiskLevel level={alert.level} />
         <StatusBadge status={state.status} label={ALERT_STATUS_LABEL[state.status]} />
-        <SampleBadge />
       </div>
       <dl className={compact ? "grid gap-2.5" : "grid gap-3 sm:grid-cols-2"}>
         {fields.map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-white/10 bg-white/4 p-3">
+          <div key={k} className="rounded-xl bg-white/[0.035] p-3">
             <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
             <dd className="mt-1 text-sm leading-relaxed text-white/90">{v}</dd>
           </div>
@@ -97,12 +96,11 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
         <div className="flex flex-wrap items-center gap-2">
           <RiskLevel level={alert.level} />
           <StatusBadge status={state.status} label={ALERT_STATUS_LABEL[state.status]} />
-          <SampleBadge />
         </div>
 
         <AlertSummary item={item} onOpen={() => undefined} compact={false} />
 
-        <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
+        <div className="rounded-2xl bg-white/[0.035] p-4">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Evidence supporting the alert</p>
           <ul className="grid gap-1.5 text-sm text-white/85">
             {alert.evidence.map((e) => <li key={e}>• {e}</li>)}
@@ -115,7 +113,7 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
 
         {/* Step 1 and 2: owner and review */}
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
+          <div className="rounded-2xl bg-white/[0.035] p-4">
             <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-white"><UserCheck className="size-4 text-brand-soft" />Action owner</p>
             <p className="mb-2 text-xs text-muted-foreground">Current: {state.owner ?? "not assigned"}</p>
             <div className="flex gap-2">
@@ -126,7 +124,7 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
               <Button variant="outline" disabled={!owner} onClick={() => { assign(alert.id, owner); toast.success(`${owner} is now the action owner`); setOwner(""); }}>Assign</Button>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
+          <div className="rounded-2xl bg-white/[0.035] p-4">
             <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-white"><Eye className="size-4 text-brand-soft" />Review</p>
             <p className="mb-2 text-xs text-muted-foreground">Mark the alert as under review while the owner investigates.</p>
             <Button variant="outline" disabled={state.status !== "new"} onClick={() => { setStatus(alert.id, "under_review"); toast.success("Alert marked as under review"); }}>
@@ -142,7 +140,7 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
         {form && (
           <div className="grid gap-3 rounded-2xl border border-brand-soft/25 bg-brand/[0.06] p-4">
             <p className="text-sm font-semibold text-white">Record an intervention</p>
-            <p className="text-xs text-muted-foreground">Choose something you can measure within one semester. It is added to the Living Lab experiment tracker automatically.</p>
+            <p className="text-xs text-muted-foreground">Pick something measurable within a semester.</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Intervention" htmlFor="iv-t" className="sm:col-span-2"><TextInput id="iv-t" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
               <Field label="Responsible department" htmlFor="iv-d">
@@ -175,7 +173,7 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
 
         {/* Step 4 and 5: complete and view outcome */}
         {intervention && (
-          <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
+          <div className="rounded-2xl bg-white/[0.035] p-4">
             <div className="flex flex-wrap items-center gap-2">
               <p className="min-w-0 flex-1 text-sm font-semibold text-white">{intervention.title}</p>
               <StatusBadge status={intervention.status} label={intervention.status === "completed" ? "Completed" : "In progress"} />

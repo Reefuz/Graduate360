@@ -27,11 +27,11 @@ export default function CandidatesPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Candidate skills records" title="Transcript versus verified skills record" description="Records shared by students. Skills are grouped as verified, supported by evidence, or self-reported, so you can see how much to trust each claim." />
+      <PageHeader eyebrow="Candidate skills records" title="Transcript vs skills record" description="Verified first, then evidenced, then self-reported." />
       {shared.length === 0 ? (
         <EmptyState icon={Users} title="No students are sharing their record" />
       ) : (
-        <div className="grid gap-5 xl:grid-cols-[17rem_1fr]">
+        <div className="grid gap-6 xl:grid-cols-[17rem_1fr]">
           <ul className="grid content-start gap-2">
             {shared.map((s) => {
               const r = skillRecords(s, projects);
@@ -54,7 +54,7 @@ export default function CandidatesPage() {
           {current && <CandidateRecord studentId={current} />}
         </div>
       )}
-      <PrototypeNotice className="mt-5">Candidates, transcripts and seeded verifications are fictional sample records.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Fictional sample records.</PrototypeNotice>
     </>
   );
 }

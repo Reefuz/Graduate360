@@ -26,7 +26,6 @@ export function NotificationsView({ role }: { role: Role }) {
       <PageHeader
         eyebrow="Notifications"
         title="Your updates"
-        description="Notifications are created by actions taken in any of the four environments."
         actions={
           <Button variant="outline" disabled={unread === 0} onClick={() => markAll(role)}>
             Mark all as read

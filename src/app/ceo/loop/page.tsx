@@ -8,15 +8,15 @@ import { DashboardParts } from "@/components/ceo/dashboard-parts";
 
 export default function LoopPage() {
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <CeoTopBar title="Quality education feedback loop" />
-      <Section description="A proposed theory of change. Hover or select a stage to see what evidence could show progress and which module supports it. Improved outcomes do not automatically guarantee enrolment, revenue or profit.">
+      <Section description="A proposed theory of change, not a guarantee.">
         <FeedbackLoop />
       </Section>
-      <Section title="How the dashboard parts feed the loop">
+      <Section title="How the parts feed the loop">
         <DashboardParts />
       </Section>
-      <PrototypeNotice>Stage indicators use SAMPLE DATA from the prototype. Stages 5 and 6 cannot be measured within one semester.</PrototypeNotice>
+      <PrototypeNotice>Stages 5 and 6 can’t be measured within a semester.</PrototypeNotice>
     </div>
   );
 }

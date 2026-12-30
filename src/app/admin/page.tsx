@@ -61,8 +61,8 @@ export default function AdminOverview() {
   const activity = [...notifications].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 8);
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <PageHeader eyebrow="Administration" title="Overview and monitoring" description="Platform health, data quality and an audit trail of administrative changes. Accounts shown are fictional." />
+    <div className="grid grid-cols-1 gap-8">
+      <PageHeader eyebrow="Administration" title="Overview and monitoring" description="Health, data quality and changes." />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Active accounts" value={counts.active} icon={Users} sub={`${users.length} in total`} />
@@ -71,10 +71,10 @@ export default function AdminOverview() {
         <StatCard label="Data quality issues" value={issues.length} icon={Database} tone={issues.length ? "caution" : "positive"} sub={`${checks.length} checks run`} />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Service status" description="Checked live from this browser.">
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title="Service status">
           <ul className="grid gap-3 text-sm">
-            <li className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/4 p-3">
+            <li className="flex items-start justify-between gap-3 rounded-xl bg-white/[0.035] p-3">
               <span className="flex items-start gap-2">
                 <ServerCog className="mt-0.5 size-4 text-brand-soft" />
                 <span>
@@ -92,7 +92,7 @@ export default function AdminOverview() {
                 label={backend.kind === "ready" ? "Ready" : backend.kind === "not_configured" ? "Not configured" : backend.kind === "error" ? "Error" : "Checking"}
               />
             </li>
-            <li className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/4 p-3">
+            <li className="flex items-start justify-between gap-3 rounded-xl bg-white/[0.035] p-3">
               <span className="flex items-start gap-2">
                 <Database className="mt-0.5 size-4 text-brand-soft" />
                 <span>
@@ -105,7 +105,7 @@ export default function AdminOverview() {
           </ul>
         </Section>
 
-        <Section title="Data quality" description="Rules come from Configuration." action={<Link href="/admin/data" className="text-xs font-medium text-brand-soft hover:underline">All checks</Link>}>
+        <Section title="Data quality" action={<Link href="/admin/data" className="text-xs font-medium text-brand-soft hover:underline">All checks</Link>}>
           {issues.length === 0 ? (
             <p className="text-sm text-muted-foreground">All checks pass.</p>
           ) : (
@@ -121,10 +121,10 @@ export default function AdminOverview() {
         </Section>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Audit log" description="Administrative changes made in this browser.">
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section title="Audit log">
           {audit.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No administrative changes yet. Changes to users and configuration are recorded here.</p>
+            <p className="text-sm text-muted-foreground">No changes yet.</p>
           ) : (
             <ul className="grid gap-1.5 text-xs">
               {audit.slice(0, 10).map((a) => (
@@ -133,7 +133,7 @@ export default function AdminOverview() {
             </ul>
           )}
         </Section>
-        <Section title="Platform activity" description="Latest notifications across every workspace.">
+        <Section title="Platform activity">
           <ul className="grid gap-2 text-sm">
             {activity.map((n) => (
               <li key={n.id} className="flex items-start gap-2">

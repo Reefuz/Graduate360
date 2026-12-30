@@ -18,14 +18,14 @@ export default function RisksPage() {
   const open = c.alerts.find((a) => a.alert.id === openId) ?? null;
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <CeoTopBar title="Hidden risks and actions" />
+    <div className="grid grid-cols-1 gap-8">
+      <CeoTopBar title="Risks and actions" />
       <p className="flex max-w-3xl items-start gap-2 text-sm text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0" />
-        Alerts are raised by simple, visible rules on the outcome data. Each one identifies a pattern that needs investigation; it does not prove what caused it.
+        Alerts show a pattern, not a cause.
       </p>
 
-      <Section title="Decision and action centre" description="Current institutional risks, actions, responsible departments, status, review dates and measured outcomes.">
+      <Section title="Decision and action centre" description="Risks, owners and results.">
         <ActionCentre items={c.alerts} onOpen={setOpenId} />
       </Section>
 

@@ -35,10 +35,10 @@ export default function AdminUsers() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <PageHeader eyebrow="Administration" title="User management" description="Invite people, set their role and suspend access. Every change is written to the audit log. Accounts are fictional." />
+    <div className="grid grid-cols-1 gap-8">
+      <PageHeader eyebrow="Administration" title="User management" description="Invite people and manage access." />
 
-      <Section title="Invite a user" description="Role decides which workspace and data the person can reach. See Access control.">
+      <Section title="Invite a user">
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_12rem_1fr_auto] xl:items-end">
           <Field label="Name" htmlFor="au-n"><TextInput id="au-n" value={form.name} maxLength={80} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
           <Field label="Email" htmlFor="au-e"><TextInput id="au-e" type="email" value={form.email} maxLength={120} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
@@ -102,7 +102,7 @@ export default function AdminUsers() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">You cannot change your own role or status. This prevents accidental lock-out and self-escalation.</p>
+        <p className="mt-3 text-xs text-muted-foreground">You can’t change your own role or status.</p>
       </Section>
     </div>
   );

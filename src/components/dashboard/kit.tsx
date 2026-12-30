@@ -29,10 +29,10 @@ export function Section({
   return (
     <GlassCard pad={pad} className={cn("min-w-0", className)}>
       {(title || action) && (
-        <div className={cn("mb-4 flex flex-wrap items-start justify-between gap-3", pad === "none" && "px-5 pt-5")}>
+        <div className={cn("mb-5 flex flex-wrap items-start justify-between gap-3", pad === "none" && "px-6 pt-6")}>
           <div className="min-w-0">
             {title && <h2 className="text-base font-semibold text-white">{title}</h2>}
-            {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+            {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
           </div>
           {action && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{action}</div>}
         </div>
@@ -46,7 +46,6 @@ export function StatCard({
   label,
   value,
   sub,
-  icon: Icon,
   tone = "brand",
 }: {
   label: string;
@@ -56,23 +55,16 @@ export function StatCard({
   tone?: "brand" | "sand" | "positive" | "caution" | "danger";
 }) {
   const toneClass = {
-    brand: "text-muted-foreground bg-white/5",
-    sand: "text-muted-foreground bg-white/5",
-    positive: "text-positive bg-positive/12",
-    caution: "text-caution bg-caution/12",
-    danger: "text-danger bg-danger/12",
+    brand: "text-white",
+    sand: "text-white",
+    positive: "text-white",
+    caution: "text-white",
+    danger: "text-white",
   }[tone];
   return (
-    <GlassCard pad="sm" className="min-w-0 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        {Icon && (
-          <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", toneClass)}>
-            <Icon className="size-4" />
-          </span>
-        )}
-      </div>
-      <p className={cn("mt-2 font-semibold text-white", typeof value === "string" && /[a-z]{3}/i.test(value) ? "text-lg leading-snug" : "font-mono text-2xl tabular-nums")}>{value}</p>
+    <GlassCard pad="sm" className="min-w-0">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className={cn("mt-3 font-semibold tracking-tight", toneClass, typeof value === "string" && /[a-z]{3}/i.test(value) ? "text-lg leading-snug" : "text-3xl tabular-nums")}>{value}</p>
       {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
     </GlassCard>
   );
@@ -362,7 +354,7 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   return (
-    <div role="tablist" className={cn("inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-white/10 bg-white/4 p-1", className)}>
+    <div role="tablist" className={cn("inline-flex max-w-full flex-wrap gap-1 rounded-xl bg-white/[0.035] p-1", className)}>
       {options.map((o) => (
         <button
           key={o.value}

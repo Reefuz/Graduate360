@@ -18,7 +18,7 @@ export default function ShareProfilePage() {
 
   return (
     <>
-      <PageHeader eyebrow="Graduate Skills Passport" title="Shareable profile" description="This is what an employer sees: verified skills first, then evidenced, then self-reported, each clearly labelled." />
+      <PageHeader eyebrow="Graduate Skills Passport" title="Shareable profile" description="What an employer sees." />
       <Section className="mb-5">
         <div className="flex flex-wrap items-center gap-4">
           <label className="flex flex-1 items-center gap-3 text-sm">

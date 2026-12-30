@@ -44,7 +44,7 @@ export default function ExperimentsPage() {
       <PageHeader
         eyebrow="Living Lab · Experiment tracker"
         title="Experiments"
-        description="Test one change at a time and measure it within one semester. Interventions recorded on the CEO dashboard or in Programme Intelligence arrive here automatically."
+        description="One change at a time, measured within a semester."
         actions={<Button className="bg-brand text-white hover:bg-brand/90" onClick={() => setDraft(blank())}><Plus className="size-4" />New experiment</Button>}
       />
       <Segmented className="mb-4" value={tab} onChange={setTab} options={[{ value: "all", label: "All", count: experiments.length }, { value: "planned", label: "Planned", count: count("planned") }, { value: "running", label: "Running", count: count("running") }, { value: "completed", label: "Completed", count: count("completed") }]} />
@@ -82,7 +82,7 @@ export default function ExperimentsPage() {
           ))}
         </div>
       )}
-      <PrototypeNotice className="mt-5">Do not promise higher pay or profit. Record only measures you can observe within one semester.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Record only what you can observe this semester.</PrototypeNotice>
 
       <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title={draft?.id ? "Edit experiment" : "New experiment"} wide>
         {draft && (

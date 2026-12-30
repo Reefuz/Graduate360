@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Field, LevelSelect, Modal, Section, Select, TextInput } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { PrototypeNotice } from "@/components/dashboard/prototype-notice";
 import { useAppStore, CURRENT_EMPLOYER_ID } from "@/lib/store";
 import { EMPLOYER_BY_ID, PROGRAMMES, PROGRAMME_BY_ID, SKILLS, skillName } from "@/data/institution";
 import type { IndustryRequirement, Level } from "@/types";
@@ -28,11 +28,11 @@ export default function RequirementsPage() {
     <>
       <PageHeader
         eyebrow="Industry-required skills"
-        title="Competencies you need from graduates"
-        description="Tell the university which competencies are hard to find and at what level. Changes update Programme Intelligence and the CEO skills gap immediately."
+        title="Your requirements"
+        description="Competencies you can't find, and at what level."
         actions={<Button className="bg-brand text-white hover:bg-brand/90" onClick={() => open()}><Plus className="size-4" />Add a missing competency</Button>}
       />
-      <Section title={`${EMPLOYER_BY_ID[CURRENT_EMPLOYER_ID].name}: your requirements`} action={<SampleBadge />} className="mb-5">
+      <Section title={`${EMPLOYER_BY_ID[CURRENT_EMPLOYER_ID].name}: your requirements`}  className="mb-5">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
             <thead className="text-left text-xs text-muted-foreground">
@@ -57,19 +57,19 @@ export default function RequirementsPage() {
           </table>
         </div>
       </Section>
-      <Section title="Requirements from other sample employers" description="Read-only. Shown so you can see overall demand." action={<SampleBadge />}>
+      <Section title="Other employers" description="Read-only." >
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {others.map((r) => (
-            <li key={r.id} className="rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-xs">
+            <li key={r.id} className="rounded-xl bg-white/[0.035] px-3 py-2 text-xs">
               <span className="text-white">{skillName(r.skillId)}</span> · level <span className="font-mono text-white">{r.level}</span>
               <span className="block text-muted-foreground">{EMPLOYER_BY_ID[r.employerId]?.name}</span>
             </li>
           ))}
         </ul>
       </Section>
-      <PrototypeNotice className="mt-5">Sample employers are fictional and are not actual partners of any institution.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Sample employers are fictional.</PrototypeNotice>
 
-      <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title={draft?.id ? "Edit requirement" : "Add a missing competency"} description="This becomes employer demand in the university skills gap analysis.">
+      <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title={draft?.id ? "Edit requirement" : "Add a missing competency"}>
         {draft && (
           <div className="grid gap-3">
             <div className="grid gap-3 sm:grid-cols-[1fr_auto]">

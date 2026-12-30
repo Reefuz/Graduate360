@@ -39,7 +39,7 @@ export default function PassportPage() {
   }, [projects]);
 
   return (
-    <div className="grid grid-cols-1 gap-5">
+    <div className="grid grid-cols-1 gap-8">
       <Section>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Avatar name={student.name} size={64} />
@@ -63,13 +63,13 @@ export default function PassportPage() {
         <StatCard label="Verified" value={count("verified")} tone="positive" sub="By a lecturer or employer" />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
-        <Section title="Skills profile" description="Bar length is your self-rated level. Colour shows how much evidence supports it.">
+      <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
+        <Section title="Skills profile">
           <div className="mb-4"><EvidenceLegend /></div>
           <SkillProfile records={records} />
         </Section>
         <div className="grid content-start gap-5">
-          <Section title="Skills development over time" description="Cumulative skills backed by evidence and by verification.">
+          <Section title="Progress over time">
             {timeline.length === 0 ? (
               <p className="text-sm text-muted-foreground">Add a project with an evidence link to start your timeline.</p>
             ) : (
@@ -88,7 +88,7 @@ export default function PassportPage() {
               </div>
             )}
           </Section>
-          <Section title="Self-reported skills" description="Your own rating. It never counts as verified.">
+          <Section title="Self-reported skills" description="Never counts as verified.">
             <ul className="grid gap-2">
               {Object.entries(student.selfSkills).map(([id, l]) => (
                 <li key={id} className="flex items-center justify-between gap-2 text-sm">
@@ -108,7 +108,7 @@ export default function PassportPage() {
           </Section>
         </div>
       </div>
-      <PrototypeNotice>Aina Sofea and her projects are fictional. Verifications marked SAMPLE VERIFICATION were not made by a real lecturer or employer.</PrototypeNotice>
+      <PrototypeNotice>Fictional student. SAMPLE VERIFICATION marks seeded reviews.</PrototypeNotice>
     </div>
   );
 }

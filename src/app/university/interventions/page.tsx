@@ -24,7 +24,7 @@ export default function InterventionsPage() {
       <PageHeader
         eyebrow="Training and intervention tracking"
         title="Interventions"
-        description="Every intervention, whether started from a CEO risk alert or a programme skills gap, with its measure, owner and result."
+        description="Every intervention, its owner and result."
         actions={
           <>
             <Button variant="outline" disabled={interventions.length === 0} onClick={() => { downloadCSV("graduate360-interventions.csv", interventions.map((i) => ({ intervention: i.title, department: i.department, source: i.source, related_risk: i.alertId ? ALERT_BY_ID[i.alertId]?.title ?? "" : "", measure: i.measure, baseline: i.baseline, target: i.target, start: i.startDate, review: i.reviewDate, status: i.status, measured_result: i.actual ?? "" }))); toast.success("Interventions exported"); }}>
@@ -63,7 +63,7 @@ export default function InterventionsPage() {
           ))}
         </div>
       )}
-      <PrototypeNotice className="mt-5">Record only what you actually measured. Interventions marked SAMPLE DATA are demonstration examples.</PrototypeNotice>
+      <PrototypeNotice className="mt-5">Record only what you measured.</PrototypeNotice>
       {creating && <InterventionForm preset={null} open onOpenChange={setCreating} />}
       <Modal open={!!finishing} onOpenChange={(o) => !o && setFinishing(null)} title="Record the measured result">
         {finishing && (

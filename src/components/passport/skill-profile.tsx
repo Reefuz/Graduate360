@@ -36,7 +36,7 @@ export function SkillProfile({ records }: { records: SkillRecord[] }) {
   return (
     <ul className="grid gap-2.5">
       {records.map((r) => (
-        <li key={r.skillId} className="grid items-center gap-x-4 gap-y-1.5 rounded-xl border border-white/10 bg-white/4 px-3 py-2.5 sm:grid-cols-[11rem_1fr_auto]">
+        <li key={r.skillId} className="grid items-center gap-x-4 gap-y-1.5 rounded-xl bg-white/[0.035] px-3 py-2.5 sm:grid-cols-[11rem_1fr_auto]">
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium text-white">{skillName(r.skillId)}</span>
             <span className="text-[11px] text-muted-foreground">{SKILL_BY_ID[r.skillId]?.type === "soft" ? "Soft skill" : "Technical skill"} · self-rated {r.selfLevel ? LEVEL_LABEL[r.selfLevel] : "not rated"}</span>
@@ -75,7 +75,7 @@ export function RatingsView({ ratings }: { ratings: CompetencyRatings }) {
 /** One project as an evidence record. */
 export function ProjectRecord({ p, actions, showStudent }: { p: Project; actions?: React.ReactNode; showStudent?: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
+    <div className="rounded-2xl bg-white/[0.035] p-4">
       <div className="flex flex-wrap items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-white">{p.title}</p>
