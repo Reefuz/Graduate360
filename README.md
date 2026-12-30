@@ -421,6 +421,8 @@ scripts/
 
 </details>
 
+**Design system:** one palette for the landing page and every environment, defined in [`src/app/globals.css`](src/app/globals.css). Near-black and neutral greys for surfaces and text, one blue accent for primary actions, selection and the data series that matters, and green, amber and red only for status (good, warning, risk). One sans-serif type family, flat cards with a single border, and one SAMPLE DATA label in the top bar of every page.
+
 **Tech stack:** Next.js (App Router) · React · TypeScript · Tailwind CSS · shadcn/ui (Base UI) · Lucide · Recharts · Framer Motion · Zustand with localStorage · deployed on Vercel.
 
 The store is designed so each action maps to an API call. The curated verification backend (Supabase, zero self-ranking) already exists under `src/lib` and `src/app/api`; wiring the demo pages to it is the next step.
@@ -434,6 +436,7 @@ With the app running on port 3000 (or pass a URL, for example the live site):
 ```bash
 node scripts/smoke.mjs                                # every route loads without runtime errors
 node scripts/flows.mjs                                # cross-module scenarios, persistence and reset
+node scripts/mobile.mjs                               # no route is wider than a 390px phone screen
 node scripts/flows.mjs https://graduate360.vercel.app # run against the live deployment
 ```
 

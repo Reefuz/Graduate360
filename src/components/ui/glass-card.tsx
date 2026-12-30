@@ -12,7 +12,7 @@ interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const PAD = { none: "", sm: "p-4", md: "p-5 sm:p-6", lg: "p-6 sm:p-8" } as const;
 
-/** The base Liquid Glass surface used across the product. */
+/** The base card surface used across the product (flat, one border, one radius). */
 export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(function GlassCard(
   { className, strong, interactive, pad = "md", ...props },
   ref,
@@ -21,7 +21,7 @@ export const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(functi
     <div
       ref={ref}
       className={cn(
-        "glass rounded-3xl",
+        "glass rounded-xl",
         strong && "glass-strong",
         interactive && "glass-interactive",
         PAD[pad],

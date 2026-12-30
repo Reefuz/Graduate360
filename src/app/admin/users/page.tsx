@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Field, SearchInput, Section, Select, StatusBadge, TextInput } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CURRENT_ADMIN_ID, useAppStore } from "@/lib/store";
 import { ROLE_LABEL } from "@/data/personas";
 import { ROLES, type DemoUser, type Role } from "@/types";
@@ -36,8 +35,8 @@ export default function AdminUsers() {
   };
 
   return (
-    <div className="grid gap-5">
-      <PageHeader eyebrow="Administration" title="User management" description="Invite people, set their role and suspend access. Every change is written to the audit log. Accounts are fictional." actions={<SampleBadge />} />
+    <div className="grid grid-cols-1 gap-5">
+      <PageHeader eyebrow="Administration" title="User management" description="Invite people, set their role and suspend access. Every change is written to the audit log. Accounts are fictional." />
 
       <Section title="Invite a user" description="Role decides which workspace and data the person can reach. See Access control.">
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_12rem_1fr_auto] xl:items-end">
@@ -54,9 +53,9 @@ export default function AdminUsers() {
       </Section>
 
       <Section title={`Accounts (${shown.length})`} action={
-        <div className="flex flex-wrap gap-2">
-          <SearchInput aria-label="Search users" placeholder="Search name, email or organisation" value={q} onChange={(e) => setQ(e.target.value)} className="w-64" />
-          <Select aria-label="Filter by role" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as "all" | Role)} className="w-48">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <SearchInput aria-label="Search users" placeholder="Search name, email or organisation" value={q} onChange={(e) => setQ(e.target.value)} className="w-full sm:w-64" />
+          <Select aria-label="Filter by role" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as "all" | Role)} className="w-full sm:w-48">
             <option value="all" className="bg-ink-800">All roles</option>
             {ROLES.map((r) => <option key={r} value={r} className="bg-ink-800">{ROLE_LABEL[r]}</option>)}
           </Select>

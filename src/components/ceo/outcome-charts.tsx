@@ -40,7 +40,7 @@ export function QualityTrendChart({ programmeId, height = "h-64" }: { programmeI
           <Tooltip content={<ChartTooltip format={(v) => `${v}%`} />} />
           <RLegend {...legend} />
           <Line type="monotone" dataKey="Employment rate" stroke={C.neutral} strokeWidth={2} dot={{ r: 3 }} />
-          <Line type="monotone" dataKey="Degree job-match rate" stroke={C.brand} strokeWidth={2.5} dot={{ r: 3 }} />
+          <Line type="monotone" dataKey="Degree-job alignment" stroke={C.brand} strokeWidth={2.5} dot={{ r: 3 }} />
           <Line type="monotone" dataKey="Matched and RM3,000+" stroke={C.positive} strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
           <Line type="monotone" dataKey="Feel ready for work" stroke={C.sand} strokeWidth={2} dot={{ r: 3 }} />
         </LineChart>

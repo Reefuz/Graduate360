@@ -82,8 +82,8 @@ export default function InterviewsPage() {
           {kind === "graduate" && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-brand-soft/30 bg-brand/[0.08] p-3 sm:col-span-2">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-soft">Central question</p>
-                <p className="mt-1 font-display text-lg text-white">“{MAIN_INTERVIEW_QUESTION}”</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Central question</p>
+                <p className="mt-1 text-base font-medium text-white">“{MAIN_INTERVIEW_QUESTION}”</p>
               </div>
               <Field label="Participant code" htmlFor="g-code"><TextInput id="g-code" value={g.code} onChange={(x) => setG({ ...g, code: x.target.value })} placeholder="e.g. G-01" /></Field>
               <Field label="Programme" htmlFor="g-prog"><Select id="g-prog" value={g.programmeId} onChange={(x) => setG({ ...g, programmeId: x.target.value })}>{PROGRAMMES.map((p) => <option key={p.id} value={p.id} className="bg-ink-800">{p.name}</option>)}</Select></Field>

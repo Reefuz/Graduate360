@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Mic, Lightbulb, Beaker, ClipboardCheck, ShieldAlert, ArrowRight, ScrollText } from "lucide-react";
+import { Mic, Lightbulb, Beaker, ClipboardCheck, ArrowRight, ScrollText } from "lucide-react";
 import { Meter, Section, StatCard } from "@/components/dashboard/kit";
 import { useAppStore } from "@/lib/store";
-import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION, NON_NEGOTIABLES } from "@/data/framework";
+import { INTERVIEW_TARGETS, MAIN_INTERVIEW_QUESTION } from "@/data/framework";
+import { PageHeader } from "@/components/dashboard/page-header";
 
 export default function LabOverview() {
   const s = useAppStore((st) => st);
@@ -17,23 +18,9 @@ export default function LabOverview() {
   ];
 
   return (
-    <div className="grid gap-5">
-      <div>
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-sand">Living Lab</p>
-        <h1 className="font-display text-3xl text-white sm:text-4xl">Prove the problem, then test the fix</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          The workspace for stakeholder interviews, insights, experiments and team decisions. Research records start empty: progress only moves when the team records real work.
-        </p>
-      </div>
+    <div className="grid grid-cols-1 gap-5">
+      <PageHeader className="mb-0" eyebrow="University · Living Lab" title="Prove the problem, then test the fix" description="The workspace for stakeholder interviews, insights, experiments and team decisions. Research records start empty: progress only moves when the team records real work." />
 
-      <Section>
-        <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white"><ShieldAlert className="size-4 text-sand" />Two non-negotiable rules</p>
-        <ol className="grid gap-2 sm:grid-cols-2">
-          {NON_NEGOTIABLES.map((r, i) => (
-            <li key={r} className="rounded-2xl border border-sand/25 bg-sand/[0.07] p-4 text-sm text-white/90"><span className="mr-2 font-mono text-sand">{i + 1}.</span>{r}</li>
-          ))}
-        </ol>
-      </Section>
 
       <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
         <Section title="Research progress" description={`Central graduate question: “${MAIN_INTERVIEW_QUESTION}”`} action={<Link href="/lab/interviews" className="text-xs font-medium text-brand-soft hover:underline">Record interviews</Link>}>
@@ -62,8 +49,8 @@ export default function LabOverview() {
           { href: "/lab/experiments", icon: Beaker, title: "Experiment tracker", body: "Hypotheses, interventions and one-semester results." },
           { href: "/lab/discovery", icon: ClipboardCheck, title: "Discovery and decisions", body: "Stakeholder table and team checklist." },
         ].map((x) => (
-          <Link key={x.href} href={x.href} className="glass glass-interactive group rounded-3xl p-5">
-            <x.icon className="size-5 text-brand-soft" />
+          <Link key={x.href} href={x.href} className="glass glass-interactive group rounded-xl p-5">
+            <x.icon className="size-5 text-muted-foreground" />
             <p className="mt-3 font-semibold text-white">{x.title}</p>
             <p className="mt-1 text-sm text-muted-foreground">{x.body}</p>
             <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand-soft">Open <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></p>

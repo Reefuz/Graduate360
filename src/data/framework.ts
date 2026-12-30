@@ -99,7 +99,7 @@ export const LOOP_STAGES: LoopStage[] = [
     title: "Well-matched jobs",
     subtext: "Work that uses the degree.",
     explanation: "Graduates move into roles that use their qualification, instead of any job that pays the bills.",
-    evidence: ["Degree job-match rate by programme", "Share of mismatched graduates below RM3,000", "Employer verification of required skills"],
+    evidence: ["Degree-job alignment by programme", "Share of mismatched graduates below RM3,000", "Employer verification of required skills"],
     module: { name: "CEO Dashboard", href: "/ceo" },
     indicator: "match",
   },
@@ -172,7 +172,7 @@ export const MAIN_INTERVIEW_QUESTION = "Was your degree worth it, and would you 
 export const STARTING_ASSUMPTIONS: { title: string; painGroup: string; perspectives: ("client" | "employer" | "ceo")[] }[] = [
   { title: "Employed graduates in mismatched jobs feel their degree was not worth it", painGroup: "Value of the degree", perspectives: ["client"] },
   { title: "Employers cannot tell from a transcript whether a graduate can do the work", painGroup: "Trust in skills evidence", perspectives: ["employer"] },
-  { title: "Leadership relies on the headline employment rate and misses job-match quality", painGroup: "Hidden institutional risk", perspectives: ["ceo"] },
+  { title: "Leadership relies on the headline employment rate and misses degree-job alignment", painGroup: "Hidden institutional risk", perspectives: ["ceo"] },
   { title: "Employers would trust a skills record verified by a lecturer or supervisor", painGroup: "Trust in skills evidence", perspectives: ["employer", "client"] },
   { title: "Departments will act on programme-level evidence if actions are small and measurable", painGroup: "Departmental capacity", perspectives: ["ceo"] },
 ];

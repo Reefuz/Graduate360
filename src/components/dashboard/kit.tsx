@@ -34,7 +34,7 @@ export function Section({
             {title && <h2 className="text-base font-semibold text-white">{title}</h2>}
             {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
           </div>
-          {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
+          {action && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{action}</div>}
         </div>
       )}
       {children}
@@ -56,18 +56,18 @@ export function StatCard({
   tone?: "brand" | "sand" | "positive" | "caution" | "danger";
 }) {
   const toneClass = {
-    brand: "text-brand-soft bg-brand/15",
-    sand: "text-sand bg-sand/12",
+    brand: "text-muted-foreground bg-white/5",
+    sand: "text-muted-foreground bg-white/5",
     positive: "text-positive bg-positive/12",
     caution: "text-caution bg-caution/12",
     danger: "text-danger bg-danger/12",
   }[tone];
   return (
-    <GlassCard pad="sm" className="min-w-0 p-4 sm:p-5">
+    <GlassCard pad="sm" className="min-w-0 p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
         {Icon && (
-          <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl", toneClass)}>
+          <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", toneClass)}>
             <Icon className="size-4" />
           </span>
         )}
@@ -108,7 +108,7 @@ const PILL: Record<Tone, string> = {
   positive: "border-positive/25 bg-positive/12 text-positive",
   caution: "border-caution/25 bg-caution/12 text-caution",
   danger: "border-danger/25 bg-danger/12 text-danger",
-  sand: "border-sand/25 bg-sand/10 text-sand",
+  sand: "border-white/12 bg-white/6 text-white/80",
 };
 
 export function Pill({ tone = "neutral", children, className }: { tone?: Tone; children: React.ReactNode; className?: string }) {

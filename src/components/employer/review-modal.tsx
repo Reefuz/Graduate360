@@ -60,7 +60,7 @@ export function ReviewModal({
       <div className="grid gap-5">
         <ProjectRecord p={project} />
         <div className="grid gap-2 rounded-2xl border border-white/10 bg-white/4 p-4 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Step 1 · Check the evidence</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Step 1 · Check the evidence</p>
           {project.evidenceUrl && (
             <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-soft hover:underline"><ExternalLink className="size-3.5" />Open evidence</a>
           )}
@@ -68,7 +68,7 @@ export function ReviewModal({
           <label className="flex items-center gap-2 text-white/90"><input type="checkbox" className="accent-[#2f6bff]" checked={checked.role} onChange={(e) => setChecked({ ...checked, role: e.target.checked })} />The described role (&quot;{project.role}&quot;) matches what I observed</label>
         </div>
         <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Step 2 · Competency feedback (1 to 5)</p>
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Step 2 · Competency feedback (1 to 5)</p>
           <div className="grid gap-3 sm:grid-cols-2">
             {(Object.keys(COMPETENCY_LABEL) as (keyof CompetencyRatings)[]).map((k) => (
               <Field key={k} label={COMPETENCY_LABEL[k]} htmlFor={`rt-${k}`}>

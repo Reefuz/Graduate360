@@ -30,7 +30,7 @@ export default function DataGovernance() {
   const tone = { pass: "text-positive", warn: "text-caution", fail: "text-danger" };
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <PageHeader eyebrow="Administration" title="Data governance and quality" description="What data the platform holds, where it came from, who owns it, and whether it is fit to report." />
 
       <Section title="Data sources" description="Each source carries exactly one provenance label.">

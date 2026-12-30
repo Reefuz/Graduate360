@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Evidence standards" };
 
 export default function EvidenceStandards() {
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <PageHeader
         eyebrow="Living Lab"
         title="Evidence standards"
@@ -71,7 +71,7 @@ export default function EvidenceStandards() {
         <div className="grid gap-4 md:grid-cols-3">
           {VALIDATION_QUESTIONS.map((g) => (
             <div key={g.group} className="rounded-2xl border border-white/10 bg-white/4 p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-sand">{g.group}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{g.group}</p>
               <ul className="mt-2 grid gap-2 text-sm text-white/90">{g.questions.map((q) => <li key={q}>• {q}</li>)}</ul>
             </div>
           ))}

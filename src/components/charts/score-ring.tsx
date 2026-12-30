@@ -52,7 +52,7 @@ export function ScoreRing({ value, size = 220, stroke = 14, label, sublabel, cla
           {Math.round(shown)}
         </span>
         {showMax && <span className="mt-1 text-xs font-medium text-muted-foreground">out of 100</span>}
-        {sublabel && <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-sand">{sublabel}</span>}
+        {sublabel && <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{sublabel}</span>}
       </div>
     </div>
   );

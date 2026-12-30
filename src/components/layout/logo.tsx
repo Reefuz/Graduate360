@@ -15,16 +15,9 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ href = "/", className, compact = false }: { href?: string; className?: string; compact?: boolean }) {
   return (
-    <Link href={href} className={cn("flex items-center gap-2.5 rounded-xl outline-offset-4", className)} aria-label="Graduate360 home">
-      <LogoMark />
-      {!compact && (
-        <span className="leading-none">
-          <span className="block text-[1.05rem] font-semibold tracking-tight text-white">
-            Graduate<span className="text-brand-soft">360</span>
-          </span>
-          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Outcome intelligence</span>
-        </span>
-      )}
+    <Link href={href} className={cn("flex items-center gap-2.5 rounded-md outline-offset-4", className)} aria-label="Graduate360 home">
+      <LogoMark className="size-7" />
+      {!compact && <span className="text-[15px] font-semibold tracking-tight text-white">Graduate360</span>}
     </Link>
   );
 }

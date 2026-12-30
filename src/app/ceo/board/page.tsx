@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock, Circle } from "lucide-react";
 import { Section } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar, KpiCard, SkillsGapBars, ViewAll } from "@/components/ceo/ceo-parts";
 import { AlertSummary, AlertWorkflowModal } from "@/components/ceo/risk-workflow";
 import { OwnIdeaPanel } from "@/components/ceo/own-idea";
@@ -28,12 +28,13 @@ export default function CeoBoard() {
   const cov = verifiedCoverage(c.students, c.projects, c.programmeId);
 
   return (
-    <div className="grid gap-5">
-      <CeoTopBar title="Living Lab dashboard" />
+    <div className="grid grid-cols-1 gap-5">
+      <CeoTopBar title="Five-part board" />
+      <SampleBadge className="-mt-2 self-start justify-self-start" />
 
       {/* Row 1 */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard part="A" label="Job-match rate" value={c.now.matchRate} previous={c.before?.matchRate} prevYear={c.prev} />
+        <KpiCard part="A" label="Degree-job alignment" value={c.now.matchRate} previous={c.before?.matchRate} prevYear={c.prev} />
         <KpiCard part="A" label="Feel ready for work" value={c.now.readyRate} previous={c.before?.readyRate} prevYear={c.prev} />
         <KpiCard part="Your measure" label="Verified skills coverage" value={cov.verifiedPct} hint={`${cov.verified} of ${cov.total} claimed skills verified across ${cov.students} Skills Passport${cov.students === 1 ? "" : "s"}. Updates when employers or lecturers verify.`} />
         <KpiCard part="Your measure" label="Graduates reporting degree-to-job mismatch" value={c.now.mismatchRate} previous={c.before?.mismatchRate} prevYear={c.prev} higherIsBetter={false} hint="Share of employed graduates whose job does not use their degree." />
@@ -92,7 +93,6 @@ export default function CeoBoard() {
       </Section>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <PrototypeNotice />
         <Link href="/ceo/loop" className="text-sm font-medium text-brand-soft hover:underline">See how these parts support the feedback loop</Link>
       </div>
       <AlertWorkflowModal item={open} open={!!open} onOpenChange={(o) => !o && setOpenId(null)} />

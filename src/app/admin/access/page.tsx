@@ -40,7 +40,7 @@ const API = [
 
 export default function AccessControl() {
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <PageHeader
         eyebrow="Administration"
         title="Access control"

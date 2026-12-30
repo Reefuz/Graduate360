@@ -2,7 +2,7 @@
 
 import { Info } from "lucide-react";
 import { Section, StatCard } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar } from "@/components/ceo/ceo-parts";
 import { MatchByProgrammeChart, QualityTrendChart, SalaryBandChart, SatisfactionChart } from "@/components/ceo/outcome-charts";
 import { useCeo } from "@/hooks/use-ceo";
@@ -14,7 +14,7 @@ export default function OutcomesPage() {
   const rows = byProgramme(c.year);
   const k = c.now;
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <CeoTopBar title="Graduate outcomes intelligence" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Respondents (sample cohort)" value={k.respondents} sub={programmeName(c.programmeId)} />
@@ -22,10 +22,9 @@ export default function OutcomesPage() {
         <StatCard label="Average satisfaction" value={`${k.satisfaction.toFixed(1)} / 5`} tone="sand" />
         <StatCard label="Would choose us again" value={`${Math.round(k.chooseAgainRate)}%`} />
       </div>
-      <PrototypeNotice />
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <Section title="Employment quality trend" description="Employment, job-match, matched with RM3,000+ and readiness over reporting periods." action={<SampleBadge />}>
+        <Section title="Employment quality trend" description="Employment, degree-job alignment, aligned with RM3,000+ and readiness over reporting periods." action={<SampleBadge />}>
           <QualityTrendChart programmeId={c.programmeId} />
         </Section>
         <Section title="Matched and mismatched employment" description={`By programme, cohort ${c.year}.`} action={<SampleBadge />}>
@@ -49,7 +48,7 @@ export default function OutcomesPage() {
               <tr className="border-b border-white/8">
                 <th className="py-2.5 pr-3 font-medium">Programme</th>
                 <th className="px-3 py-2.5 font-medium">Employment</th>
-                <th className="px-3 py-2.5 font-medium">Degree job-match</th>
+                <th className="px-3 py-2.5 font-medium">Degree-job alignment</th>
                 <th className="px-3 py-2.5 font-medium">Hidden risk</th>
                 <th className="px-3 py-2.5 font-medium">Feel ready</th>
                 <th className="px-3 py-2.5 font-medium">Satisfaction</th>

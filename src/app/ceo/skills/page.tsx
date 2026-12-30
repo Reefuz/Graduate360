@@ -1,7 +1,7 @@
 "use client";
 
 import { Section } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar, SkillsGapChart } from "@/components/ceo/ceo-parts";
 import { useCeo } from "@/hooks/use-ceo";
 import { PROGRAMMES, EMPLOYER_BY_ID, skillName } from "@/data/institution";
@@ -13,7 +13,7 @@ export default function CeoSkillsPage() {
   const heat = PROGRAMMES.map((p) => ({ p, rows: skillsGap(p.id, c.year, c.requirements).filter((r) => r.proficiency !== null) }));
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <CeoTopBar title="Skills gap intelligence" />
       <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
         <Section title="Employer demand versus graduate proficiency" description={`${programmeName(c.programmeId)}, cohort ${c.year}. Demand updates when employers change requirements.`} action={<SampleBadge />}>
@@ -71,7 +71,6 @@ export default function CeoSkillsPage() {
           ))}
         </ul>
       </Section>
-      <PrototypeNotice />
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { SkillsGapChart } from "@/components/ceo/ceo-parts";
 import { ProgrammeFilter } from "@/components/university/programme-filter";
 import { InterventionForm, type InterventionPreset } from "@/components/university/intervention-form";
@@ -102,7 +102,6 @@ export default function UniversitySkillsPage() {
           ))}
         </ul>
       </Section>
-      <PrototypeNotice className="mt-5" />
       {preset && <InterventionForm key={preset.title} preset={preset} open onOpenChange={(o) => !o && setPreset(null)} />}
     </>
   );

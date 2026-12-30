@@ -39,13 +39,13 @@ export default function PassportPage() {
   }, [projects]);
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <Section>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Avatar name={student.name} size={64} />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-sand">Graduate Skills Passport</p>
-            <h1 className="font-display text-3xl text-white sm:text-4xl">{student.name}</h1>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Graduate · Skills Passport</p>
+            <h1 className="font-display text-2xl text-white sm:text-3xl">{student.name}</h1>
             <p className="text-sm text-muted-foreground">{student.year} · {PROGRAMME_BY_ID[student.programmeId]?.name}</p>
             <p className="mt-1 text-sm text-white/85">{student.headline}</p>
           </div>

@@ -38,7 +38,7 @@ export default function AdminSettings() {
   };
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <PageHeader eyebrow="Administration" title="Configuration" description="Reporting rules used by the data quality checks, and the privacy rules that cannot be switched off." />
 
       <Section title="Reporting thresholds">

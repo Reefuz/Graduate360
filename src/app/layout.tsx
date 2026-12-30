@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -19,13 +19,6 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const serif = Newsreader({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: {
     default: "Graduate360 | Graduate outcome intelligence and early warning",
@@ -42,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plex.variable} ${plexMono.variable} ${serif.variable} h-full`}>
+    <html lang="en" className={`${plex.variable} ${plexMono.variable} h-full`}>
       <body className="min-h-full flex flex-col">
         <TooltipProvider delay={150}>
           <StoreHydrator />

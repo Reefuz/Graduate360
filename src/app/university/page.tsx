@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section, StatusBadge } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { KpiCard, RiskLevel } from "@/components/ceo/ceo-parts";
 import { QualityTrendChart, SalaryBandChart } from "@/components/ceo/outcome-charts";
 import { ProgrammeFilter } from "@/components/university/programme-filter";
@@ -29,11 +29,12 @@ export default function ProgrammeIntelligencePage() {
   return (
     <>
       <PageHeader
-        eyebrow="University Programme Intelligence"
+        eyebrow="University · Programme Intelligence"
         title="Graduate outcomes by programme"
-        description="How well each programme's education is translating into well-matched, sustainable work."
+        description="How each programme's graduates are doing: employment, degree-job alignment, readiness and pay."
         actions={
           <>
+            <SampleBadge />
             <ProgrammeFilter programmeId={programmeId} year={year} onProgramme={setProgrammeId} onYear={setYear} />
             <Button
               variant="outline"
@@ -49,16 +50,16 @@ export default function ProgrammeIntelligencePage() {
       />
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Employment rate" value={k.employmentRate} previous={p?.employmentRate} prevYear={prev} />
-        <KpiCard label="Programme job-match rate" value={k.matchRate} previous={p?.matchRate} prevYear={prev} />
+        <KpiCard label="Degree-job alignment" value={k.matchRate} previous={p?.matchRate} prevYear={prev} />
         <KpiCard label="Feel ready for work" value={k.readyRate} previous={p?.readyRate} prevYear={prev} />
-        <KpiCard label="Mismatched and below RM3,000" value={k.hiddenRiskRate} previous={p?.hiddenRiskRate} prevYear={prev} higherIsBetter={false} />
+        <KpiCard label="Employed but under-utilised" value={k.hiddenRiskRate} previous={p?.hiddenRiskRate} prevYear={prev} higherIsBetter={false} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
         <Section title="Employment quality trend" description={programmeName(programmeId)} action={<SampleBadge />}>
           <QualityTrendChart programmeId={programmeId} />
         </Section>
-        <Section title="Salary bands by job match" description={`Cohort ${year}. Context for under-utilisation risk, not a salary prediction.`} action={<SampleBadge />}>
+        <Section title="Salary bands by degree-job alignment" description={`Cohort ${year}. Context for under-utilisation risk, not a salary prediction.`} action={<SampleBadge />}>
           <SalaryBandChart programmeId={programmeId} year={year} />
         </Section>
       </div>
@@ -91,7 +92,6 @@ export default function ProgrammeIntelligencePage() {
           <Link href="/university/interventions" className="font-medium text-brand-soft hover:underline">Track interventions</Link>
         </div>
       </Section>
-      <PrototypeNotice className="mt-5" />
     </>
   );
 }

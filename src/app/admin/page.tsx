@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Activity, Database, KeyRound, ServerCog, UserCog, Users } from "lucide-react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section, StatCard, StatusBadge } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { useAppStore } from "@/lib/store";
 import { useQualityChecks } from "@/hooks/use-quality-checks";
 import { ROLE_LABEL } from "@/data/personas";
@@ -62,8 +61,8 @@ export default function AdminOverview() {
   const activity = [...notifications].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 8);
 
   return (
-    <div className="grid gap-5">
-      <PageHeader eyebrow="Administration" title="Overview and monitoring" description="Platform health, data quality and an audit trail of administrative changes. Accounts shown are fictional." actions={<SampleBadge />} />
+    <div className="grid grid-cols-1 gap-5">
+      <PageHeader eyebrow="Administration" title="Overview and monitoring" description="Platform health, data quality and an audit trail of administrative changes. Accounts shown are fictional." />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Active accounts" value={counts.active} icon={Users} sub={`${users.length} in total`} />

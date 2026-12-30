@@ -2,21 +2,24 @@
 
 import type { TooltipContentProps } from "recharts";
 
-/** Chart colours, aligned with the design tokens. */
+/**
+ * Chart colours, aligned with the design tokens.
+ * brand = the series that matters; neutral/sand/muted = context; positive/caution/danger = status meaning only.
+ */
 export const C = {
-  brand: "#8db4ff",
+  brand: "#4f83ff",
   brandDeep: "#2f6bff",
-  sand: "#d9c3a0",
-  positive: "#7fc4a0",
-  caution: "#e0b46e",
-  danger: "#e57f7f",
-  neutral: "#c9d1df",
-  muted: "#5b6577",
-  grid: "rgba(255,255,255,0.07)",
-  axis: "#9aa4b6",
+  sand: "#a1a1aa",
+  positive: "#5cc48a",
+  caution: "#e5a94a",
+  danger: "#f06a6a",
+  neutral: "#e4e4e7",
+  muted: "#52525b",
+  grid: "rgba(255,255,255,0.06)",
+  axis: "#a1a1aa",
 };
 
-export const SERIES = [C.brand, C.sand, C.positive, C.caution, C.neutral, C.danger, C.brandDeep, C.muted];
+export const SERIES = [C.brand, C.neutral, C.sand, C.muted, C.positive, C.caution, C.danger, C.brandDeep];
 
 export const axisProps = {
   stroke: C.axis,

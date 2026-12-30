@@ -37,7 +37,7 @@ function useIndicators() {
     const withVerified = students.filter((s) => s.shareWithEmployers && projects.some((p) => p.studentId === s.id && p.status === "verified")).length;
     const values: Record<NonNullable<LoopStage["indicator"]>, { value: number; label: string } | null> = {
       verified: { value: cov.verifiedPct, label: "of claimed skills are verified (Skills Passport)" },
-      match: { value: k.matchRate, label: "degree job-match rate (outcome survey)" },
+      match: { value: k.matchRate, label: "degree-job alignment (outcome survey)" },
       chooseAgain: { value: k.chooseAgainRate, label: "would choose the university again (outcome survey)" },
       recommend: { value: students.length ? (withVerified / students.length) * 100 : 0, label: "of students share a verified record with employers" },
       enrolment: null,
@@ -80,7 +80,7 @@ export function FeedbackLoop({ className }: { className?: string }) {
           ))}
         </svg>
         <div className="absolute left-1/2 top-1/2 w-[38%] -translate-x-1/2 -translate-y-1/2 text-center">
-          <p className="font-display text-balance text-lg leading-snug text-white md:text-xl">{LOOP_TITLE}</p>
+          <p className="text-balance text-lg font-medium leading-snug text-white md:text-xl">{LOOP_TITLE}</p>
           <p className="mt-2 text-[11px] text-muted-foreground">Proposed theory of change. Not a guarantee of income or profit.</p>
         </div>
         {LOOP_STAGES.map((s, i) => {
@@ -126,7 +126,7 @@ export function FeedbackLoop({ className }: { className?: string }) {
         <h3 className="mt-1 text-lg font-semibold text-white">{stage.title}</h3>
         <p className="text-sm text-brand-soft">{stage.subtext}</p>
         <p className="mt-3 text-sm leading-relaxed text-white/85">{stage.explanation}</p>
-        <p className="mb-1.5 mt-4 text-[11px] font-semibold uppercase tracking-wider text-sand">Evidence that could show progress</p>
+        <p className="mb-1.5 mt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Evidence that could show progress</p>
         <ul className="grid gap-1 text-sm text-muted-foreground">
           {stage.evidence.map((e) => <li key={e}>• {e}</li>)}
         </ul>

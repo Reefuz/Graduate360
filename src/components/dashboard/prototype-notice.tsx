@@ -1,53 +1,43 @@
-import { FlaskConical } from "lucide-react";
+import { Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PROVENANCE, type Provenance } from "@/data/framework";
 
-/** Compact label required beside every made-up number, chart or record. */
+const PILL = "inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.12em]";
+
+/** Compact label required beside made-up numbers, charts and records. Same style as the landing page. */
 export function SampleBadge({ className, children = "SAMPLE DATA" }: { className?: string; children?: React.ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-sand/35 bg-sand/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-sand",
-        className,
-      )}
-    >
-      <FlaskConical className="size-3" aria-hidden />
-      {children}
-    </span>
-  );
+  return <span className={cn(PILL, "border-white/20 text-muted-foreground", className)}>{children}</span>;
 }
 
+/** Colour only where the label carries meaning: verified (approval) and simulated (caution). The rest are neutral. */
 const PROVENANCE_TONE: Record<Provenance, string> = {
-  verified: "border-positive/35 bg-positive/12 text-positive",
-  user: "border-brand-soft/35 bg-brand/15 text-brand-soft",
-  demo: "border-sand/35 bg-sand/12 text-sand",
-  simulated: "border-caution/35 bg-caution/12 text-caution",
-  generated: "border-white/20 bg-white/8 text-white/80",
+  verified: "border-positive/40 text-positive",
+  user: "border-white/20 text-white/80",
+  demo: "border-white/20 text-muted-foreground",
+  simulated: "border-caution/40 text-caution",
+  generated: "border-dashed border-white/25 text-muted-foreground",
 };
 
 /** Label stating where a figure or record came from. See PROVENANCE in framework.ts. */
 export function ProvenanceBadge({ kind, className }: { kind: Provenance; className?: string }) {
   return (
-    <span
-      title={PROVENANCE[kind].meaning}
-      className={cn("inline-flex shrink-0 items-center whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider", PROVENANCE_TONE[kind], className)}
-    >
+    <span title={PROVENANCE[kind].meaning} className={cn(PILL, PROVENANCE_TONE[kind], className)}>
       {PROVENANCE[kind].short}
     </span>
   );
 }
 
-/** Longer notice explaining what the sample data is (and is not). */
+/** A specific caveat for this page, as a quiet line of text. */
 export function PrototypeNotice({
-  children = "SAMPLE DATA: fictional prototype figures for a fictional institution. Not actual university or national performance.",
+  children = "SAMPLE DATA: fictional figures for a fictional institution. Not actual university or national performance.",
   className,
 }: {
   children?: React.ReactNode;
   className?: string;
 }) {
   return (
-    <p className={cn("inline-flex items-start gap-2 rounded-xl border border-sand/25 bg-sand/[0.07] px-3 py-1.5 text-xs leading-relaxed text-sand/90", className)}>
-      <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-sand" aria-hidden />
+    <p className={cn("flex items-start gap-2 text-xs leading-relaxed text-muted-foreground", className)}>
+      <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
       <span>{children}</span>
     </p>
   );

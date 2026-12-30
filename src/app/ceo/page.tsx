@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Hourglass, Info, Siren, Target, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, StatusBadge } from "@/components/dashboard/kit";
-import { PrototypeNotice, ProvenanceBadge, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { ProvenanceBadge, SampleBadge } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar, KpiCard, RiskLevel, SkillsGapBars, ViewAll } from "@/components/ceo/ceo-parts";
 import { AlertSummary, AlertWorkflowModal } from "@/components/ceo/risk-workflow";
 import { RiskTrendChart } from "@/components/ceo/outcome-charts";
@@ -24,7 +24,7 @@ function Heading({ letter, title, question, children }: { letter: string; title:
   return (
     <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
       <div>
-        {question && <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{question}</p>}
+        {question && <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{question}</p>}
         <h2 className="text-lg font-semibold text-white"><span className="mr-1.5 font-mono text-sand">{letter}.</span>{title}</h2>
       </div>
       {children && <div className="flex items-center gap-2">{children}</div>}
@@ -49,13 +49,13 @@ export default function CeoDashboard() {
   });
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <CeoTopBar title="CEO dashboard" />
 
       {/* Central question and the four strategic questions */}
       <div className="glass rounded-3xl p-5 sm:p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sand">The central question</p>
-        <p className="font-display mt-1.5 max-w-4xl text-balance text-2xl leading-snug text-white sm:text-[1.7rem]">{CENTRAL_QUESTION}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">The central question</p>
+        <p className="mt-1.5 max-w-4xl text-balance text-xl font-medium leading-snug text-white sm:text-2xl">{CENTRAL_QUESTION}</p>
         <nav aria-label="Strategic questions" className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {STRATEGIC_QUESTIONS.map((q) => (
             <a key={q.id} href={`#${q.id}`} className="group rounded-2xl border border-white/10 bg-white/4 p-3 transition-colors hover:border-white/25">
@@ -69,8 +69,8 @@ export default function CeoDashboard() {
 
       {/* A. Executive overview */}
       <section aria-labelledby="sec-a">
-        <Heading letter="A" title={`Executive overview · ${programmeName(c.programmeId)}, cohort ${c.year}`}><ViewAll href="/ceo/outcomes">Graduate outcomes</ViewAll></Heading>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+        <Heading letter="A" title={`Executive overview · ${programmeName(c.programmeId)}, cohort ${c.year}`}><SampleBadge /><ViewAll href="/ceo/outcomes">Graduate outcomes</ViewAll></Heading>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <KpiCard label="Graduate employment rate" value={c.now.employmentRate} previous={c.before?.employmentRate} prevYear={c.prev} hint="Any paid work, including jobs that do not use the degree." />
           <KpiCard label="Degree-job alignment" value={c.now.matchRate} previous={c.before?.matchRate} prevYear={c.prev} hint="Employed graduates whose job uses their qualification." />
           <KpiCard label="Employer-reported competency gap" value={c.employerGapNow.rate} previous={c.employerGapBefore?.rate} prevYear={c.prev} higherIsBetter={false} hint={`${c.employerGapNow.gapReports} of ${c.employerGapNow.forms} employer forms report a gap.`} />
@@ -97,7 +97,7 @@ export default function CeoDashboard() {
                   <th className="px-2 py-2 text-right font-medium">Alignment, 2-period change</th>
                   <th className="px-2 py-2 text-right font-medium">Employer gap reports</th>
                   <th className="px-2 py-2 font-medium">Early warning</th>
-                  <th className="px-2 py-2"><span className="sr-only">Focus</span></th>
+                  <th className="px-2 py-2" aria-label="Focus" />
                 </tr>
               </thead>
               <tbody>
@@ -261,15 +261,15 @@ export default function CeoDashboard() {
                     {alert && <p className="text-xs text-muted-foreground">{PROGRAMME_BY_ID[alert.programmeId].name}</p>}
                     <div className="mt-3 grid gap-2 sm:grid-cols-3">
                       <div className="rounded-xl border border-white/10 p-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Before</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Before</p>
                         <p className="mt-1 text-sm text-white">{iv.baseline}</p>
                       </div>
                       <div className="rounded-xl border border-white/10 p-3">
-                        <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"><Target className="size-3" />Target</p>
+                        <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"><Target className="size-3" />Target</p>
                         <p className="mt-1 text-sm text-white">{iv.target}</p>
                       </div>
                       <div className={cn("rounded-xl border p-3", iv.status === "completed" ? "border-positive/30 bg-positive/[0.07]" : "border-dashed border-white/15")}>
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">After</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">After</p>
                         {iv.status === "completed" ? (
                           <p className="mt-1 flex items-start gap-1 text-sm text-white"><CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-positive" />Measured: {iv.actual}</p>
                         ) : (
@@ -293,7 +293,6 @@ export default function CeoDashboard() {
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <PrototypeNotice />
         <Link href="/ceo/board" className="inline-flex items-center gap-1 text-sm font-medium text-brand-soft hover:underline">Open the five-part dashboard board <ArrowRight className="size-4" /></Link>
       </div>
 

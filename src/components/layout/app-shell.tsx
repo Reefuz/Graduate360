@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, ChevronsUpDown, Menu, RotateCcw, LogOut, Check, FlaskConical, Megaphone, X, LayoutGrid } from "lucide-react";
+import { Bell, ChevronsUpDown, Menu, RotateCcw, LogOut, Check, LayoutGrid } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,20 +17,23 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AmbientBackground } from "@/components/layout/ambient-background";
-import { Logo } from "@/components/layout/logo";
+import { LogoMark } from "@/components/layout/logo";
 import { NAV, isActive } from "@/components/layout/nav-config";
 import { Modal } from "@/components/dashboard/kit";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { ENVIRONMENTS, PERSONAS, ROLE_LABEL, personaInitials } from "@/data/personas";
-import { NON_NEGOTIABLES } from "@/data/framework";
 import { useAppStore, useHydrated } from "@/lib/store";
 import { timeAgo } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types";
 
+/** Shared style for the small square and pill controls in the header. */
+const control = "flex h-9 items-center rounded-lg border border-white/10 text-white outline-none transition-colors hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-ring";
+
+const environmentOf = (role: Role) => ENVIRONMENTS.find((e) => e.roles.includes(role))!;
+
 function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void }) {
   const pathname = usePathname();
-  const unread = useAppStore((s) => s.notifications.filter((n) => n.role === role && !n.read).length);
   return (
     <nav aria-label="Primary" className="flex flex-col gap-0.5">
       {NAV[role].map((item) => {
@@ -43,16 +46,13 @@ function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void })
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
-              active ? "bg-white/10 text-white" : "text-muted-foreground hover:bg-white/6 hover:text-white",
+              "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+              active ? "bg-white/8 font-medium text-white" : "text-muted-foreground hover:bg-white/5 hover:text-white",
             )}
           >
-            {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-r-full bg-sand" />}
-            <Icon className={cn("size-[17px] shrink-0", active ? "text-sand" : "")} />
-            <span className="flex-1 truncate">{item.label}</span>
-            {item.href.endsWith("/notifications") && unread > 0 && (
-              <span className="rounded-full bg-brand px-1.5 font-mono text-[10px] font-semibold text-white">{unread}</span>
-            )}
+            {active && <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-r-full bg-brand" />}
+            <Icon className="size-4 shrink-0" />
+            <span className="truncate">{item.label}</span>
           </Link>
         );
       })}
@@ -62,25 +62,24 @@ function NavLinks({ role, onNavigate }: { role: Role; onNavigate?: () => void })
 
 function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void }) {
   const persona = PERSONAS[role];
-  const Icon = persona.icon;
+  const env = environmentOf(role);
   return (
-    <div className="flex h-full flex-col gap-5 p-4">
-      <div className="px-1.5 pt-1">
-        <Logo href="/" />
+    <div className="flex h-full flex-col">
+      <Link href="/" className="flex h-14 items-center gap-2.5 border-b border-white/8 px-5" aria-label="Graduate360 home">
+        <LogoMark className="size-7" />
+        <span className="text-[15px] font-semibold tracking-tight text-white">Graduate360</span>
+      </Link>
+      <div className="px-5 pb-3 pt-5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{env.label}</p>
+        <p className="mt-1 text-sm font-semibold text-white">{persona.experience}</p>
       </div>
-      <div className="rounded-2xl border border-sand/20 bg-sand/[0.06] p-3">
-        <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sand">
-          <Icon className="size-3.5" /> {persona.experience}
-        </p>
-        <p className="mt-1.5 truncate text-sm font-semibold text-white">{persona.name}</p>
-        <p className="truncate text-xs text-muted-foreground">{persona.organisation}</p>
-      </div>
-      <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3">
         <NavLinks role={role} onNavigate={onNavigate} />
       </div>
-      <div className="flex items-start gap-2 rounded-2xl border border-white/10 bg-white/4 p-3 text-[11px] leading-relaxed text-muted-foreground">
-        <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-sand" aria-hidden />
-        Interactive prototype. Made-up numbers are labelled SAMPLE DATA. No real accounts, data or verification.
+      <div className="border-t border-white/8 px-5 py-4">
+        <p className="truncate text-sm text-white">{persona.name}</p>
+        <p className="truncate text-xs text-muted-foreground">{persona.organisation}</p>
+        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">Prototype. Figures are SAMPLE DATA for a fictional university.</p>
       </div>
     </div>
   );
@@ -89,52 +88,46 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
 function DemoSwitcher({ role }: { role: Role }) {
   const router = useRouter();
   const setRole = useAppStore((s) => s.setRole);
-  const Icon = PERSONAS[role].icon;
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        className="glass flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={`Demo switcher. Current workspace: ${ROLE_LABEL[role]}`}
-      >
-        <Icon className="size-4 text-sand" />
+      <DropdownMenuTrigger className={cn(control, "gap-2 px-3 text-sm")} aria-label={`Demo switcher. Current workspace: ${ROLE_LABEL[role]}`}>
         <span className="hidden sm:inline">
           <span className="text-muted-foreground">Viewing as </span>
           {ROLE_LABEL[role]}
         </span>
+        <span className="sm:hidden">{ROLE_LABEL[role]}</span>
         <ChevronsUpDown className="size-3.5 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-72">
         {ENVIRONMENTS.map((env, ei) => (
-        <DropdownMenuGroup key={env.id}>
-          {ei > 0 && <DropdownMenuSeparator />}
-          <DropdownMenuLabel>{env.label} environment</DropdownMenuLabel>
-          {env.roles.map((r) => {
-            const RIcon = PERSONAS[r].icon;
-            return (
-              <DropdownMenuItem
-                key={r}
-                onClick={() => {
-                  setRole(r);
-                  router.push(`/${r}`);
-                }}
-                className="gap-3 py-2"
-              >
-                <span className="grid size-8 place-items-center rounded-lg bg-white/8">
-                  <RIcon className="size-4" />
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-sm font-medium">{PERSONAS[r].experience}</span>
-                  <span className="truncate text-xs text-muted-foreground">{PERSONAS[r].name}</span>
-                </span>
-                {r === role && <Check className="size-4 text-sand" />}
-              </DropdownMenuItem>
-            );
-          })}
-        </DropdownMenuGroup>
+          <DropdownMenuGroup key={env.id}>
+            {ei > 0 && <DropdownMenuSeparator />}
+            <DropdownMenuLabel className="font-mono text-[10px] uppercase tracking-[0.16em]">{env.label}</DropdownMenuLabel>
+            {env.roles.map((r) => {
+              const RIcon = PERSONAS[r].icon;
+              return (
+                <DropdownMenuItem
+                  key={r}
+                  onClick={() => {
+                    setRole(r);
+                    router.push(`/${r}`);
+                  }}
+                  className="gap-3 py-2"
+                >
+                  <RIcon className="size-4 text-muted-foreground" />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-sm font-medium">{PERSONAS[r].experience}</span>
+                    <span className="truncate text-xs text-muted-foreground">{PERSONAS[r].name}</span>
+                  </span>
+                  {r === role && <Check className="size-4 text-brand-soft" />}
+                </DropdownMenuItem>
+              );
+            })}
+          </DropdownMenuGroup>
         ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => router.push("/demo")} className="gap-2">
-          <LayoutGrid className="size-4" /> Demo Access page
+          <LayoutGrid className="size-4" /> All environments
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -152,15 +145,10 @@ function NotificationBell({ role }: { role: Role }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        className="glass relative grid size-10 place-items-center rounded-xl text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
-      >
-        <Bell className="size-[18px]" />
+      <DropdownMenuTrigger className={cn(control, "relative w-9 justify-center")} aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}>
+        <Bell className="size-4" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 font-mono text-[10px] font-semibold text-white">
-            {unread}
-          </span>
+          <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-brand px-1 font-mono text-[10px] font-semibold leading-4 text-white">{unread}</span>
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[22rem] max-w-[calc(100vw-2rem)]">
@@ -190,10 +178,10 @@ function NotificationBell({ role }: { role: Role }) {
                 if (n.href) router.push(n.href);
               }}
             >
-              <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.read ? "bg-white/20" : "bg-brand-soft")} />
+              <span className={cn("mt-1.5 size-1.5 shrink-0 rounded-full", n.read ? "bg-white/20" : "bg-brand")} />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-sm font-semibold text-white">{n.title}</span>
+                  <span className="truncate text-sm font-medium text-white">{n.title}</span>
                   <span className="shrink-0 text-[11px] text-muted-foreground">{timeAgo(n.createdAt, now)}</span>
                 </span>
                 <span className="text-xs leading-snug text-muted-foreground">{n.body}</span>
@@ -210,36 +198,16 @@ function NotificationBell({ role }: { role: Role }) {
   );
 }
 
-function RulesBar() {
-  const [hidden, setHidden] = useState(false);
-  if (hidden) return null;
-  return (
-    <div className="glass mb-5 flex items-start gap-3 rounded-2xl px-4 py-2.5 text-xs">
-      <Megaphone className="mt-0.5 size-4 shrink-0 text-sand" />
-      <p className="min-w-0 flex-1 leading-relaxed text-muted-foreground">
-        <span className="font-semibold text-white">Two non-negotiable rules. </span>
-        {NON_NEGOTIABLES.map((r, i) => (
-          <span key={r}>
-            <span className="font-mono text-sand">{i + 1}.</span> {r}{" "}
-          </span>
-        ))}
-      </p>
-      <button type="button" onClick={() => setHidden(true)} aria-label="Hide rules" className="text-muted-foreground hover:text-white">
-        <X className="size-4" />
-      </button>
-    </div>
-  );
-}
 function PageSkeleton() {
   return (
     <div className="space-y-4" aria-busy="true" aria-label="Loading">
-      <Skeleton className="h-9 w-64 rounded-xl bg-white/8" />
+      <Skeleton className="h-9 w-64 rounded-lg bg-white/6" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-28 rounded-3xl bg-white/8" />
+          <Skeleton key={i} className="h-28 rounded-xl bg-white/6" />
         ))}
       </div>
-      <Skeleton className="h-72 rounded-3xl bg-white/8" />
+      <Skeleton className="h-72 rounded-xl bg-white/6" />
     </div>
   );
 }
@@ -254,52 +222,55 @@ export function AppShell({ role, children }: { role: Role; children: React.React
   const [confirmReset, setConfirmReset] = useState(false);
   const persona = PERSONAS[role];
   const current = NAV[role].find((n) => isActive(n, pathname));
+  const title = current?.label ?? (pathname.endsWith("/notifications") ? "Notifications" : persona.experience);
+  const description = current?.description ?? (pathname.endsWith("/notifications") ? "Updates for this workspace" : "");
 
   useEffect(() => {
     setRole(role);
   }, [role, setRole]);
 
   return (
-    <div className="relative min-h-dvh">
-      <AmbientBackground />
+    <div className="relative min-h-dvh bg-background">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
 
-      <aside className="glass glass-strong fixed bottom-4 left-4 top-4 z-30 hidden w-64 rounded-[1.75rem] lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-white/8 bg-ink-950 lg:block">
         <SidebarBody role={role} />
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" showCloseButton className="w-72 border-white/10 bg-ink-800/95 p-0 backdrop-blur-xl">
+        <SheetContent side="left" showCloseButton className="w-64 border-white/8 bg-ink-950 p-0">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SidebarBody role={role} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
 
-      <div className="lg:pl-72">
-        <header className="sticky top-0 z-20 px-4 pt-4 lg:pr-4">
-          <div className="glass glass-strong flex h-14 items-center gap-2 rounded-[1.25rem] px-3 sm:gap-3 sm:px-4">
+      <div className="lg:pl-60">
+        <header className="sticky top-0 z-20 border-b border-white/8 bg-background/85 backdrop-blur-md">
+          <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
             <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" onClick={() => setMobileOpen(true)}>
               <Menu className="size-5" />
             </Button>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-white">{current?.label ?? "Graduate360"}</p>
-              <p className="hidden truncate text-xs text-muted-foreground sm:block">{current?.description}</p>
-            </div>
-            <span className="hidden items-center gap-1.5 rounded-full border border-sand/25 bg-sand/10 px-2.5 py-1 text-[11px] font-medium text-sand xl:inline-flex">
-              <FlaskConical className="size-3" /> Prototype data
-            </span>
+            <p className="min-w-0 flex-1 truncate text-sm" title={description || undefined}>
+              <span className="text-muted-foreground">{environmentOf(role).label}</span>
+              {persona.experience !== environmentOf(role).label && (
+                <>
+                  <span className="mx-2 text-white/25">/</span>
+                  <span className="text-muted-foreground">{persona.experience}</span>
+                </>
+              )}
+              <span className="mx-2 text-white/25">/</span>
+              <span className="font-medium text-white">{title}</span>
+            </p>
+            <SampleBadge className="hidden md:inline-flex" />
             <NotificationBell role={role} />
             <DemoSwitcher role={role} />
             <DropdownMenu>
-              <DropdownMenuTrigger
-                className="grid size-10 place-items-center rounded-xl bg-white/10 text-sm font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label="Account menu"
-              >
+              <DropdownMenuTrigger className={cn(control, "w-9 justify-center bg-white/5 text-xs font-semibold")} aria-label="Account menu">
                 {personaInitials(persona.name)}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
@@ -321,15 +292,8 @@ export function AppShell({ role, children }: { role: Role; children: React.React
           </div>
         </header>
 
-        <main id="main" className="px-4 pb-12 pt-6 lg:pr-4">
-          {hydrated ? (
-            <>
-              <RulesBar />
-              {children}
-            </>
-          ) : (
-            <PageSkeleton />
-          )}
+        <main id="main" className="mx-auto max-w-[1400px] px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
+          {hydrated ? children : <PageSkeleton />}
         </main>
       </div>
 

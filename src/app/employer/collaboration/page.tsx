@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Field, Modal, Section, Select, StatusBadge, TextInput } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { useAppStore, CURRENT_EMPLOYER_ID } from "@/lib/store";
 import { PROGRAMMES, PROGRAMME_BY_ID } from "@/data/institution";
 import { skillsGap } from "@/lib/metrics";
@@ -60,7 +60,6 @@ export default function EmployerCollaborationPage() {
           ))}
         </ul>
       </Section>
-      <PrototypeNotice className="mt-5" />
       <Modal open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title="Propose a collaboration" description="The university sees the proposal in Feedback and collaboration.">
         {draft && (
           <div className="grid gap-3">

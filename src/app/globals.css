@@ -2,15 +2,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Lebih Cukup Living Lab design system: "Ink & Glass".
-   Ink-navy canvas, neutral silver glass, one electric-blue accent (brand),
-   a warm sand highlight used sparingly, and muted semantic colours.
-   Rules: no gradient text, no glow shadows, no animated colour blobs. */
+/* Graduate360 design system. One palette for the landing page and every environment.
+   - Neutral: near-black canvas, grey surfaces and text (no colour cast).
+   - Accent: one blue (brand) for primary actions, selection and highlighted data.
+   - Status only: positive (good, verified), caution (warning, pending), danger (risk).
+   Rules: no gradients, glows, blur-heavy glass or decorative colour.
+   "sand" and "ink-*" are kept as token names for compatibility and now map to neutrals. */
 
 @theme inline {
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --color-background: var(--background);
@@ -46,16 +48,16 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Brand palette */
-  --color-ink-950: #070b14;
-  --color-ink-900: #0b111d;
-  --color-ink-800: #121a2a;
-  --color-ink-700: #1b2538;
-  --color-brand: #2f6bff;        /* electric blue: buttons, active states */
-  --color-brand-soft: #8db4ff;   /* soft blue on dark: icons, data, links */
-  --color-sand: #d9c3a0;         /* warm highlight: eyebrows, emphasis */
-  --color-positive: #7fc4a0;     /* muted sage for "met" or "growth" */
-  --color-caution: #e0b46e;      /* muted amber for "gap" */
-  --color-danger: #e57f7f;
+  --color-ink-950: #000000;
+  --color-ink-900: #0a0a0b;
+  --color-ink-800: #141416;
+  --color-ink-700: #1f1f23;
+  --color-brand: #2f6bff;        /* the one accent: primary buttons, selection, highlighted series */
+  --color-brand-soft: #7ea1ff;   /* same hue, lighter, for accent text and icons on dark */
+  --color-sand: #d4d4d8;         /* neutral highlight (labels, eyebrows). Not a colour accent. */
+  --color-positive: #5cc48a;     /* status: good, met, verified */
+  --color-caution: #e5a94a;      /* status: warning, pending, gap */
+  --color-danger: #f06a6a;       /* status: risk, failed */
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -68,38 +70,38 @@
 
 :root {
   color-scheme: dark;
-  --background: #0b111d;
-  --foreground: #eef1f6;
-  --card: rgb(255 255 255 / 0.045);
-  --card-foreground: #eef1f6;
-  --popover: #141c2c;
-  --popover-foreground: #eef1f6;
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+  --card: #111113;
+  --card-foreground: #f4f4f5;
+  --popover: #161618;
+  --popover-foreground: #f4f4f5;
   --primary: #2f6bff;
   --primary-foreground: #ffffff;
   --secondary: rgb(255 255 255 / 0.07);
-  --secondary-foreground: #eef1f6;
+  --secondary-foreground: #f4f4f5;
   --muted: rgb(255 255 255 / 0.05);
-  --muted-foreground: #9aa4b6;
+  --muted-foreground: #a1a1aa;
   --accent: rgb(255 255 255 / 0.08);
   --accent-foreground: #ffffff;
-  --destructive: #e57f7f;
+  --destructive: #f06a6a;
   --border: rgb(255 255 255 / 0.1);
   --input: rgb(255 255 255 / 0.12);
-  --ring: #8db4ff;
-  --chart-1: #8db4ff;
-  --chart-2: #d9c3a0;
-  --chart-3: #7fc4a0;
-  --chart-4: #c9d1df;
-  --chart-5: #e0b46e;
-  --radius: 0.75rem;
+  --ring: #7ea1ff;
+  --chart-1: #2f6bff;
+  --chart-2: #e4e4e7;
+  --chart-3: #71717a;
+  --chart-4: #5cc48a;
+  --chart-5: #e5a94a;
+  --radius: 0.5rem;
   --sidebar: rgb(255 255 255 / 0.04);
-  --sidebar-foreground: #eef1f6;
+  --sidebar-foreground: #f4f4f5;
   --sidebar-primary: #2f6bff;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgb(255 255 255 / 0.08);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 0.1);
-  --sidebar-ring: #8db4ff;
+  --sidebar-ring: #7ea1ff;
 }
 
 @layer base {
@@ -128,49 +130,27 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 }
 
 @layer components {
-  /* ---------- Glass surfaces (neutral, no colour cast) ---------- */
+  /* ---------- Surfaces (flat; the "glass" class names are kept for compatibility) ---------- */
   .glass {
     position: relative;
-    isolation: isolate;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.075) 0%, rgb(255 255 255 / 0.035) 100%);
-    border: 1px solid rgb(255 255 255 / 0.1);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.12),
-      0 1px 2px rgb(0 0 0 / 0.3),
-      0 12px 32px -16px rgb(0 0 0 / 0.55);
-    -webkit-backdrop-filter: blur(20px) saturate(120%);
-    backdrop-filter: blur(20px) saturate(120%);
+    background: var(--card);
+    border: 1px solid rgb(255 255 255 / 0.08);
   }
   .glass-strong {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.05) 100%);
-    -webkit-backdrop-filter: blur(28px) saturate(125%);
-    backdrop-filter: blur(28px) saturate(125%);
+    background: #131315;
   }
   .glass-interactive {
-    transition:
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.2s ease,
-      background-color 0.2s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .glass-interactive:hover {
-    transform: translateY(-2px);
-    border-color: rgb(255 255 255 / 0.2);
-  }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass {
-      background: rgb(20 28 44 / 0.95);
-    }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .glass {
-      background: rgb(20 28 44 / 0.97);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+    border-color: rgb(255 255 255 / 0.22);
+    background: #151518;
   }
 
   /* Fine film grain to keep large dark areas from looking flat */

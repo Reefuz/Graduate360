@@ -5,7 +5,6 @@ import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Legend as RLegend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Select, StatusBadge } from "@/components/dashboard/kit";
-import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { ChartTooltip, C, axisProps, gridProps } from "@/components/charts/chart-kit";
 import { useAppStore } from "@/lib/store";
 import { PROGRAMMES, YEARS } from "@/data/institution";
@@ -19,10 +18,8 @@ export function CeoTopBar({ title }: { title?: string }) {
   return (
     <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <p className="text-xs text-muted-foreground">
-          Sample University <span className="mx-1 text-white/30">/</span> <span className="text-white">Graduate360</span>
-        </p>
-        {title && <h1 className="font-display mt-1 text-3xl text-white sm:text-4xl">{title}</h1>}
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">University · Sample University</p>
+        {title && <h1 className="mt-1 font-display text-2xl text-white sm:text-3xl">{title}</h1>}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <label className="sr-only" htmlFor="f-prog">Programme</label>
@@ -66,10 +63,9 @@ export function KpiCard({
     <GlassCard pad="sm" className="flex min-w-0 flex-col p-4 sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-medium text-muted-foreground">
-          {part && <span className="mr-1 font-mono text-sand">{part}.</span>}
+          {part && <span className="mr-1 font-mono">{part}.</span>}
           {label}
         </p>
-        <SampleBadge />
       </div>
       <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-white">
         {Math.round(value)}
@@ -104,14 +100,14 @@ export function SkillsGapBars({ rows, limit = 5 }: { rows: GapRow[]; limit?: num
             </span>
           </div>
           <div className="relative h-2.5 rounded-full bg-white/8">
-            <div className="absolute inset-y-0 left-0 rounded-full bg-sand/35" style={{ width: `${(r.demandLevel / 5) * 100}%` }} />
-            <div className="absolute inset-y-0 left-0 rounded-full bg-brand-soft" style={{ width: `${((r.proficiency ?? 0) / 5) * 100}%` }} />
+            <div className="absolute inset-y-0 left-0 rounded-full bg-white/15" style={{ width: `${(r.demandLevel / 5) * 100}%` }} />
+            <div className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${((r.proficiency ?? 0) / 5) * 100}%` }} />
           </div>
         </li>
       ))}
       <li className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-brand-soft" />Graduate self-reported level</span>
-        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-sand/50" />Employer-required level</span>
+        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-brand" />Graduate self-reported level</span>
+        <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-white/25" />Employer-required level</span>
         <span>Scale 1 to 5</span>
       </li>
     </ul>
@@ -132,7 +128,7 @@ export function SkillsGapChart({ rows }: { rows: GapRow[] }) {
           <YAxis type="category" dataKey="name" {...axisProps} width={140} />
           <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} content={<ChartTooltip format={(v) => v.toFixed(1)} />} />
           <RLegend wrapperStyle={{ fontSize: 12, color: C.axis }} />
-          <Bar dataKey="Employer demand" fill={C.sand} radius={[0, 4, 4, 0]} barSize={9} />
+          <Bar dataKey="Employer demand" fill={C.muted} radius={[0, 4, 4, 0]} barSize={9} />
           <Bar dataKey="Graduate proficiency" fill={C.brand} radius={[0, 4, 4, 0]} barSize={9} />
         </BarChart>
       </ResponsiveContainer>

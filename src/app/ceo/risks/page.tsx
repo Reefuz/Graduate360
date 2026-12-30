@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Info } from "lucide-react";
 import { EmptyState, Section, Segmented } from "@/components/dashboard/kit";
-import { PrototypeNotice } from "@/components/dashboard/prototype-notice";
 import { CeoTopBar } from "@/components/ceo/ceo-parts";
 import { AlertListCard, AlertWorkflowModal } from "@/components/ceo/risk-workflow";
 import { ActionCentre } from "@/components/ceo/action-centre";
@@ -19,7 +18,7 @@ export default function RisksPage() {
   const open = c.alerts.find((a) => a.alert.id === openId) ?? null;
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <CeoTopBar title="Hidden risks and actions" />
       <p className="flex max-w-3xl items-start gap-2 text-sm text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0" />
@@ -48,7 +47,6 @@ export default function RisksPage() {
           {list.map((a) => <AlertListCard key={a.alert.id} item={a} onOpen={() => setOpenId(a.alert.id)} />)}
         </div>
       )}
-      <PrototypeNotice />
       <AlertWorkflowModal item={open} open={!!open} onOpenChange={(o) => !o && setOpenId(null)} />
     </div>
   );

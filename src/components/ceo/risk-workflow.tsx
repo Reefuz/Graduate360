@@ -47,7 +47,7 @@ export function AlertSummary({ item, onOpen, compact = false }: { item: AlertIte
       <dl className={compact ? "grid gap-2.5" : "grid gap-3 sm:grid-cols-2"}>
         {fields.map(([k, v]) => (
           <div key={k} className="rounded-xl border border-white/10 bg-white/4 p-3">
-            <dt className="text-[10px] font-semibold uppercase tracking-wider text-sand">{k}</dt>
+            <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{k}</dt>
             <dd className="mt-1 text-sm leading-relaxed text-white/90">{v}</dd>
           </div>
         ))}
@@ -84,8 +84,8 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
     setForm({
       title: "Programme-level employer alignment and graduate skills review",
       department: state.owner ?? DEPARTMENTS[4],
-      measure: "Degree job-match rate reported by the next graduate cohort",
-      baseline: `${Math.round(kpis(records(alert.programmeId, YEARS[YEARS.length - 1])).matchRate)}% degree job-match (SAMPLE DATA)`,
+      measure: "Degree-job alignment reported by the next graduate cohort",
+      baseline: `${Math.round(kpis(records(alert.programmeId, YEARS[YEARS.length - 1])).matchRate)}% degree-job alignment (SAMPLE DATA)`,
       target: "",
       startDate: new Date().toISOString().slice(0, 10),
       reviewDate: inMonths(4),
@@ -103,7 +103,7 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
         <AlertSummary item={item} onOpen={() => undefined} compact={false} />
 
         <div className="rounded-2xl border border-white/10 bg-white/4 p-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Evidence supporting the alert</p>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Evidence supporting the alert</p>
           <ul className="grid gap-1.5 text-sm text-white/85">
             {alert.evidence.map((e) => <li key={e}>• {e}</li>)}
           </ul>
@@ -219,7 +219,7 @@ export function AlertWorkflowModal({ item, open, onOpenChange }: { item: AlertIt
         )}
 
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Decision log</p>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Decision log</p>
           {state.notes.length === 0 ? (
             <p className="text-xs text-muted-foreground">No decisions recorded yet.</p>
           ) : (

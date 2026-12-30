@@ -7,7 +7,7 @@ import { Bar, BarChart, CartesianGrid, Legend as RLegend, ResponsiveContainer, T
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Section, Select } from "@/components/dashboard/kit";
-import { PrototypeNotice, SampleBadge } from "@/components/dashboard/prototype-notice";
+import { SampleBadge } from "@/components/dashboard/prototype-notice";
 import { ChartTooltip, C, axisProps, gridProps } from "@/components/charts/chart-kit";
 import { MatchByProgrammeChart } from "@/components/ceo/outcome-charts";
 import { byProgramme, kpis, records } from "@/lib/metrics";
@@ -23,7 +23,7 @@ export default function ProgrammeComparisonPage() {
   const kb = kpis(records(b, year));
   const compare = [
     { measure: "Employment", [PROGRAMME_BY_ID[a].short]: Math.round(ka.employmentRate), [PROGRAMME_BY_ID[b].short]: Math.round(kb.employmentRate) },
-    { measure: "Job-match", [PROGRAMME_BY_ID[a].short]: Math.round(ka.matchRate), [PROGRAMME_BY_ID[b].short]: Math.round(kb.matchRate) },
+    { measure: "Degree-job alignment", [PROGRAMME_BY_ID[a].short]: Math.round(ka.matchRate), [PROGRAMME_BY_ID[b].short]: Math.round(kb.matchRate) },
     { measure: "Feel ready", [PROGRAMME_BY_ID[a].short]: Math.round(ka.readyRate), [PROGRAMME_BY_ID[b].short]: Math.round(kb.readyRate) },
     { measure: "Hidden risk", [PROGRAMME_BY_ID[a].short]: Math.round(ka.hiddenRiskRate), [PROGRAMME_BY_ID[b].short]: Math.round(kb.hiddenRiskRate) },
     { measure: "Choose us again", [PROGRAMME_BY_ID[a].short]: Math.round(ka.chooseAgainRate), [PROGRAMME_BY_ID[b].short]: Math.round(kb.chooseAgainRate) },
@@ -34,7 +34,7 @@ export default function ProgrammeComparisonPage() {
       <PageHeader
         eyebrow="Programme comparison"
         title="Compare programme outcomes"
-        description="Programme-level job matching and readiness, side by side."
+        description="Programme-level degree-job alignment and readiness, side by side."
         actions={
           <>
             <Select aria-label="Year" value={year} onChange={(e) => setYear(Number(e.target.value))} className="w-full sm:w-36">
@@ -72,10 +72,9 @@ export default function ProgrammeComparisonPage() {
           </ResponsiveContainer>
         </div>
       </Section>
-      <Section className="mb-5" title="Programme-level job matching" description={`Cohort ${year}`} action={<SampleBadge />}>
+      <Section className="mb-5" title="Degree-job alignment by programme" description={`Cohort ${year}`} action={<SampleBadge />}>
         <MatchByProgrammeChart year={year} />
       </Section>
-      <PrototypeNotice />
     </>
   );
 }

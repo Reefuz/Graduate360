@@ -61,7 +61,7 @@ export function trend(programmeId: ProgrammeFilter) {
     return {
       year: String(y),
       "Employment rate": Math.round(k.employmentRate),
-      "Degree job-match rate": Math.round(k.matchRate),
+      "Degree-job alignment": Math.round(k.matchRate),
       "Matched and RM3,000+": Math.round(k.wellMatchedRate),
       "Feel ready for work": Math.round(k.readyRate),
     };
@@ -155,7 +155,7 @@ export interface DetectedAlert {
 }
 
 /**
- * Rule 1: degree job-match rate fell in each of the last two reporting periods.
+ * Rule 1: degree-job alignment fell in each of the last two reporting periods.
  * Rule 2: one in four or more employed graduates are mismatched and earn below RM3,000.
  * Alerts flag patterns that need investigation. They do not establish causes.
  */
@@ -178,14 +178,14 @@ export function detectAlerts(): DetectedAlert[] {
         whoDecides: `Faculty of ${p.faculty} leadership and Career Services`,
         level: drop >= 10 ? "High" : drop >= 5 ? "Medium" : "Low",
         evidence: [
-          `Degree job-match rate ${YEARS.slice(-3).join(", ")}: ${[a, b, c].map((k) => `${Math.round(k.matchRate)}%`).join(", ")}.`,
+          `Degree-job alignment ${YEARS.slice(-3).join(", ")}: ${[a, b, c].map((k) => `${Math.round(k.matchRate)}%`).join(", ")}.`,
           `Employment rate over the same periods stayed at ${[a, b, c].map((k) => `${Math.round(k.employmentRate)}%`).join(", ")}, so the headline rate does not show the change.`,
           `In ${latest}, ${Math.round(c.hiddenRiskRate)}% of employed ${p.short} graduates were mismatched and earning below RM3,000.`,
           `${Math.round(c.readyRate)}% of ${latest} respondents felt ready for work.`,
           employerGapSentence(p.id),
         ],
         detectedAt: `${latest + 1}-01-12`,
-        rule: "Degree job-match rate fell in each of the last two reporting periods.",
+        rule: "Degree-job alignment fell in each of the last two reporting periods.",
       });
     }
     const k = m[m.length - 1];
@@ -200,7 +200,7 @@ export function detectAlerts(): DetectedAlert[] {
         rationale: "The survey shows the size of the group but not the reason. Interviews can show whether graduates lack skills, lack evidence of skills, or face a weak local job market, which need different responses.",
         whoDecides: `Faculty of ${p.faculty} leadership and Career Services`,
         level: k.hiddenRiskRate >= 35 ? "High" : "Medium",
-        evidence: [`Employment rate ${Math.round(k.employmentRate)}%, degree job-match rate ${Math.round(k.matchRate)}%.`],
+        evidence: [`Employment rate ${Math.round(k.employmentRate)}%, degree-job alignment ${Math.round(k.matchRate)}%.`],
         detectedAt: `${latest + 1}-01-12`,
         rule: "One in four or more employed graduates are mismatched and earn below RM3,000.",
       });

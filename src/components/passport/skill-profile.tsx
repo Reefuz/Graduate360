@@ -23,10 +23,10 @@ export function EvidenceChip({ status }: { status: SkillEvidence }) {
 
 export function EvidenceLegend() {
   return (
-    <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
-      <p className="flex items-start gap-2"><EvidenceChip status="self" /><span>The student says so. No evidence yet.</span></p>
-      <p className="flex items-start gap-2"><EvidenceChip status="evidence" /><span>Used in a project with an evidence link.</span></p>
-      <p className="flex items-start gap-2"><EvidenceChip status="verified" /><span>Confirmed by a lecturer or employer after review.</span></p>
+    <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
+      <p className="flex items-center gap-2"><EvidenceChip status="self" /><span>no evidence yet</span></p>
+      <p className="flex items-center gap-2"><EvidenceChip status="evidence" /><span>used in a project with evidence</span></p>
+      <p className="flex items-center gap-2"><EvidenceChip status="verified" /><span>confirmed by a lecturer or employer</span></p>
     </div>
   );
 }
