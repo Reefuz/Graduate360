@@ -21,7 +21,7 @@ const MATRIX: { capability: string; grants: Grant[]; note?: string }[] = [
   { capability: "Configuration and data governance", grants: ["none", "none", "none", "none", "none", "full"] },
 ];
 
-const GRANT_LABEL: Record<Grant, string> = { full: "Full", own: "Own scope", read: "Read", none: "—" };
+const GRANT_LABEL: Record<Grant, string> = { full: "Full", own: "Own scope", read: "Read", none: "None" };
 const GRANT_TONE: Record<Grant, string> = {
   full: "border-positive/30 bg-positive/12 text-positive",
   own: "border-brand-soft/30 bg-brand/15 text-brand-soft",

@@ -38,7 +38,7 @@ export function Hero() {
         </Reveal>
         <Reveal delay={0.08}>
           <div className="mt-10 flex flex-col gap-8 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-md text-pretty text-lg leading-relaxed text-neutral-300 sm:text-xl">Spot hidden degree-to-job mismatch early — and prove verified skills.</p>
+            <p className="max-w-md text-pretty text-lg leading-relaxed text-neutral-300 sm:text-xl">Spot hidden degree-to-job mismatch early, and prove verified skills.</p>
             <div className="flex flex-col items-start gap-4 md:items-end">
               <div className="flex flex-wrap gap-3">
                 <Link href="/demo" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-neutral-200">
