@@ -6,8 +6,8 @@ const base = process.argv[2] ?? "http://localhost:3000";
 const routes = [
   "/", "/demo",
   "/ceo", "/ceo/board", "/ceo/risks", "/ceo/outcomes", "/ceo/skills", "/ceo/loop",
-  "/student", "/student/projects", "/student/profile",
-  "/employer", "/employer/requests", "/employer/candidates", "/employer/requirements", "/employer/collaboration",
+  "/student", "/student/projects", "/student/profile", "/student/showcase",
+  "/employer", "/employer/discover", "/employer/requests", "/employer/candidates", "/employer/requirements", "/employer/collaboration",
   "/university", "/university/programmes", "/university/skills", "/university/interventions", "/university/verification", "/university/feedback",
   "/lab", "/lab/evidence", "/lab/interviews", "/lab/insights", "/lab/experiments", "/lab/discovery",
   "/admin", "/admin/users", "/admin/access", "/admin/data", "/admin/settings",

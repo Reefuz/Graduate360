@@ -379,6 +379,7 @@ All personas, employers and the institution are fictional.
 
 - Submit a project for verification. It goes to the employer portal or the lecturer queue.
 - See skills development over time and preview the shareable profile an employer would see.
+- **Showcase** (`/student/showcase`): a full-screen, vertical, swipeable feed of project videos, one per screen, with like, save and a copy-candidate-link action. Each card is labelled SAMPLE DATA and shows whether the project is verified or evidenced.
 - Editing a verified project's title, skills or evidence removes the verification until it is reviewed again.
 
 </details>
@@ -389,6 +390,7 @@ All personas, employers and the institution are fictional.
 
 - Review verification requests: open the evidence, confirm the student's role, rate **technical competence, problem-solving, communication, teamwork and practical execution**, then verify or request changes.
 - Compare a **transcript** with a **verified skills record** for the same candidate.
+- **Discover** (`/employer/discover`): the same Showcase feed, read-only, to browse graduate project videos and jump to a candidate's record.
 - Maintain **industry-required skills**. Changes flow straight into the university and CEO skills gap views.
 - Propose collaborations with programmes based on the gaps you see.
 
@@ -670,6 +672,7 @@ In practice this means:
 - Seeded verifications are labelled **SAMPLE VERIFICATION**. Only reviews made during a demo appear as verifications without that label.
 - Interviews, the discovery table and the checklist **start empty** and are never pre-filled with findings.
 - Sample employers are marked **(sample)** and are not presented as real partners.
+- Showcase videos use a public placeholder clip, never fabricated graduate footage, and the feed only shows projects from graduates who chose to share their profile.
 - National statistics keep their **source placeholders** until the team records source, year, definition, method, population and limitations.
 - Every record carries one provenance label: **verified real**, **user-submitted**, **demo (SAMPLE DATA)**, **simulated** or **generated recommendation**.
 - Interviews are a convenience sample and are never presented as representative.
@@ -684,6 +687,7 @@ In practice this means:
 - [x] Curated verification backend with server-side role checks
 - [x] Hidden risk alerts with an owner, intervention and outcome workflow
 - [x] Three-level skills evidence with lecturer and employer verification
+- [x] Showcase feed: swipeable project videos for graduates and employers
 - [x] Interactive feedback loop with weakest-link explorer
 - [x] Stakeholder discovery table and team decision checklist
 - [ ] Verify and cite every national statistic

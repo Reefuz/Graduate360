@@ -110,6 +110,8 @@ export interface Project {
   skills: string[];
   tools: string[];
   evidenceUrl: string;
+  /** Optional short clip (YouTube, Vimeo or an .mp4 link) shown in the Showcase feed. SAMPLE DATA. */
+  videoUrl?: string;
   verifierType: "lecturer" | "employer";
   /** For employer verifiers: the sample employer id. For lecturers: a name. */
   verifierEmployerId?: string;
@@ -308,6 +310,12 @@ export interface AuditEntry {
   at: string;
   actor: string;
   action: string;
+}
+
+/** Per-browser reactions in the Showcase feed. Project ids. */
+export interface ShowcaseState {
+  liked: string[];
+  saved: string[];
 }
 
 export interface AppNotification {

@@ -17,6 +17,7 @@ interface Draft {
   skills: string[];
   tools: string;
   evidenceUrl: string;
+  videoUrl: string;
   verifierType: "lecturer" | "employer";
   verifierEmployerId: string;
   lecturerName: string;
@@ -30,6 +31,7 @@ const fromProject = (p?: Project): Draft => ({
   skills: p ? [...p.skills] : [],
   tools: p?.tools.join(", ") ?? "",
   evidenceUrl: p?.evidenceUrl ?? "",
+  videoUrl: p?.videoUrl ?? "",
   verifierType: p?.verifierType ?? "employer",
   verifierEmployerId: p?.verifierEmployerId ?? EMPLOYERS[0].id,
   lecturerName: p?.verifierType === "lecturer" ? p.verifierName : "",
@@ -49,6 +51,7 @@ export function ProjectForm({ project, open, onOpenChange }: { project: Project 
     if (d.role.trim().length < 2) e.role = "Describe your role.";
     if (d.skills.length === 0) e.skills = "Choose at least one skill you demonstrated.";
     if (d.evidenceUrl && !isValidUrl(d.evidenceUrl)) e.evidenceUrl = "Enter a full link starting with https://";
+    if (d.videoUrl && !isValidUrl(d.videoUrl)) e.videoUrl = "Enter a full link starting with https://";
     if (d.verifierType === "lecturer" && d.lecturerName.trim().length < 3) e.verifier = "Enter the lecturer's name.";
     if (d.dateCompleted > new Date().toISOString().slice(0, 10)) e.date = "The completion date cannot be in the future.";
     setErrors(e);
@@ -62,6 +65,7 @@ export function ProjectForm({ project, open, onOpenChange }: { project: Project 
       skills: d.skills,
       tools: d.tools.split(",").map((t) => t.trim()).filter(Boolean),
       evidenceUrl: d.evidenceUrl.trim(),
+      videoUrl: d.videoUrl.trim() || undefined,
       verifierType: d.verifierType,
       verifierEmployerId: d.verifierType === "employer" ? d.verifierEmployerId : undefined,
       verifierName: d.verifierType === "employer" ? emp?.name ?? "" : d.lecturerName.trim(),
@@ -99,6 +103,7 @@ export function ProjectForm({ project, open, onOpenChange }: { project: Project 
         </Field>
         <Field label="Tools and technologies (comma separated)" htmlFor="pf-tools" className="sm:col-span-2"><TextInput id="pf-tools" value={d.tools} onChange={(e) => set("tools", e.target.value)} placeholder="e.g. Google Analytics, Canva" /></Field>
         <Field label="Evidence or project link" htmlFor="pf-url" hint="Without a link, skills stay self-reported." className="sm:col-span-2"><TextInput id="pf-url" value={d.evidenceUrl} onChange={(e) => set("evidenceUrl", e.target.value)} placeholder="https://" aria-invalid={!!errors.evidenceUrl} />{errors.evidenceUrl && <p className="text-xs text-danger">{errors.evidenceUrl}</p>}</Field>
+        <Field label="Video link (optional)" htmlFor="pf-vid" hint="A YouTube, Vimeo or .mp4 clip for the Showcase feed." className="sm:col-span-2"><TextInput id="pf-vid" value={d.videoUrl} onChange={(e) => set("videoUrl", e.target.value)} placeholder="https://" aria-invalid={!!errors.videoUrl} />{errors.videoUrl && <p className="text-xs text-danger">{errors.videoUrl}</p>}</Field>
         <Field label="Verifier type" htmlFor="pf-vt">
           <Select id="pf-vt" value={d.verifierType} onChange={(e) => set("verifierType", e.target.value as Draft["verifierType"])}>
             <option value="employer" className="bg-ink-800">Employer or supervisor</option>

@@ -97,6 +97,10 @@ interface Actions {
   updateChecklist: (id: string, patch: Partial<ChecklistItem>) => void;
   setOwnIdea: (patch: Partial<OwnIdea>) => void;
 
+  // Showcase feed
+  toggleShowcaseLike: (projectId: string) => void;
+  toggleShowcaseSave: (projectId: string) => void;
+
   // Administration
   updateUser: (id: string, patch: Partial<Pick<DemoUser, "role" | "status">>) => void;
   inviteUser: (u: Pick<DemoUser, "name" | "email" | "role" | "organisation">) => boolean;
@@ -311,6 +315,18 @@ export const useAppStore = create<AppState>()(
         updateChecklist: (id, patch) => set((s) => ({ checklist: s.checklist.map((c) => (c.id === id ? { ...c, ...patch } : c)) })),
         setOwnIdea: (patch) => set((s) => ({ ownIdea: { ...s.ownIdea, ...patch } })),
 
+        /* ---------- Showcase feed ---------- */
+        toggleShowcaseLike: (projectId) =>
+          set((s) => {
+            const liked = s.showcase.liked.includes(projectId) ? s.showcase.liked.filter((id: string) => id !== projectId) : [...s.showcase.liked, projectId];
+            return { showcase: { ...s.showcase, liked } };
+          }),
+        toggleShowcaseSave: (projectId) =>
+          set((s) => {
+            const saved = s.showcase.saved.includes(projectId) ? s.showcase.saved.filter((id: string) => id !== projectId) : [...s.showcase.saved, projectId];
+            return { showcase: { ...s.showcase, saved } };
+          }),
+
         /* ---------- Administration ---------- */
         updateUser: (id, patch) => {
           const u = get().users.find((x) => x.id === id);
@@ -341,7 +357,7 @@ export const useAppStore = create<AppState>()(
     },
     {
       name: STORAGE_KEY,
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => (typeof window === "undefined" ? undefined! : window.localStorage)),
       skipHydration: true,
       partialize: (s) => {

@@ -176,7 +176,7 @@ function VisualLab() {
 
 const ECOSYSTEM = [
   { n: "01", title: "CEO Dashboard", body: "Where the risk is, why it is happening, what to do and whether it worked, by programme.", href: "/ceo", visual: VisualTrend, flagship: true },
-  { n: "02", title: "Skills Passport", body: "Graduates record projects and evidence. Self-reported, evidenced and verified skills stay separate.", href: "/student", visual: VisualPassport },
+  { n: "02", title: "Skills Passport", body: "Graduates record projects and evidence. Self-reported, evidenced and verified skills stay separate. A Showcase feed plays their project videos.", href: "/student", visual: VisualPassport },
   { n: "03", title: "Employer Verification", body: "Employers review real work, verify skills and name the competencies they cannot find.", href: "/employer", visual: VisualVerify },
   { n: "04", title: "Programme Intelligence", body: "Departments compare programme outcomes, see skills gaps and track their interventions.", href: "/university", visual: VisualProgrammes },
   { n: "05", title: "Living Lab Experiments", body: "Interviews, insights and one-semester experiments, with every record labelled by where it came from.", href: "/lab", visual: VisualLab },

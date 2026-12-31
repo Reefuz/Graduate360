@@ -1,6 +1,13 @@
 import type { Project, Student } from "@/types";
 
 /**
+ * Placeholder clip for the Showcase feed. A public sample video (Google's test
+ * assets), not real graduate footage. Shown only as SAMPLE DATA so the feed has
+ * something to play. Replace with the graduate's own clip in a real deployment.
+ */
+const SAMPLE_CLIP = "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4";
+
+/**
  * SAMPLE DATA. Fictional students and projects for the Skills Passport demo.
  * Seeded verifications are flagged `sample: true` and always displayed as
  * "Sample verification", never as a real lecturer or employer endorsement.
@@ -68,6 +75,7 @@ export const PROJECTS: Project[] = [
     skills: ["content", "analytics", "client"],
     tools: ["Instagram Insights", "Canva", "Google Sheets"],
     evidenceUrl: "https://example.com/sample/aina-campaign-report",
+    videoUrl: SAMPLE_CLIP,
     verifierType: "lecturer",
     verifierName: "Dr. Siti Rahmah (sample lecturer)",
     dateCompleted: "2025-11-20",
@@ -91,6 +99,7 @@ export const PROJECTS: Project[] = [
     skills: ["seo", "analytics", "presentation"],
     tools: ["Google Search Console", "Looker Studio"],
     evidenceUrl: "https://example.com/sample/aina-seo-audit",
+    videoUrl: SAMPLE_CLIP,
     verifierType: "employer",
     verifierEmployerId: "e-nusa",
     verifierName: "Nusa Digital Agency (sample)",
@@ -106,6 +115,7 @@ export const PROJECTS: Project[] = [
     skills: ["sql", "dataviz", "python"],
     tools: ["PostgreSQL", "Power BI", "pandas"],
     evidenceUrl: "https://example.com/sample/hakim-dashboard",
+    videoUrl: SAMPLE_CLIP,
     verifierType: "employer",
     verifierEmployerId: "e-kirana",
     verifierName: "Kirana Analytics (sample)",
@@ -146,6 +156,7 @@ export const PROJECTS: Project[] = [
     skills: ["cad", "simulation", "teamwork"],
     tools: ["SolidWorks", "ANSYS"],
     evidenceUrl: "https://example.com/sample/arjun-bracket",
+    videoUrl: SAMPLE_CLIP,
     verifierType: "lecturer",
     verifierName: "Ir. Dr. Lim Wei (sample lecturer)",
     dateCompleted: "2025-12-05",
@@ -161,6 +172,7 @@ export const PROJECTS: Project[] = [
     skills: ["video", "content", "analytics"],
     tools: ["Premiere Pro", "TikTok Analytics"],
     evidenceUrl: "https://example.com/sample/farah-videos",
+    videoUrl: SAMPLE_CLIP,
     verifierType: "employer",
     verifierEmployerId: "e-nusa",
     verifierName: "Nusa Digital Agency (sample)",

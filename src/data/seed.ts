@@ -17,6 +17,7 @@ import type {
   LeadershipInterview,
   OwnIdea,
   Project,
+  ShowcaseState,
   Student,
 } from "@/types";
 import { PROJECTS, STUDENTS } from "@/data/passport";
@@ -40,6 +41,7 @@ export interface DemoData {
   ownIdea: OwnIdea;
   collaborations: CollaborationRecord[];
   notifications: AppNotification[];
+  showcase: ShowcaseState;
   users: DemoUser[];
   settings: PlatformSettings;
   auditLog: AuditEntry[];
@@ -184,6 +186,7 @@ export function createSeed(): DemoData {
       { id: "n6", role: "admin", title: "Account suspended", body: "Tan Mei Ling (employer, SAMPLE) is suspended pending a partner agreement review.", href: "/admin/users", read: false, createdAt: minutesAgo(45) },
       { id: "n5", role: "lab", title: "Interviews not started", body: "0 of 10 graduate interviews recorded. Record consented interviews only.", href: "/lab/interviews", read: false, createdAt: minutesAgo(60) },
     ],
+    showcase: { liked: [], saved: [] },
     users: USERS.map((u) => ({ ...u })),
     settings: { ...DEFAULT_SETTINGS },
     auditLog: [],

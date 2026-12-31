@@ -169,6 +169,18 @@ check((await main()).includes("below the minimum of 60"), "Configuration thresho
 await go("/admin");
 check((await main()).includes("Configuration changed: minCohortSize = 60") && (await main()).includes("Invited Nadia Yusof"), "Audit log records admin changes");
 
+/* 10. Showcase feed: cards render, like toggles and persists */
+await go("/student/showcase");
+const cards = page.locator("section[aria-label]");
+check((await cards.count()) >= 3, "Showcase feed renders project cards");
+const firstCard = cards.first();
+check((await firstCard.innerText()).includes("SAMPLE DATA"), "Showcase card is labelled SAMPLE DATA");
+await firstCard.getByRole("button", { name: "Like" }).click();
+await page.waitForTimeout(200);
+check((await firstCard.getByRole("button", { name: "Remove like" }).count()) === 1, "Liking a Showcase card toggles it");
+await go("/employer/discover");
+check((await page.locator("section[aria-label]").count()) >= 3, "Employer Discover shows the same feed");
+
 /* Reset */
 await go("/lab/discovery");
 await page.getByRole("button", { name: "Account menu" }).click();
