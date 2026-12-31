@@ -29,7 +29,8 @@
 
 - [The problem](#the-problem)
 - [Our big idea](#our-big-idea)
-- [Try it in 2 minutes](#try-it-in-2-minutes)
+- [How the website flows](#how-the-website-flows)
+- [Step-by-step guide](#step-by-step-guide)
 - [Four environments](#four-environments)
 - [How everything connects](#how-everything-connects)
 - [The quality education feedback loop](#the-quality-education-feedback-loop)
@@ -112,29 +113,224 @@ Graduate360 answers with two connected capabilities:
 
 ---
 
-## Try it in 2 minutes
+## How the website flows
 
-Open **[graduate360.vercel.app/demo](https://graduate360.vercel.app/demo)**, pick an experience, and switch roles at any time with **Viewing as** in the top bar.
+Graduate360 has three layers: a public **landing page**, a **Demo Access** page where you pick an environment, and the **workspaces** inside each environment. All workspaces share one dataset, so an action in one shows up in the others.
+
+```mermaid
+flowchart TD
+    L["Landing page /<br/>Chapters 01 to 04"] -- Enter Living Lab --> D["Demo Access /demo<br/>choose an environment"]
+    L -- CEO Dashboard --> CEO
+
+    D --> UNI
+    D --> GRAD
+    D --> EMP
+    D --> ADM
+
+    subgraph UNI["University environment"]
+        CEO["CEO Dashboard /ceo<br/>(flagship)"]
+        PI["Programme Intelligence /university"]
+        LAB["Living Lab /lab"]
+    end
+    subgraph GRAD["Graduate environment"]
+        SP["Skills Passport /student"]
+    end
+    subgraph EMP["Employer environment"]
+        EV["Employer Verification /employer"]
+    end
+    subgraph ADM["Administration environment"]
+        AD["Administration /admin"]
+    end
+```
+
+### 1. Landing page (`/`)
+
+| Part | What it does |
+|---|---|
+| **Hero** | States the idea and offers two ways in: **Enter Living Lab** (goes to Demo Access) and **CEO Dashboard** (goes straight to `/ceo`). |
+| **Chapter 01: The gap** | Shows 94% employed against 49% in a degree-aligned job (SAMPLE DATA). The **Student / Employer / CEO** tabs show the same problem from each viewpoint. |
+| **Chapter 02: The feedback loop** | A six-stage stepper. Each stage shows the proof that would show it is working. |
+| **Chapter 03: The ecosystem** | The five products, each with an **Open** link. |
+| **Chapter 04: Scope and guardrails** | A collapsible panel with the data rules, labels, SDG notes and national statistics. |
+
+### 2. Demo Access (`/demo`)
+
+Cards grouped by environment. Click **Enter** on a card to open that workspace. There is no login: you play each role in turn.
+
+### 3. Inside a workspace
+
+Every workspace has the same frame:
+
+| Element | Where | What it does |
+|---|---|---|
+| **Sidebar** | Left | The environment name, the workspace name and its pages. |
+| **Breadcrumb** | Top bar, left | Where you are, for example _University / Living Lab / Interviews_. |
+| **SAMPLE DATA** | Top bar | Reminds you the figures are fictional. |
+| **Bell** | Top bar | Notifications caused by actions in other workspaces. |
+| **Viewing as** | Top bar | Switch to any other workspace, grouped by environment. |
+| **Account menu** (initials) | Top bar, right | **Reset demo data** and **Exit to Demo Access**. |
+
+### 4. Reading the CEO dashboard
+
+The CEO dashboard reads from top to bottom, answering four questions in order:
+
+```mermaid
+flowchart LR
+    A["A. Executive overview<br/>headline measures"] --> Q1
+    subgraph Q1["01 Where is the risk?"]
+        B["B. Programme intelligence"] --> C["C. Early warning"]
+    end
+    Q1 --> Q2
+    subgraph Q2["02 Why?"]
+        DD["D. Risk explanation"]
+    end
+    Q2 --> Q3
+    subgraph Q3["03 What should we do?"]
+        E["E. Recommended actions"]
+    end
+    Q3 --> Q4
+    subgraph Q4["04 Did it work?"]
+        F["F. Intervention monitoring"] --> G["G. Before and after"]
+    end
+```
+
+### 5. How data travels between environments
+
+```mermaid
+flowchart LR
+    G1["Graduate<br/>adds and submits a project"] --> E1["Employer<br/>verifies it"]
+    G1 --> U0["Programme Intelligence<br/>lecturer verifies it"]
+    E1 --> G2["Graduate<br/>skill shows as Verified"]
+    U0 --> G2
+    G2 --> C1["CEO<br/>verified skills coverage rises"]
+    E2["Employer<br/>adds a missing competency"] --> U1["Programme Intelligence<br/>skills gap updates"]
+    E2 --> C2["CEO<br/>skills gap updates"]
+    U1 -- Create intervention --> L1["Living Lab<br/>experiment tracker"]
+    C3["CEO<br/>early warning: assign, act"] -- Record an intervention --> L1
+    C3 --> C4["CEO<br/>section G: before, target, after"]
+    L2["Living Lab<br/>consented interviews"] --> L3["Discovery table and checklist"]
+    A1["Administration<br/>thresholds and users"] --> A2["Data quality checks and audit log"]
+```
+
+---
+
+## Step-by-step guide
+
+Follow these steps in order to see one story travel through every environment. Each step names the exact page and button. It takes about 10 minutes.
+
+> [!TIP]
+> Start fresh: open the **account menu** (your initials, top right) and choose **Reset demo data**. Use **Viewing as** in the top bar to switch workspace at any step.
 
 <details open>
-<summary><b>Guided demo walkthrough</b></summary>
+<summary><b>Part 1. Understand the problem (landing page)</b></summary>
 <br />
 
-Follow these steps in order to see one piece of data travel through the whole platform.
-
-- [ ] **1. See the hidden risk.** Open the **CEO dashboard** (`/ceo`). Marketing's employment rate looks excellent, but its degree-job alignment has fallen for two periods in a row while employer-reported competency gaps rise.
-- [ ] **2. Act on it.** In section C, click **View details and act**. Assign an owner, mark it under review and record an intervention with a baseline and a one-semester target.
-- [ ] **3. Prove a skill.** Switch to **Student**. Go to **Projects and evidence**, add a project with an evidence link and choose _Nusa Digital Agency (sample)_ as verifier. Click **Submit for verification**.
-- [ ] **4. Verify it.** Switch to **Employer**. Open **Verification requests**, click **Start review**, rate five competencies and click **Verify skills**.
-- [ ] **5. Watch it update.** Back as **Student**, the skills now show as **Verified**. On the CEO **Dashboard board**, _Verified skills coverage_ has risen.
-- [ ] **6. Flag a missing skill.** As **Employer**, open **Industry requirements** and add a missing competency for Marketing. Then check **University → Skills gap analysis**.
-- [ ] **7. Close the loop.** As **University**, click **Create intervention** on a skill that needs attention. It appears in **Living Lab → Experiment tracker**.
-- [ ] **8. Record real research.** As **Living Lab**, record a consented graduate interview. Then open **Discovery and decisions** and use it to fill the stakeholder table.
-- [ ] **9. Finish the result.** Back on the CEO alert, mark the intervention completed with the measured result. Section G shows the before, target and measured after.
-
-When you are done, use **Account menu → Reset demo data** to start again.
+1. Open **[graduate360.vercel.app](https://graduate360.vercel.app)**.
+2. Scroll to **Chapter 01: The gap**. Compare **94% employed** with **49% in a job that uses the degree**.
+3. Click the **Student**, **Employer** and **CEO** tabs to see each viewpoint.
+4. In **Chapter 02**, click through the six stages with the arrow buttons.
+5. In **Chapter 04**, click **Read the scope, data labels and guardrails** to see the rules for the data.
+6. Click **Enter Living Lab** at the top. Demo Access opens.
 
 </details>
+
+<details open>
+<summary><b>Part 2. Find the risk (CEO Dashboard)</b></summary>
+<br />
+
+1. On Demo Access, under **University**, click **Enter** on **CEO Dashboard**.
+2. Read the central question at the top, then section **A. Executive overview**.
+3. In **B. Programme intelligence**, see that **BBA Marketing** has high employment but falling degree-job alignment and a **High risk** warning.
+4. Click **Focus** on another programme, such as Mechanical Engineering. Section **D. Risk explanation** switches to it. Click **Show all** to go back.
+5. In **D. Risk explanation**, read the chart and the **Evidence behind the warning**.
+6. In **E. Recommended actions**, read the suggested action and its rationale.
+
+</details>
+
+<details open>
+<summary><b>Part 3. Act on the risk (CEO Dashboard)</b></summary>
+<br />
+
+1. In **C. Early warning**, click **View details and act** on the Marketing alert.
+2. Under **Action owner**, choose **Career Services** and click **Assign**.
+3. Click **Mark as under review**.
+4. Click **Record an intervention**. Enter a **Target**, for example _12 of 40 graduates reviewed with employers_, and click **Save intervention**.
+5. Close the window. The intervention now appears in **F. Intervention monitoring** and in the Living Lab experiment tracker.
+
+</details>
+
+<details open>
+<summary><b>Part 4. Prove a skill (Graduate)</b></summary>
+<br />
+
+1. Switch **Viewing as** to **Graduate**. The **Skills Passport** opens.
+2. In the sidebar, open **Projects and evidence** and click **Add project**.
+3. Fill in the title, description and your role. Pick at least one skill, add an **evidence link** and choose **Nusa Digital Agency (sample)** as the verifier.
+4. Click **Add project**, then **Submit for verification** on the new project. Its status becomes **Awaiting verification**.
+
+</details>
+
+<details open>
+<summary><b>Part 5. Verify the skill (Employer)</b></summary>
+<br />
+
+1. Switch **Viewing as** to **Employer**. The bell shows a new request.
+2. Open **Verification requests** and click **Start review** on the project.
+3. Tick **I reviewed the evidence** and the confirmation that the work matches what you observed.
+4. Rate the five competencies, write a comment and click **Verify skills**.
+5. Switch back to **Graduate**. The project and its skills now show **Verified by Daniel Lim**.
+6. Switch to **CEO**, open **Five-part board** and see **Verified skills coverage** rise.
+
+</details>
+
+<details open>
+<summary><b>Part 6. Flag a missing skill (Employer, then Programme Intelligence)</b></summary>
+<br />
+
+1. As **Employer**, open **Industry requirements** and click **Add a missing competency**.
+2. Choose a skill such as **Project Management**, select **Marketing**, and click **Save**.
+3. Switch **Viewing as** to **Programme Intelligence** and open **Skills gap analysis**. The new requirement now appears.
+4. Click **Create intervention** next to it, enter a baseline and a target, and click **Create intervention**.
+
+</details>
+
+<details open>
+<summary><b>Part 7. Record real research (Living Lab)</b></summary>
+<br />
+
+1. Switch **Viewing as** to **Living Lab**.
+2. Open **Evidence standards** to see the five data labels, the metric definitions and the validation questions.
+3. Open **Experiment tracker**. The interventions from Parts 3 and 6 are listed there.
+4. Open **Interviews**. Record an interview you actually held: a participant code (never a name), the answers, and **Consent: given**. Click **Save interview**. Progress moves to **1 / 10**.
+5. Open **Discovery and decisions**. In the **Client** row, click **Use latest pain** to copy the pain point from the interview.
+6. In the checklist, write notes for a question and set it to **Answered**.
+
+</details>
+
+<details open>
+<summary><b>Part 8. Check whether it worked (CEO Dashboard)</b></summary>
+<br />
+
+1. Switch **Viewing as** to **CEO**.
+2. In **C. Early warning**, click **View details and act** on the Marketing alert again.
+3. Click **Mark intervention completed**. Enter the **Measured result**, for example _9 of 40 graduates reviewed_, and what you learned. Click **Mark completed**.
+4. Close the window. **G. Outcome monitoring** now shows the before, the target and the measured after. Nothing is called an improvement until an after result exists.
+
+</details>
+
+<details open>
+<summary><b>Part 9. Govern the platform (Administration)</b></summary>
+<br />
+
+1. Switch **Viewing as** to **Administration**.
+2. Open **User management**. Enter a name, a valid email, a role and an organisation, then click **Invite**. Note that you cannot change your own role or status.
+3. Open **Configuration**, change **Minimum cohort size** to 60 and click **Save configuration**.
+4. Open **Data governance**. The cohort size check now fails against the new threshold.
+5. Open **Overview**. The audit log lists the invitation and the configuration change, and **Service status** shows whether the verification API is configured.
+
+</details>
+
+When you are done, open the **account menu** and choose **Reset demo data** to start again.
 
 ---
 
@@ -158,10 +354,10 @@ All personas, employers and the institution are fictional.
 | Page | What you can do |
 |---|---|
 | **CEO dashboard** `/ceo` | Sections A to G around the four strategic questions: executive overview, programme intelligence table with **Focus**, early warning, risk explanation chart (employment vs degree-job alignment vs employer-reported competency gaps), recommended actions with rationale, intervention monitoring, and before/after outcome monitoring that claims no improvement until an after measure exists. |
-| **Dashboard board** `/ceo/board` | The five-part Living Lab dashboard: key measures, skills gap bars, hidden risk alert, student skills record and **Your own idea**, plus a table of the question each part answers. |
-| **Hidden risks and actions** `/ceo/risks` | Full alert workflow: view evidence, assign an owner, mark under review, record an intervention, mark it complete and view the outcome. Includes the Decision and Action Centre. |
+| **Five-part board** `/ceo/board` | The five-part dashboard: key measures, skills gap bars, hidden risk alert, student skills record and **Your own idea**, plus a table of the question each part answers. |
+| **Risks and actions** `/ceo/risks` | Full alert workflow: view evidence, assign an owner, mark under review, record an intervention, mark it complete and view the outcome. Includes the Decision and Action Centre. |
 | **Graduate outcomes** `/ceo/outcomes` | Matched and mismatched employment, salary bands, satisfaction, readiness and employment quality trends by programme. |
-| **Skills gap intelligence** `/ceo/skills` | Employer demand against graduate proficiency, with programme-level gaps and skills needing curriculum attention. |
+| **Skills gap** `/ceo/skills` | Employer demand against graduate proficiency, with programme-level gaps and skills needing curriculum attention. |
 | **Feedback loop** `/ceo/loop` | The interactive six-stage theory of change, with a weakest-link explorer. |
 
 **Key measures:** graduate employment rate, degree-job alignment, employer-reported competency gap, employed but under-utilised (employed, not degree-aligned and earning below RM3,000), and programmes on early warning.
@@ -294,7 +490,7 @@ This is a **proposed theory of change**, not a guarantee. In the app, select any
 <table>
   <tr>
     <td width="50%"><b>CEO dashboard</b><br /><img src="docs/screenshots/ceo-dashboard.png" alt="CEO dashboard" /></td>
-    <td width="50%"><b>Dashboard board</b><br /><img src="docs/screenshots/dashboard-board.png" alt="Five-part dashboard board" /></td>
+    <td width="50%"><b>Five-part board</b><br /><img src="docs/screenshots/dashboard-board.png" alt="Five-part dashboard board" /></td>
   </tr>
   <tr>
     <td><b>Interactive feedback loop</b><br /><img src="docs/screenshots/feedback-loop.png" alt="Six-stage feedback loop" /></td>
