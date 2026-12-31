@@ -31,7 +31,7 @@ export function LandingNavbar() {
       <div className="px-5 sm:px-8">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 rounded-md outline-offset-4" aria-label="Graduate360 home">
-          <LogoMark className="size-7" />
+          <LogoMark className="size-7 text-white" />
           <span className="text-[15px] font-semibold tracking-tight text-white">Graduate360</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

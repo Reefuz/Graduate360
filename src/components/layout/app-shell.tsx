@@ -66,7 +66,7 @@ function SidebarBody({ role, onNavigate }: { role: Role; onNavigate?: () => void
   return (
     <div className="flex h-full flex-col">
       <Link href="/" className="flex h-14 items-center gap-2.5 border-b border-white/8 px-5" aria-label="Graduate360 home">
-        <LogoMark className="size-7" />
+        <LogoMark className="size-7 text-white" />
         <span className="text-[15px] font-semibold tracking-tight text-white">Graduate360</span>
       </Link>
       <div className="px-5 pb-3 pt-5">

@@ -269,7 +269,7 @@ export function LandingFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <LogoMark className="size-7" />
+            <LogoMark className="size-7 text-white" />
             <span className="font-semibold tracking-tight text-white">Graduate360</span>
           </div>
           <p className="mt-3 max-w-sm text-sm text-neutral-500">{PRODUCT_TAGLINE}. Interactive prototype with SAMPLE DATA for a fictional university.</p>
